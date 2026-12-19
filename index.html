@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="lang-boot">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1984,12 +1984,55 @@ body.agent-visitor .guide-modal{display:none!important}
   .guide-caption{padding-inline:14px}
   .guide-controls{padding-inline:14px}
 }
+/* English is the default start language on every fresh visit: keep the
+   Arabic source markup hidden until the initial language is applied,
+   so there is never an Arabic flash on load. */
+html.lang-boot{background:var(--bg)}
+html.lang-boot body{visibility:hidden}
+/* short published-agent link, shown prominently */
+.share-url{font-size:19px;font-weight:800;letter-spacing:.2px}
+.link-row input{font-size:16.5px;font-weight:700}
+/* small clear side/corner tab: platform administration login */
+.admin-side-btn{position:fixed;z-index:64;inset-inline-end:14px;
+  top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:7px;
+  background:var(--clay);color:#FFF6E8;border:1.5px solid #0B2422;border-radius:999px;
+  padding:8px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  box-shadow:3px 3px 0 rgba(18,51,50,.35);transition:transform .18s,box-shadow .18s}
+.admin-side-btn svg{width:16px;height:16px;flex:none}
+.admin-side-btn:hover{transform:translateY(-1px);box-shadow:4px 4px 0 rgba(18,51,50,.35)}
+.admin-side-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+body.agent-visitor .admin-side-btn{display:none!important}
+@media(max-width:820px){.admin-side-btn{inset-inline-end:12px;
+  top:calc(12px + env(safe-area-inset-top,0px));font-size:13px;padding:7px 12px}
+  /* reserve a clear band above the mobile header for the admin tab */
+  aside{margin-top:calc(58px + env(safe-area-inset-top,0px))}}
+.load-more-row{display:flex;justify-content:center;margin-top:18px}
+/* per-client knowledge-base storage quota */
+.storage-card{margin-top:18px}
+.storage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.storage-head b{font-size:17px}
+.storage-nums{margin-inline-start:auto;font-weight:800;color:var(--primary-dark)}
+.storage-bar{height:14px;border:1.5px solid var(--ink);border-radius:999px;
+  background:var(--surface-2);overflow:hidden;margin-top:12px}
+.storage-bar i{display:block;height:100%;width:0;background:var(--primary);
+  border-radius:999px;transition:width .35s}
+.storage-bar.full i{background:var(--clay)}
+.storage-note{font-size:14px;margin-top:8px}
+.quota-edit{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.quota-edit .field{flex:1;min-width:150px;margin:0}
 </style>
 </head>
 <body>
-<script>/* published agent link: agent screen only, from the first paint */
+<script>/* English default start on every fresh opening/reload: drop any saved
+   platform language before first paint. Published agent link: agent
+   screen only, from the first paint. */
+try{window.localStorage.removeItem("mico-ui-lang")}catch(e){}
+document.documentElement.lang="en";document.documentElement.dir="ltr";
+window.__micoReveal=function(){document.documentElement.classList.remove("lang-boot")};
+setTimeout(window.__micoReveal,6000); /* never stay hidden if boot fails */
 if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.location.search))
   document.body.classList.add("agent-visitor");</script>
+<noscript><style>html.lang-boot body{visibility:visible}</style></noscript>
 <div class="app">
 
   <!-- ===== sidebar ===== -->
@@ -2175,6 +2218,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="country-filters" id="country-filters" role="group" aria-label="عرض العملاء حسب الدولة"></div>
         <div class="clients-grid" id="clients-grid"></div>
         <p class="empty" id="clients-empty" hidden>لا وكلاء منشورين هنا بعد.</p>
+        <div class="load-more-row"><button type="button" class="btn btn-ghost" id="clients-load-more" hidden>عرض المزيد</button></div>
       </div>
     </section>
 
@@ -2230,7 +2274,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
           <h3>نشر الوكيل وتصديره</h3>
           <div class="lang-chips"><span>رابط جاهز للنشر</span><span><span dir="ltr">QR</span> جاهز للتحميل</span><span>مشاركة واتساب</span></div>
         </div>
-        <span class="publish-link-pill" dir="ltr"><svg class="ic sm" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="publish-example" data-no-i18n>#/a/agent</span></span>
+        <span class="publish-link-pill" dir="ltr"><svg class="ic sm" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="publish-example" data-no-i18n>#/a/x7k2p9</span></span>
         <button type="button" class="btn btn-clay" data-goto="register">ابدأ أسبوعك المجاني</button>
       </article>
       <article class="card svc svc-cta">
@@ -2365,6 +2409,13 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2z"/></svg></div>
         <b>0</b><span>نقرة تواصل عبر واتساب</span>
       </div>
+    </div>
+
+    <div class="card storage-card" id="dash-storage">
+      <div class="storage-head"><b>مساحة بيانات قاعدة المعرفة</b>
+        <span class="storage-nums" dir="ltr" data-no-i18n>0 MB / 100 MB · 0%</span></div>
+      <div class="storage-bar" aria-hidden="true"><i></i></div>
+      <p class="muted storage-note"><span>المتبقي:</span> <span dir="ltr" data-no-i18n>100 MB</span></p>
     </div>
 
     <div class="card sub-card" id="sub-card">
@@ -2509,7 +2560,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
         <h3>نشر الوكيل وتصديره</h3>
         <div class="lang-chips"><span>رابط جاهز للنشر</span><span><span dir="ltr">QR</span> جاهز للتحميل والطباعة</span><span>مشاركة واتساب</span><span>إيقاف النشر في أي وقت</span></div>
-        <span class="publish-link-pill" dir="ltr"><svg class="ic sm" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="publish-example" data-no-i18n>#/a/agent</span></span>
+        <span class="publish-link-pill" dir="ltr"><svg class="ic sm" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="publish-example" data-no-i18n>#/a/x7k2p9</span></span>
       </article>
     </div>
     <div class="card feat-cta">
@@ -2863,7 +2914,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         </div>
         <p class="muted" style="color:#CDBFA3;font-size:14px">امسح الرمز بكاميرا جوالك للوصول إلى الوكيل مباشرة</p>
         <p class="share-status"><span class="badge on" id="publish-status"><i class="dot"></i> النشر العام مفعّل</span></p>
-        <p class="share-url" dir="ltr" id="publish-link-text" data-no-i18n>#/a/agent</p>
+        <p class="share-url" dir="ltr" id="publish-link-text" data-no-i18n>#/a/x7k2p9</p>
         <p class="share-foot">وكيل ذكي من منصة <span class="mico-inline" dir="ltr" style="color:var(--primary)">MICO</span> ميكو — تنفيذ وتطوير: <span dir="ltr">MIND CODE FOR COMPUTER PROGRAMMING</span></p>
       </div>
 
@@ -2881,7 +2932,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
           <label class="switch"><input type="checkbox" id="publish-enabled" checked aria-label="تفعيل النشر العام للوكيل"><i></i></label>
         </div>
 
-        <label class="field" style="margin-bottom:0"><span>رابط وكيلك الجاهز للنشر</span></label>
+        <label class="field" style="margin-bottom:0"><span>رابط وكيلك الجاهز للنشر</span> <span class="badge on">رابط مختصر</span></label>
         <div class="link-row">
           <input type="text" id="publish-url" readonly dir="ltr" aria-label="رابط نشر الوكيل"
             value="" data-no-i18n>
@@ -2937,6 +2988,13 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
     <div class="banner">
       <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg>
       <p><b>إجابات من قاعدة معرفتك فقط</b></p>
+    </div>
+
+    <div class="card storage-card" id="kb-storage" style="margin-bottom:18px">
+      <div class="storage-head"><b>مساحة بيانات قاعدة المعرفة</b>
+        <span class="storage-nums" dir="ltr" data-no-i18n>0 MB / 100 MB · 0%</span></div>
+      <div class="storage-bar" aria-hidden="true"><i></i></div>
+      <p class="muted storage-note"><span>المتبقي:</span> <span dir="ltr" data-no-i18n>100 MB</span></p>
     </div>
 
     <div class="grid kb-cols">
@@ -3244,6 +3302,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
           </div>
           <div class="member-list" id="admin-member-list"></div>
           <div class="card admin-empty" id="admin-empty" hidden>لا يوجد أعضاء مطابقون للبحث أو التصفية الحالية.</div>
+          <div class="load-more-row"><button type="button" class="btn btn-ghost" id="admin-load-more" hidden>عرض المزيد</button></div>
         </div>
         <div class="card admin-detail" id="admin-detail" aria-live="polite">
           <h3>تفاصيل العضو</h3>
@@ -3275,6 +3334,12 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
   </footer>
   </main>
 </div>
+
+<!-- small side tab: platform administration login (gate stays admin-only) -->
+<button type="button" class="admin-side-btn" id="admin-side-btn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  <span id="admin-side-label">دخول الإدارة</span>
+</button>
 
 <!-- ===== MICO platform support agent 24/7 ===== -->
 <button type="button" class="sup-fab" id="sup-fab" aria-haspopup="dialog" aria-expanded="false" aria-controls="sup-panel"
@@ -3789,7 +3854,7 @@ function addFiles(files){
   var added=0;
   Array.prototype.forEach.call(files,function(f){
     var t=typeOf(f);
-    var src={name:f.name,type:t.type,meta:t.meta+" · "+(f.size/1024/1024).toFixed(1)+"MB",status:"قيد المعالجة",userAdded:true,file:f};
+    var src={name:f.name,type:t.type,meta:t.meta+" · "+(f.size/1024/1024).toFixed(1)+"MB",status:"قيد المعالجة",userAdded:true,file:f,sizeBytes:f.size};
     sources.unshift(src);added++;
     if(/\.(txt|md|csv|json)$/i.test(f.name)||/^text\//.test(f.type||"")){
       var reader=new FileReader();
@@ -3814,7 +3879,7 @@ $("#link-form").addEventListener("submit",function(ev){
   var url=$("#link-url").value.trim();if(!url)return;
   var type=$("#link-type").value;
   var src={name:url.replace(/^https?:\/\//,""),type:type,
-    meta:type==="رابط فيديو"?"رابط فيديو · يُفرَّغ نصيًا":"رابط ويب · يُحدَّث تلقائيًا",status:"قيد المعالجة",userAdded:true,url:url};
+    meta:type==="رابط فيديو"?"رابط فيديو · يُفرَّغ نصيًا":"رابط ويب · يُحدَّث تلقائيًا",status:"قيد المعالجة",userAdded:true,url:url,sizeBytes:0};
   sources.unshift(src);renderSources();renderRegSources();this.reset();
   if(typeof sbMaybeUploadKnowledgeSource==="function")sbMaybeUploadKnowledgeSource(src);
   else setTimeout(function(){src.status="جاهز";renderSources()},2200);
@@ -4743,7 +4808,7 @@ $("#reg-link-add").addEventListener("click",function(){
   if(!url){toast("أدخل الرابط أولًا");return}
   var type=$("#reg-link-type").value;
   var src={name:url.replace(/^https?:\/\//,""),type:type,
-    meta:type==="رابط فيديو"?"رابط فيديو · يُفرَّغ نصيًا":"رابط ويب · يُحدَّث تلقائيًا",status:"قيد المعالجة",userAdded:true,url:url};
+    meta:type==="رابط فيديو"?"رابط فيديو · يُفرَّغ نصيًا":"رابط ويب · يُحدَّث تلقائيًا",status:"قيد المعالجة",userAdded:true,url:url,sizeBytes:0};
   sources.unshift(src);renderSources();renderRegSources();
   $("#reg-link-url").value="";
   if(typeof sbMaybeUploadKnowledgeSource==="function")sbMaybeUploadKnowledgeSource(src);
@@ -6439,36 +6504,18 @@ function publishBaseUrl(){
   return "https://mindcodecom.github.io/Mico/";
 }
 function publishDisplayUrl(){
+  /* an existing agent keeps its full stored slug (long or short);
+     only new/regenerated links are the bare 6-character code */
+  if(typeof sbAgent!=="undefined"&&sbAgent&&sbAgent.slug)
+    return publishBaseUrl().replace(/^https?:\/\//,"")+"#/a/"+sbAgent.slug;
   return publishBaseUrl().replace(/^https?:\/\//,"")+"#/a/"+
-    publishSlug(state.name)+"-"+(publishState?publishState.code:"agent");
+    (publishState?publishState.code:"x7k2p9");
 }
 function buildPublishUrl(){
-  var slug=sbSlugForAgent(state.name,(sbProfile&&sbProfile.country_code)||setupCountry,publishState.code);
-  var allowed=(typeof allowedLangs!=="undefined"&&allowedLangs.length)
-    ?allowedLangs.slice():[defaultLang];
-  var def=(typeof defaultLang!=="undefined")?defaultLang:state.lang;
-  if(allowed.indexOf(def)===-1)def=allowed[0];
-  var params=["l="+def+allowed.join("")];
-  var digits=state.waEnabled?$("#wa-number").value.replace(/\D/g,""):"";
-  if(digits)params.push("w="+digits);
-  if(state.waEnabled&&!state.waFooter)params.push("f=0");
-  var url=publishBaseUrl()+"#/a/"+slug+"?"+params.join("&");
-  /* exact name / description only when they differ from what the slug
-     already carries and the whole link still fits the QR code */
-  function fits(extra){return qrUtf8(url+extra).length<=200}
-  var fromSlug=publishSlug(state.name).replace(/-/g," ");
-  if(state.name.trim().toLowerCase()!==fromSlug){
-    var n="&n="+encodeURIComponent(state.name.trim());
-    if(fits(n))url+=n;
-  }
-  var desc=$("#agent-desc-input").value.trim();
-  if(desc){
-    var d="&s="+encodeURIComponent(desc);
-    if(fits(d))url+=d;
-  }
-  if(typeof agentPhotoLinkThumb!=="undefined"&&agentPhotoLinkThumb)
-    url+="&g="+agentPhotoLinkThumb;
-  return url;
+  if(typeof sbAgent!=="undefined"&&sbAgent&&sbAgent.slug)
+    return publishBaseUrl()+"#/a/"+encodeURIComponent(sbAgent.slug);
+  /* short link only: a 6-character code, no agent name or country */
+  return publishBaseUrl()+"#/a/"+(publishState?publishState.code:"x7k2p9");
 }
 function publishQrUrl(url){
   return String(url||"").replace(/&[pg]=[A-Za-z0-9_-]+/g,"");
@@ -6547,7 +6594,7 @@ $("#publish-regen").addEventListener("click",function(){
   if(typeof registeredMemberId!=="undefined"&&registeredMemberId&&
      typeof currentMember==="function"){
     var regMember=currentMember();
-    if(regMember)regMember.slug=publishSlug(state.name)+"-"+code;
+    if(regMember)regMember.slug=code;
   }
   $("#publish-copied").classList.remove("show");
   syncPublish();
@@ -6748,6 +6795,7 @@ function openAgentFromUrl(){
   chatBody.innerHTML="";
   addAgent(LANGS[state.lang].greet.replace("{name}",state.name),"greet");
   goto("chat");
+  if(window.__micoReveal)window.__micoReveal();
   return true;
 }
 
@@ -6867,6 +6915,7 @@ function renderAdminMembers(){
         '<div><span>حالة الدفع</span><b>'+escHtml(m.pay)+'</b></div>'+
         '<div><span>'+expiryLabel+'</span><b>'+adminDate(m.expiry)+'</b></div>'+
         '<div><span>قاعدة المعرفة · المحادثات</span><b>'+m.sources+' مصادر · '+m.chats+' محادثة</b></div>'+
+        '<div><span>مساحة بيانات قاعدة المعرفة</span><b dir="ltr">'+(typeof sbFormatMb==="function"?sbFormatMb(m.storageUsedBytes||0):"0 MB")+' / '+(m.storageQuotaMb||100)+' MB</b></div>'+
       '</div>'+
       '<div class="member-actions">'+memberActionsHtml(m)+'</div>'+
     '</article>';
@@ -6899,7 +6948,7 @@ function renderAdminDetail(){
       '<p>الاسم: <b dir="auto" data-no-i18n style="color:var(--ink)">'+escHtml(m.agent)+'</b></p>'+
       '<p>اللغات المسموح بها: <b style="color:var(--ink)">★ '+escHtml(m.langNative)+'</b> · لغة التشغيل الافتراضية: '+escHtml(m.lang)+'</p>'+
       '<p>دولة العضو: <b style="color:var(--ink)" data-no-i18n>'+escHtml(countryName(m.country))+' ('+escHtml(m.country||"—")+')</b> · نوع العضو: '+(m.type==="org"?"مؤسسة":"شخص")+'</p>'+
-      '<p>رابط النشر: <span dir="ltr" style="overflow-wrap:anywhere" data-no-i18n>'+escHtml(publishBaseUrl()+"#/a/"+m.slug+"?l="+adminLangParam(m))+'</span></p>'+
+      '<p>رابط النشر: <span dir="ltr" style="overflow-wrap:anywhere" data-no-i18n>'+escHtml(publishBaseUrl()+"#/a/"+m.slug)+'</span></p>'+
       '<p>'+(suspended
         ?"الوكيل ورابطه ورمز QR موقوفة مؤقتًا، وبياناته محفوظة."
         :m.status==="بانتظار التنشيط"?"الوكيل ورابطه ورمز QR بانتظار إكمال التسجيل."
@@ -6923,6 +6972,11 @@ function renderAdminDetail(){
       }).join("")+'</ul></div>'+
     '<div class="detail-sec"><h4>إقرار الشروط والأحكام</h4>'+
       '<p>'+escHtml(memberTermsLabel(m))+'</p></div>'+
+    '<div class="detail-sec"><h4>مساحة بيانات قاعدة المعرفة</h4>'+
+      '<p><b dir="ltr" style="color:var(--ink)">'+(typeof sbFormatMb==="function"?sbFormatMb(m.storageUsedBytes||0):"0 MB")+' / '+(m.storageQuotaMb||100)+' MB</b></p>'+
+      '<div class="quota-edit"><label class="field"><span>حصة مساحة البيانات (MB)</span>'+
+      '<input type="number" id="admin-quota-input" min="1" max="100000" step="1" dir="ltr" style="text-align:left" value="'+(m.storageQuotaMb||100)+'"></label>'+
+      '<button type="button" class="btn btn-primary btn-sm" id="admin-quota-save">حفظ الحصة</button></div></div>'+
     '<div class="detail-sec"><h4>واتساب</h4>'+
       '<p>الرقم المرتبط بالحساب (مقنّع جزئيًا): <b dir="ltr" style="color:var(--ink)">'+escHtml(m.wa)+'</b></p></div>'+
     '<div class="member-actions">'+memberActionsHtml(m)+'</div>';
@@ -7220,7 +7274,7 @@ function registerCurrentMember(){
   m.sourceTypes=sources.slice(0,3).map(function(s){return s.type}).join(" · ")||"لا مصادر بعد";
   m.wa=maskContact($("#reg-wa-number").value);
   if(termsAcceptance){m.termsVersion=termsAcceptance.version;m.termsAcceptedAt=termsAcceptance.acceptedAt}
-  m.slug=publishSlug(state.name)+"-"+publishState.code;
+  m.slug=publishState.code;
   if(isNew){m.status="في الأسبوع المجاني";m.plan="trial";m.pay="تجريبي";m.expiry=7}
   CURRENT_MEMBER_ID=m.id;setupCountry=memberCountry;setupCountryPicker.set(setupCountry);
   updateDashboardCountry();updateDashboardTerms();updateDashboardContact();renderClients();
@@ -7488,6 +7542,65 @@ var SB_KEY="sb_publishable_pBii4Faxd58YiOloD7aF6A_0YlUm9dF";
 var SB_LANG_CODES=["en","fr","zh","ru","hi","es","ar"];
 var SB_PLAN_DB={monthly:"month",half:"six_months",year:"year",two:"two_years",trial:"free_week"};
 var SB_PLAN_UI={month:"monthly",six_months:"half",year:"year",two_years:"two",free_week:"trial"};
+/* per-client knowledge-base data quota by plan (MB) */
+var SB_PLAN_QUOTA_MB={free_week:100,month:500,six_months:1024,year:2048,two_years:5120};
+function sbQuotaMb(profile){
+  var q=Number(profile&&profile.storage_quota_mb);
+  return q>0?q:100;
+}
+function sbFormatMb(bytes){
+  var mb=(Number(bytes)||0)/1048576;
+  return (mb>=100?Math.round(mb):Math.round(mb*10)/10)+" MB";
+}
+function sbLocalUsedBytes(){
+  return sources.reduce(function(sum,src){
+    return sum+(Number(src.sizeBytes)||(src.file?src.file.size:0)||0);
+  },0);
+}
+function sbQuotaMessage(usedBytes,quotaMb){
+  var t=function(txt){
+    return window.__i18nText?window.__i18nText(txt,(document.documentElement.lang||"en").slice(0,2)):txt;
+  };
+  var remaining=Math.max(0,quotaMb*1048576-usedBytes);
+  return t("تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك")+" — "+
+    t("المستخدم")+": "+sbFormatMb(usedBytes)+" / "+t("الحصة")+": "+quotaMb+" MB · "+
+    t("المتبقي:")+" "+sbFormatMb(remaining);
+}
+function sbRenderStorage(){
+  var quotaMb=sbQuotaMb(sbProfile),used=sbLocalUsedBytes();
+  var pct=quotaMb>0?Math.min(100,Math.round(used/(quotaMb*1048576)*100)):0;
+  ["#dash-storage","#kb-storage"].forEach(function(sel){
+    var card=$(sel);if(!card)return;
+    var nums=card.querySelector(".storage-nums");
+    if(nums)nums.textContent=sbFormatMb(used)+" / "+quotaMb+" MB · "+pct+"%";
+    var bar=card.querySelector(".storage-bar");
+    if(bar){bar.classList.toggle("full",pct>=100);
+      var fill=bar.querySelector("i");if(fill)fill.style.width=pct+"%";}
+    var note=card.querySelector(".storage-note span[dir]");
+    if(note)note.textContent=sbFormatMb(Math.max(0,quotaMb*1048576-used));
+  });
+}
+function sbApplyPlanQuota(memberId,dbPlan){
+  var planQuota=SB_PLAN_QUOTA_MB[dbPlan];
+  if(!memberId||!planQuota)return Promise.resolve();
+  return Promise.all([
+    sbRest("profiles","id=eq."+encodeURIComponent(memberId)+"&select=storage_quota_mb"),
+    sbRest("knowledge_items","owner_id=eq."+encodeURIComponent(memberId)+"&select=size_bytes&limit=10000")
+  ]).then(function(parts){
+    var current=sbQuotaMb(parts[0]&&parts[0][0]);
+    var used=(parts[1]||[]).reduce(function(sum,row){return sum+(Number(row.size_bytes)||0)},0);
+    /* apply the plan quota, never reducing below current quota or used */
+    var target=Math.max(current,planQuota,Math.ceil(used/1048576));
+    if(target<=current)return null;
+    return sbRest("profiles","id=eq."+encodeURIComponent(memberId),{
+      method:"PATCH",body:{storage_quota_mb:target}
+    }).then(function(){
+      if(sbProfile&&String(sbProfile.id)===String(memberId)){
+        sbProfile.storage_quota_mb=target;sbRenderStorage();
+      }
+    });
+  }).catch(function(){return null});
+}
 var SB_SESSION_KEY="mico-supabase-session-v1";
 var SB_ADMIN_EMAIL="mind.code.com@gmail.com";
 var SB_PENDING_KEY="mico-pending-registration-v1";
@@ -7526,10 +7639,20 @@ function sbSyncAdminNav(){
   var group=$("#nav-admin-group"),btn=$('nav button[data-view="admin"]');
   if(group)group.hidden=!allowed;
   if(btn)btn.hidden=!allowed;
+  var sideLabel=$("#admin-side-label");
+  if(sideLabel)sideLabel.textContent=allowed?"الإدارة فقط":"دخول الإدارة";
   if(!allowed&&typeof adminState!=="undefined"&&adminState.unlocked&&
      typeof sbLockAdmin==="function")sbLockAdmin();
   return allowed;
 }
+var adminSideBtn=$("#admin-side-btn");
+if(adminSideBtn)adminSideBtn.addEventListener("click",function(){
+  goto("admin");
+  if(!sbIsAuthorizedAdmin()){
+    var email=$("#admin-email");
+    if(email)setTimeout(function(){email.focus()},80);
+  }
+});
 function sbFriendlyError(message,status){
   var m=String(message||"").toLowerCase();
   if(m.indexOf("invalid login credentials")!==-1)return "بيانات الدخول غير صحيحة — تحقق من البريد وكلمة المرور";
@@ -7542,6 +7665,7 @@ function sbFriendlyError(message,status){
   return "تعذّر إتمام الطلب — تحقق من اتصالك بالإنترنت وحاول مجددًا";
 }
 function sbParseResponse(res){
+  var range=res.headers&&res.headers.get?res.headers.get("content-range"):null;
   return res.text().then(function(text){
     var data=null;
     if(text){try{data=JSON.parse(text)}catch(e){data=text}}
@@ -7550,6 +7674,10 @@ function sbParseResponse(res){
       var err=new Error(sbFriendlyError(message,res.status));
       err.status=res.status;err.raw=message;
       throw err;
+    }
+    if(range&&Array.isArray(data)){
+      var total=range.split("/")[1];
+      if(total&&total!=="*")data.totalCount=Number(total);
     }
     return data;
   });
@@ -7577,6 +7705,7 @@ function sbRequest(path,options,retried){
     headers.Authorization="Bearer "+((options.auth!==false&&sbSession&&sbSession.access_token)||SB_KEY);
     if(options.body!==undefined&&!(options.body instanceof Blob))headers["Content-Type"]="application/json";
     if(options.prefer)headers.Prefer=options.prefer;
+    if(options.countExact)headers.Prefer=(headers.Prefer?headers.Prefer+",":"")+"count=exact";
     Object.assign(headers,options.headers||{});
     return fetch(SB_URL+path,{
       method:options.method||"GET",
@@ -7642,9 +7771,23 @@ function sbRandomCode(len){
   }else for(i=0;i<(len||6);i++)code+=chars[Math.floor(Math.random()*chars.length)];
   return code;
 }
+/* Published agent links are short: a random 6-character lowercase
+   alphanumeric code only - no agent name, no country. Existing agents
+   keep their previous slug (and link) untouched. */
 function sbSlugForAgent(name,country,code){
-  var cc=String(country||"").toLowerCase();
-  return publishSlug(name)+(cc?"-"+cc:"")+"-"+(code||sbRandomCode(6));
+  return /^[a-z0-9]{6}$/.test(code||"")?code:sbRandomCode(6);
+}
+function sbShortSlugTaken(code){
+  return sbRest("agents","select=slug&slug=eq."+encodeURIComponent(code)+"&limit=1",{auth:false})
+    .then(function(rows){return !!(rows&&rows[0])})
+    .catch(function(){return false});
+}
+function sbUniqueShortSlug(left){
+  var code=sbRandomCode(6);
+  return sbShortSlugTaken(code).then(function(taken){
+    if(taken&&(left||8)>1)return sbUniqueShortSlug((left||8)-1);
+    return code;
+  });
 }
 function sbCountryFromSlug(slug){
   var parts=String(slug||"").split("-");
@@ -7723,6 +7866,11 @@ function sbCloseLogin(){
   if(!$("#terms-modal").classList.contains("open"))document.body.style.overflow="";
 }
 function sbLockAdmin(){
+  if(typeof sbAdminPaging!=="undefined"){
+    sbAdminPaging.offset=0;sbAdminPaging.total=null;
+    sbAdminPaging.hasMore=false;sbAdminPaging.loading=false;sbAdminPaging.token++;
+  }
+  if(typeof sbAdminStats!=="undefined")sbAdminStats=null;
   adminState.unlocked=false;adminState.selectedId=null;
   adminState.pendingDeleteId=null;adminState.log=[];
   $("#admin-content").hidden=true;$("#admin-gate").hidden=false;
@@ -7746,7 +7894,7 @@ function sbMemberStatusArabic(profile,subscription,payment){
   return {free_week:"في الأسبوع المجاني",active:"نشط",pending_payment:"بانتظار التنشيط",
     suspended:"موقوف مؤقتًا",expired:"منتهي الاشتراك"}[profile.status]||"بانتظار التنشيط";
 }
-function sbMapMember(profile,agent,knowledgeCount,subscription,payment,payments){
+function sbMapMember(profile,agent,knowledgeCount,subscription,payment,payments,usedBytes){
   var langIndex=agent?SB_LANG_CODES.indexOf(agent.default_language):0;
   if(langIndex===-1)langIndex=0;
   var plan=subscription?SB_PLAN_UI[subscription.plan]||"trial":"trial";
@@ -7783,6 +7931,7 @@ function sbMapMember(profile,agent,knowledgeCount,subscription,payment,payments)
       profile.status==="free_week"?"تجريبي":"بانتظار إكمال التسجيل",
     expiry:subscription&&subscription.ends_at?sbDayOffset(subscription.ends_at):7,
     sources:knowledgeCount||0,sourceTypes:knowledgeCount?"مصادر قاعدة المعرفة":"لا مصادر بعد",
+    storageUsedBytes:Number(usedBytes)||0,storageQuotaMb:sbQuotaMb(profile),
     chats:0,lastChat:null,wa:maskContact(profile.whatsapp||""),
     slug:agent?agent.slug:"",payments:history,
     termsVersion:profile.terms_version||"",termsAcceptedAt:profile.terms_accepted_at||""
@@ -7804,6 +7953,7 @@ function sbMapKnowledge(row){
     id:row.id,name:row.title||row.external_url||"مصدر معرفة",type:type,
     meta:type+" · محفوظ في حسابك",status:"جاهز",userAdded:true,
     url:row.external_url||"",storagePath:row.storage_path||"",
+    sizeBytes:Number(row.size_bytes)||0,
     text:row.extracted_text||""
   };
 }
@@ -7867,13 +8017,15 @@ function sbApplyProfileAgent(profile,agent,knowledgeRows,subscription,payment,pa
     $("#wa-footer").checked=true;$("#reg-wa-footer").checked=true;
     publishState.enabled=!!agent.is_published;$("#publish-enabled").checked=publishState.enabled;
     var parts=String(agent.slug||"").split("-");
-    if(parts.length>1)publishState.code=parts[parts.length-1];
+    if(/^[a-z0-9]{6}$/.test(agent.slug||""))publishState.code=agent.slug;
+    else if(parts.length>1)publishState.code=parts[parts.length-1];
     if(agent.avatar_path){
       agentPhotoFile=null;applyAgentPhoto(sbPublicAvatarUrl(agent.avatar_path));
     }else clearAgentPhoto();
   }
   sources=(knowledgeRows||[]).map(sbMapKnowledge);
-  sbUpsertLocalMember(sbMapMember(profile,agent,sources.length,subscription,payment,payments));
+  sbUpsertLocalMember(sbMapMember(profile,agent,sources.length,subscription,payment,payments,
+    sources.reduce(function(sum,src){return sum+(Number(src.sizeBytes)||0)},0)));
   syncLanguages();refreshWaLinks();renderSources();renderRegSources();
   updateReview();updateDashboardCountry();updateDashboardContact();updateDashboardTerms();
   sbApplySubscriptionPayment(subscription,payment);
@@ -7928,6 +8080,7 @@ function sbInsertKnowledgeRow(src,agentId){
   var row={
     agent_id:agentId||sbAgent.id,owner_id:uid,kind:sbKnowledgeKind(src),
     title:src.name||null,storage_path:src.storagePath||null,
+    size_bytes:src.file?src.file.size:(Number(src.sizeBytes)||0),
     external_url:src.url||null,extracted_text:src.text?String(src.text).slice(0,6000):null
   };
   return sbRest("knowledge_items","select=*",{method:"POST",body:row,prefer:"return=representation"})
@@ -7949,7 +8102,23 @@ function sbUploadKnowledgeSource(src,agentId){
       src.text=String(text||"").slice(0,6000);
     }).catch(function(){});
   }
-  src.uploading=prepare.then(function(){
+  var quotaCheck=Promise.resolve();
+  if(src.file){
+    quotaCheck=sbRest("knowledge_items",
+      "owner_id=eq."+encodeURIComponent(uid)+"&select=size_bytes&limit=10000")
+      .then(function(rows){
+        var used=(rows||[]).reduce(function(sum,row){return sum+(Number(row.size_bytes)||0)},0);
+        var pending=sources.reduce(function(sum,other){
+          return sum+(other!==src&&other.file&&!other.id?other.file.size:0);
+        },0);
+        var quotaMb=sbQuotaMb(sbProfile);
+        if(used+pending+src.file.size>quotaMb*1048576){
+          var err=new Error(sbQuotaMessage(used+pending,quotaMb));
+          err.quota=true;throw err;
+        }
+      });
+  }
+  src.uploading=prepare.then(function(){return quotaCheck}).then(function(){
     if(!src.file)return null;
     src.storagePath=sbSafeFilePath(uid,src.file,"knowledge");
     return sbUpload("knowledge-files",src.storagePath,src.file);
@@ -7959,6 +8128,10 @@ function sbUploadKnowledgeSource(src,agentId){
     delete src.uploading;renderSources();renderRegSources();return done;
   }).catch(function(err){
     delete src.uploading;src.status="تعذّر الرفع";renderSources();renderRegSources();
+    if(err&&/storage_quota_exceeded/.test(err.message||"")){
+      var quotaErr=new Error(sbQuotaMessage(sbLocalUsedBytes(),sbQuotaMb(sbProfile)));
+      quotaErr.quota=true;throw quotaErr;
+    }
     throw err;
   });
   return src.uploading;
@@ -7967,13 +8140,21 @@ function sbMaybeUploadKnowledgeSource(src){
   if(!sbSession||!sbAgent||src.id)return;
   sbUploadKnowledgeSource(src).then(function(){
     toast("حُفظ المصدر في قاعدة معرفة وكيلك");
-    sbLoadPublicClients();
-  }).catch(function(err){toast(err.message||"تعذّر رفع المصدر — حاول مجددًا")});
+    sbLoadPublicClients();sbRenderStorage();
+  }).catch(function(err){
+    if(err&&err.quota){
+      var i=sources.indexOf(src);if(i!==-1)sources.splice(i,1);
+      renderSources();renderRegSources();
+    }
+    toast(err.message||"تعذّر رفع المصدر — حاول مجددًا");
+  });
 }
+var sbLegacyRenderSources=renderSources;
+renderSources=function(){sbLegacyRenderSources();sbRenderStorage()};
 function sbDeleteKnowledgeSource(src,btn){
   var removeLocal=function(){
     var i=sources.indexOf(src);if(i!==-1)sources.splice(i,1);
-    renderSources();renderRegSources();
+    renderSources();renderRegSources();sbRenderStorage();
     toast("حُذف المصدر، ولن يجيب الوكيل منه بعد الآن");
   };
   if(!src.id||!sbSession){removeLocal();return}
@@ -8012,16 +8193,19 @@ function sbCreateProfileAgent(payload,avatarFile,sourceList){
       }).then(function(rows){agent=rows&&rows[0]?rows[0]:Object.assign(agent,patch)});
     }
     var attempt=function(left){
-      var slug=sbSlugForAgent(payload.agent.name,payload.profile.country_code,sbRandomCode(6));
-      var row=Object.assign({owner_id:uid,slug:slug},payload.agent);
-      return sbRest("agents","select=*",{method:"POST",body:row,prefer:"return=representation"})
-        .then(function(rows){agent=rows[0]})
-        .catch(function(err){
-          if(left>1&&err.status===409)return attempt(left-1);
-          throw err;
-        });
+      /* short code only, checked against existing agents before insert;
+         a 409 (unseen collision) retries with a fresh code */
+      return sbUniqueShortSlug().then(function(slug){
+        var row=Object.assign({owner_id:uid,slug:slug},payload.agent);
+        return sbRest("agents","select=*",{method:"POST",body:row,prefer:"return=representation"})
+          .then(function(rows){agent=rows[0]})
+          .catch(function(err){
+            if(left>1&&err.status===409)return attempt(left-1);
+            throw err;
+          });
+      });
     };
-    return attempt(3);
+    return attempt(5);
   }).then(function(){
     sbAgent=agent;
     if(!payload.trial)return null;
@@ -8232,8 +8416,8 @@ function sbSaveAgentSettings(btn){
           allowed_languages:sbLangCodes(allowedLangs),
           default_language:SB_LANG_CODES[defaultLang]||"en",
           whatsapp:state.waEnabled?$("#wa-number").value.trim():"",
-          country_code:setupCountry||memberCountry,
-          slug:sbSlugForAgent(state.name,setupCountry||memberCountry,publishState.code)
+          country_code:setupCountry||memberCountry
+          /* slug untouched: the published link never changes on save */
         }
       })
     ]);
@@ -8298,17 +8482,23 @@ function sbRegeneratePublishSlug(btn){
   var oldSlug=sbAgent.slug,oldCode=publishState.code;
   btn.disabled=true;
   var attempt=function(left){
-    var slug=publishSlug(state.name)+"-"+publishState.code;
-    return sbRest("agents","id=eq."+encodeURIComponent(sbAgent.id)+"&select=*",{
-      method:"PATCH",prefer:"return=representation",body:{slug:slug}
-    }).catch(function(err){
-      if(left>1&&err.status===409){
+    /* a regenerated link is also a short 6-character code only, checked
+       against existing agents first; collisions retry with a new code */
+    return sbShortSlugTaken(publishState.code).then(function(taken){
+      if(taken&&publishState.code!==oldSlug&&left>1){
         publishState.code=sbRandomCode(6);return attempt(left-1);
       }
-      throw err;
+      return sbRest("agents","id=eq."+encodeURIComponent(sbAgent.id)+"&select=*",{
+        method:"PATCH",prefer:"return=representation",body:{slug:publishState.code}
+      }).catch(function(err){
+        if(left>1&&err.status===409){
+          publishState.code=sbRandomCode(6);return attempt(left-1);
+        }
+        throw err;
+      });
     });
   };
-  attempt(3).then(function(rows){
+  attempt(5).then(function(rows){
     if(rows&&rows[0])sbAgent=rows[0];
     btn.disabled=false;syncPublish();sbLoadPublicClients();
     toast("أُنشئ رابط جديد ورمز QR جديد");
@@ -8395,9 +8585,21 @@ confirmIbanTransfer=function(){
       ibanPayError(err.message||"تعذّر تأكيد التحويل — تحقق من اتصالك بالإنترنت وحاول مجددًا");
     });
 };
+/* ===== admin members: server-side paging (25 at a time) ===== */
+var SB_ADMIN_PAGE_SIZE=25;
+var sbAdminPaging={offset:0,total:null,hasMore:false,loading:false,token:0};
+var sbAdminStats=null,sbAdminCountryCounts=null;
+function sbCountRows(table,query){
+  return sbRest(table,query+"&select=id&limit=1",{countExact:true})
+    .then(function(rows){return rows&&rows.totalCount!=null?rows.totalCount:(rows?rows.length:0)})
+    .catch(function(){return null});
+}
 function sbRenderAdminCountryFilter(){
-  var counts={};
-  adminMembers.forEach(function(m){if(m.country)counts[m.country]=(counts[m.country]||0)+1});
+  var counts=sbAdminCountryCounts;
+  if(!counts){
+    counts={};
+    adminMembers.forEach(function(m){if(m.country)counts[m.country]=(counts[m.country]||0)+1});
+  }
   renderAdminCountryFilter(counts);
 }
 var sbLegacyRenderAdmin=renderAdmin;
@@ -8405,52 +8607,254 @@ renderAdmin=function(){
   sbLegacyRenderAdmin();
   sbRenderAdminCountryFilter();
 };
-function sbLoadAdminData(){
-  if(!sbIsAuthorizedAdmin()){sbLockAdmin();return Promise.resolve()}
-  return Promise.all([
-    sbRest("profiles","select=*&order=created_at.desc"),
-    sbRest("agents","select=*&order=created_at.desc"),
-    sbRest("knowledge_items","select=id,agent_id,owner_id,kind,title&order=created_at.desc"),
-    sbRest("subscriptions","select=*&order=created_at.desc"),
-    sbRest("payments","select=*&order=created_at.desc")
-  ]).then(function(parts){
-    var profiles=parts[0]||[],agents=parts[1]||[],knowledge=parts[2]||[],
-        subscriptions=parts[3]||[],payments=parts[4]||[];
-    adminMembers=profiles.map(function(profile){
-      var agent=agents.filter(function(a){return a.owner_id===profile.id})[0]||null;
-      var memberSubs=subscriptions.filter(function(s){return s.member_id===profile.id});
-      var memberPayments=payments.filter(function(p){return p.member_id===profile.id});
-      var payment=memberPayments[0]||null;
-      var subscription=payment&&payment.subscription_id
-        ?memberSubs.filter(function(s){return s.id===payment.subscription_id})[0]||memberSubs[0]
-        :memberSubs[0]||null;
-      var count=knowledge.filter(function(k){return k.owner_id===profile.id}).length;
-      return sbMapMember(profile,agent,count,subscription,payment,memberPayments);
+/* members are filtered server-side; the loaded pages are the result */
+filteredMembers=function(){return adminMembers};
+var sbLegacyRenderAdminStats=renderAdminStats;
+renderAdminStats=function(){
+  if(!sbAdminStats){sbLegacyRenderAdminStats();return}
+  var cards=[
+    {n:sbAdminStats.total,label:"إجمالي الأعضاء"},
+    {n:sbAdminStats.fresh,label:"تسجيلات جديدة — آخر ٧ أيام"},
+    {n:sbAdminStats.trial,label:"في الأسبوع المجاني"},
+    {n:sbAdminStats.paid,label:"مشتركون مدفوعون"},
+    {n:sbAdminStats.suspended,label:"حسابات موقوفة مؤقتًا"}
+  ];
+  $("#admin-stats").innerHTML=cards.map(function(c){
+    return '<div class="card stat"><div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2.5 21c1.3-3.4 4-5.2 7.5-5.2s6.2 1.8 7.5 5.2M16 4.5a4 4 0 0 1 0 7M18.5 16c1.6.7 2.7 2.2 3.3 4.5"/></svg></div>'+
+      '<b>'+(c.n==null?"—":c.n)+'</b><span>'+c.label+'</span></div>';
+  }).join("");
+};
+var sbLegacyRenderAdminMembers=renderAdminMembers;
+renderAdminMembers=function(){
+  sbLegacyRenderAdminMembers();
+  var total=sbAdminPaging.total!=null?sbAdminPaging.total:adminMembers.length;
+  $("#admin-count").textContent="("+adminMembers.length+" من "+total+")";
+  var more=$("#admin-load-more");
+  if(more){more.hidden=!sbAdminPaging.hasMore;more.disabled=!!sbAdminPaging.loading}
+};
+function sbAdminFilterIds(){
+  var lang=$("#admin-filter-lang").value;
+  var plan=$("#admin-filter-plan").value;
+  var status=$("#admin-filter-status").value;
+  var jobs=[],sets=[];
+  function collect(rows,key){
+    var set={};
+    (rows||[]).forEach(function(r){if(r[key])set[r[key]]=true});
+    sets.push(set);
+  }
+  if(lang){
+    var li=-1;
+    LANGS.forEach(function(l,i){if(l.ar===lang)li=i});
+    if(li!==-1)jobs.push(sbRest("agents",
+      "select=owner_id&default_language=eq."+SB_LANG_CODES[li]+
+      "&order=created_at.desc&limit=250").then(function(rows){collect(rows,"owner_id")}));
+  }
+  if(plan&&SB_PLAN_DB[plan]){
+    jobs.push(sbRest("subscriptions",
+      "select=member_id&plan=eq."+SB_PLAN_DB[plan]+
+      "&order=created_at.desc&limit=250").then(function(rows){collect(rows,"member_id")}));
+  }
+  if(status==="بانتظار التحقق من التحويل"){
+    jobs.push(sbRest("payments",
+      "select=member_id&review_status=eq.pending&order=created_at.desc&limit=250")
+      .then(function(rows){collect(rows,"member_id")}));
+  }
+  if(!jobs.length)return Promise.resolve(null);
+  return Promise.all(jobs).then(function(){
+    var ids=null;
+    sets.forEach(function(set){
+      var keys=Object.keys(set);
+      ids=ids===null?keys:ids.filter(function(id){return set[id]});
     });
-    var pending=payments.filter(function(p){return p.review_status==="pending"});
-    return Promise.all(pending.map(function(p){
-      return sbSignedUrl("payment-receipts",p.receipt_path).then(function(url){
-        var sub=subscriptions.filter(function(s){return s.id===p.subscription_id})[0]||null;
-        var planId=sub?SB_PLAN_UI[sub.plan]:"year";
-        return {
-          id:p.id,memberId:p.member_id,subscriptionId:p.subscription_id,plan:planId,
-          amountUsd:sub?Number(sub.amount_usd||0):0,amountBhd:Number(p.amount_bhd||0),
-          amountLabel:Number(p.amount_bhd||0).toFixed(3)+" BHD",
-          currency:"USD",fxRate:1,fxDate:String(p.created_at||"").slice(0,10),
-          endDate:sub?sub.ends_at:null,endOffset:sub?sbDayOffset(sub.ends_at):0,
-          ref:p.transfer_reference||"",receiptName:String(p.receipt_path||"").split("/").pop(),
-          receiptUrl:url,when:sbDayOffset(p.created_at),prevStatus:"في الأسبوع المجاني"
-        };
-      });
-    })).then(function(mapped){
-      pendingPayments=mapped;
-      if(!adminState.selectedId&&adminMembers.length)adminState.selectedId=adminMembers[0].id;
-      renderAdmin();
-    });
-  }).catch(function(err){
-    toast(err.message||"تعذّر تحميل بيانات الإدارة — حاول مجددًا");
+    return ids||[];
   });
 }
+function sbAdminProfileQuery(offset,ids,agentIds){
+  var q=$("#admin-search").value.trim();
+  var status=$("#admin-filter-status").value;
+  var country=$("#admin-filter-country").value;
+  var date=$("#admin-filter-date").value;
+  var params=["select=*","order=created_at.desc",
+    "limit="+SB_ADMIN_PAGE_SIZE,"offset="+offset];
+  var statusMap={"نشط":"active","في الأسبوع المجاني":"free_week",
+    "بانتظار التنشيط":"pending_payment","موقوف مؤقتًا":"suspended",
+    "منتهي الاشتراك":"expired"};
+  if(status&&statusMap[status])params.push("status=eq."+statusMap[status]);
+  if(country)params.push("country_code=eq."+encodeURIComponent(country));
+  if(date==="7"||date==="30"){
+    var since=new Date(Date.now()-Number(date)*86400000).toISOString();
+    params.push("created_at=gte."+encodeURIComponent(since));
+  }else if(date==="old"){
+    var before=new Date(Date.now()-30*86400000).toISOString();
+    params.push("created_at=lt."+encodeURIComponent(before));
+  }
+  if(ids)params.push("id=in.("+ids.join(",")+")");
+  if(q){
+    var safe=q.replace(/[,()*%]/g," ").trim();
+    if(safe){
+      var pat="*"+encodeURIComponent(safe)+"*";
+      var or=["display_name.ilike."+pat,"email.ilike."+pat,"mobile.ilike."+pat];
+      if(agentIds&&agentIds.length)or.push("id.in.("+agentIds.join(",")+")");
+      params.push("or=("+or.join(",")+")");
+    }
+  }
+  return params.join("&");
+}
+function sbLoadAdminStatsAndPending(){
+  var since=new Date(Date.now()-7*86400000).toISOString();
+  var statsJob=Promise.all([
+    sbCountRows("profiles","order=created_at.desc"),
+    sbCountRows("profiles","created_at=gte."+encodeURIComponent(since)),
+    sbCountRows("profiles","status=eq.free_week"),
+    sbCountRows("profiles","status=eq.active"),
+    sbCountRows("profiles","status=eq.suspended"),
+    sbRest("profiles","select=country_code&limit=10000").catch(function(){return null})
+  ]).then(function(parts){
+    sbAdminStats={total:parts[0],fresh:parts[1],trial:parts[2],
+      paid:parts[3],suspended:parts[4]};
+    if(parts[5]){
+      var counts={};
+      parts[5].forEach(function(r){
+        if(r.country_code)counts[r.country_code]=(counts[r.country_code]||0)+1;
+      });
+      sbAdminCountryCounts=counts;
+    }
+  });
+  var pendingJob=sbRest("payments",
+    "select=*&review_status=eq.pending&order=created_at.desc&limit=50")
+    .then(function(pending){
+      pending=pending||[];
+      var subIds=pending.map(function(p){return p.subscription_id}).filter(Boolean);
+      var subsJob=subIds.length
+        ?sbRest("subscriptions","select=*&id=in.("+subIds.join(",")+")")
+        :Promise.resolve([]);
+      return subsJob.then(function(subscriptions){
+        return Promise.all(pending.map(function(p){
+          return sbSignedUrl("payment-receipts",p.receipt_path).then(function(url){
+            var sub=(subscriptions||[]).filter(function(x){return x.id===p.subscription_id})[0]||null;
+            var planId=sub?SB_PLAN_UI[sub.plan]:"year";
+            return {
+              id:p.id,memberId:p.member_id,subscriptionId:p.subscription_id,plan:planId,
+              amountUsd:sub?Number(sub.amount_usd||0):0,amountBhd:Number(p.amount_bhd||0),
+              amountLabel:Number(p.amount_bhd||0).toFixed(3)+" BHD",
+              currency:"USD",fxRate:1,fxDate:String(p.created_at||"").slice(0,10),
+              endDate:sub?sub.ends_at:null,endOffset:sub?sbDayOffset(sub.ends_at):0,
+              ref:p.transfer_reference||"",receiptName:String(p.receipt_path||"").split("/").pop(),
+              receiptUrl:url,when:sbDayOffset(p.created_at),prevStatus:"في الأسبوع المجاني"
+            };
+          });
+        }));
+      }).then(function(mapped){pendingPayments=mapped});
+    }).catch(function(){});
+  return Promise.all([statsJob,pendingJob]);
+}
+function sbLoadAdminData(reset){
+  if(!sbIsAuthorizedAdmin()){sbLockAdmin();return Promise.resolve()}
+  if(sbAdminPaging.loading)return Promise.resolve();
+  var fresh=reset!==false;
+  var token=++sbAdminPaging.token;
+  var offset=fresh?0:sbAdminPaging.offset;
+  sbAdminPaging.loading=true;
+  var moreBtn=$("#admin-load-more");if(moreBtn)moreBtn.disabled=true;
+  var q=$("#admin-search").value.trim();
+  var agentIdsJob=q
+    ?sbRest("agents","select=owner_id&name=ilike.*"+
+        encodeURIComponent(q.replace(/[,()*%]/g," ").trim())+
+        "*&order=created_at.desc&limit=100")
+        .then(function(rows){
+          var seen={},ids=[];
+          (rows||[]).forEach(function(r){
+            if(r.owner_id&&!seen[r.owner_id]){seen[r.owner_id]=true;ids.push(r.owner_id)}
+          });
+          return ids;
+        }).catch(function(){return []})
+    :Promise.resolve([]);
+  return Promise.all([sbAdminFilterIds(),agentIdsJob,
+    fresh?sbLoadAdminStatsAndPending():Promise.resolve()])
+  .then(function(parts){
+    if(token!==sbAdminPaging.token)return null;
+    var ids=parts[0],agentIds=parts[1];
+    if(ids&&!ids.length){
+      return {profiles:[],total:0,agents:[],subscriptions:[],payments:[],knowledge:[]};
+    }
+    return sbRest("profiles",sbAdminProfileQuery(offset,ids,agentIds),{countExact:true})
+      .then(function(profiles){
+        profiles=profiles||[];
+        var total=profiles.totalCount!=null?profiles.totalCount:null;
+        var pageIds=profiles.map(function(pr){return pr.id});
+        if(!pageIds.length)
+          return {profiles:profiles,total:total,agents:[],subscriptions:[],payments:[],knowledge:[]};
+        var inList="in.("+pageIds.join(",")+")";
+        return Promise.all([
+          sbRest("agents","select=*&owner_id="+inList+"&order=created_at.desc"),
+          sbRest("subscriptions","select=*&member_id="+inList+"&order=created_at.desc"),
+          sbRest("payments","select=*&member_id="+inList+"&order=created_at.desc"),
+          sbRest("knowledge_items","select=id,owner_id,size_bytes&owner_id="+inList+"&limit=10000")
+        ]).then(function(rel){
+          return {profiles:profiles,total:total,agents:rel[0]||[],
+            subscriptions:rel[1]||[],payments:rel[2]||[],knowledge:rel[3]||[]};
+        });
+      });
+  }).then(function(data){
+    if(!data||token!==sbAdminPaging.token)return;
+    var mapped=data.profiles.map(function(profile){
+      var agent=data.agents.filter(function(a){return a.owner_id===profile.id})[0]||null;
+      var memberSubs=data.subscriptions.filter(function(x){return x.member_id===profile.id});
+      var memberPayments=data.payments.filter(function(x){return x.member_id===profile.id});
+      var payment=memberPayments[0]||null;
+      var subscription=payment&&payment.subscription_id
+        ?memberSubs.filter(function(x){return x.id===payment.subscription_id})[0]||memberSubs[0]
+        :memberSubs[0]||null;
+      var items=data.knowledge.filter(function(k){return k.owner_id===profile.id});
+      var used=items.reduce(function(sum,k){return sum+(Number(k.size_bytes)||0)},0);
+      return sbMapMember(profile,agent,items.length,subscription,payment,memberPayments,used);
+    });
+    adminMembers=fresh?mapped:adminMembers.concat(mapped.filter(function(m){
+      return !adminMembers.some(function(old){return String(old.id)===String(m.id)});
+    }));
+    sbAdminPaging.offset=offset+data.profiles.length;
+    sbAdminPaging.total=data.total;
+    sbAdminPaging.hasMore=data.total!=null
+      ?sbAdminPaging.offset<data.total
+      :data.profiles.length===SB_ADMIN_PAGE_SIZE;
+    if(fresh&&(!adminState.selectedId||
+        !adminMembers.some(function(m){return String(m.id)===String(adminState.selectedId)})))
+      adminState.selectedId=adminMembers.length?adminMembers[0].id:null;
+    renderAdmin();
+  }).catch(function(err){
+    if(token===sbAdminPaging.token)
+      toast(err.message||"تعذّر تحميل بيانات الإدارة — حاول مجددًا");
+  }).then(function(){
+    if(token===sbAdminPaging.token){
+      sbAdminPaging.loading=false;
+      var btn=$("#admin-load-more");
+      if(btn){btn.hidden=!sbAdminPaging.hasMore;btn.disabled=false}
+    }
+  });
+}
+var adminLoadMoreBtn=$("#admin-load-more");
+if(adminLoadMoreBtn)adminLoadMoreBtn.addEventListener("click",function(){
+  sbLoadAdminData(false);
+});
+var sbAdminSearchTimer=null;
+var adminSearchEl=$("#admin-search");
+if(adminSearchEl)adminSearchEl.addEventListener("input",function(){
+  clearTimeout(sbAdminSearchTimer);
+  sbAdminSearchTimer=setTimeout(function(){
+    if(sbIsAuthorizedAdmin()&&adminState.unlocked)sbLoadAdminData(true);
+  },350);
+});
+["#admin-filter-status","#admin-filter-plan","#admin-filter-lang",
+ "#admin-filter-date","#admin-filter-country"].forEach(function(sel){
+  var el=$(sel);
+  if(el)el.addEventListener("change",function(){
+    if(sbIsAuthorizedAdmin()&&adminState.unlocked)sbLoadAdminData(true);
+  });
+});
+var adminFilterClearBtn=$("#admin-filter-clear");
+if(adminFilterClearBtn)adminFilterClearBtn.addEventListener("click",function(){
+  if(sbIsAuthorizedAdmin()&&adminState.unlocked)sbLoadAdminData(true);
+});
 settlePendingPayment=function(id,approved){
   if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
   var p=pendingPayments.filter(function(x){return String(x.id)===String(id)})[0];
@@ -8479,6 +8883,8 @@ settlePendingPayment=function(id,approved){
     adminLog(approved?"اعتماد دفع مباشر وتنشيط الاشتراك":"رفض دفع مباشر — "+reason,
       member?member.name:"");
     toast(approved?"اعتُمد الدفع ونُشّط الاشتراك":"رُفض الدفع — "+reason);
+    if(approved)return sbApplyPlanQuota(p.memberId,SB_PLAN_DB[p.plan]||"month")
+      .then(function(){return sbLoadAdminData()});
     return sbLoadAdminData();
   }).then(function(){
     if(String(p.memberId)===String(sbUserId()))return sbLoadCurrentMember();
@@ -8490,7 +8896,7 @@ function sbAdminLogin(form){
   var email=$("#admin-email").value.trim().toLowerCase();
   var pass=$("#admin-password").value;
   var err=$("#admin-login-error");
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||pass.length<6){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||pass.length<6){
     err.textContent="أدخل بريدًا صحيحًا وكلمة مرور من ٦ خانات فأكثر.";
     err.classList.add("show");return;
   }
@@ -8517,6 +8923,29 @@ function sbAdminLogin(form){
     err.classList.add("show");
   });
 }
+var adminDetailEl=$("#admin-detail");
+if(adminDetailEl)adminDetailEl.addEventListener("click",function(ev){
+  if(!ev.target.closest||!ev.target.closest("#admin-quota-save"))return;
+  if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
+  var m=findMember(adminState.selectedId);if(!m)return;
+  var input=$("#admin-quota-input");
+  var quota=Math.round(Number(input&&input.value));
+  if(!quota||quota<1||quota>100000){toast("أدخل حصة صحيحة بالميغابايت");return}
+  var btn=$("#admin-quota-save");btn.disabled=true;
+  sbRest("profiles","id=eq."+encodeURIComponent(m.id),{
+    method:"PATCH",body:{storage_quota_mb:quota}
+  }).then(function(){
+    m.storageQuotaMb=quota;
+    if(sbProfile&&String(sbProfile.id)===String(m.id)){
+      sbProfile.storage_quota_mb=quota;sbRenderStorage();
+    }
+    adminLog("تعديل حصة مساحة البيانات",m.name);
+    toast("حُفظت حصة مساحة البيانات");renderAdmin();
+  }).catch(function(err){
+    btn.disabled=false;
+    toast(err.message||"تعذّر حفظ الحصة — حاول مجددًا");
+  });
+});
 function sbAdminMemberAction(action,m){
   if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
   var status=action==="suspend"?"suspended":
@@ -8537,6 +8966,9 @@ function sbAdminMemberAction(action,m){
     toast(action==="suspend"
       ?"أُوقفت خدمة «"+m.name+"» مؤقتًا: توقف وكيله ورابطه ورمز QR، وبقيت بياناته محفوظة"
       :"نُشّط حساب «"+m.name+"» وأصبح وكيله يعمل");
+    if(action==="activate")
+      return sbApplyPlanQuota(m.id,SB_PLAN_DB[m.plan]||"free_week")
+        .then(function(){return sbLoadAdminData()});
     return sbLoadAdminData();
   }).then(function(){sbLoadPublicClients()})
   .catch(function(err){toast(err.message||"تعذّر تحديث حساب العضو — حاول مجددًا")});
@@ -8582,27 +9014,95 @@ function sbSignOut(fromAdmin){
   if(!sbSession){done();return}
   sbRequest("/auth/v1/logout",{method:"POST",body:{}}).then(done).catch(done);
 }
-function sbLoadPublicClients(){
-  return sbRest("agents",
-    "select=name,slug,avatar_path,allowed_languages,default_language,whatsapp,country_code,is_published,created_at"+
-    "&is_published=eq.true&order=created_at.desc",{auth:false})
-    .then(function(rows){
-      sbPublicClients=rows||[];
-      renderClients();
-      return sbPublicClients;
-    }).catch(function(){
-      sbPublicClients=[];renderClients();return [];
+/* ===== platform clients: server-side pages + limited first batch ===== */
+var SB_CLIENTS_PAGE=12;
+var sbClientsPaging={offset:0,total:null,filteredTotal:null,hasMore:false,
+  loading:false,token:0,batch:SB_CLIENTS_PAGE,countsAt:0};
+var sbClientsCountryCounts=null;
+function sbLoadPublicClients(reset){
+  var fresh=reset!==false;
+  var token=++sbClientsPaging.token;
+  var offset=fresh?0:sbClientsPaging.offset;
+  if(fresh){sbClientsPaging.batch=SB_CLIENTS_PAGE;sbClientsPaging.offset=0}
+  sbClientsPaging.loading=true;
+  var q=clientsQuery.trim();
+  var params=["select=name,slug,avatar_path,allowed_languages,default_language,whatsapp,country_code,is_published,created_at",
+    "is_published=eq.true","order=created_at.desc",
+    "limit="+SB_CLIENTS_PAGE,"offset="+offset];
+  if(clientsCountry!=="ALL")params.push("country_code=eq."+encodeURIComponent(clientsCountry));
+  if(q){
+    var safe=q.replace(/[,()*%]/g," ").trim();
+    if(safe){
+      var pat="*"+encodeURIComponent(safe)+"*";
+      params.push("or=(name.ilike."+pat+",slug.ilike."+pat+")");
+    }
+  }
+  var pageJob=sbRest("agents",params.join("&"),{auth:false,countExact:true});
+  var totalsJob=Promise.resolve();
+  if(fresh&&Date.now()-sbClientsPaging.countsAt>60000){
+    totalsJob=Promise.all([
+      sbRest("agents","select=id&is_published=eq.true&limit=1",{auth:false,countExact:true})
+        .then(function(rows){return rows&&rows.totalCount!=null?rows.totalCount:null})
+        .catch(function(){return null}),
+      sbRest("agents","select=country_code&is_published=eq.true&limit=10000",{auth:false})
+        .catch(function(){return null})
+    ]).then(function(parts){
+      if(parts[0]!=null)sbClientsPaging.total=parts[0];
+      if(parts[1]){
+        var counts={};
+        parts[1].forEach(function(r){
+          if(r.country_code)counts[r.country_code]=(counts[r.country_code]||0)+1;
+        });
+        sbClientsCountryCounts=counts;
+        sbClientsPaging.countsAt=Date.now();
+      }
     });
+  }
+  return Promise.all([pageJob,totalsJob]).then(function(parts){
+    if(token!==sbClientsPaging.token)return sbPublicClients;
+    var rows=parts[0]||[];
+    sbClientsPaging.filteredTotal=rows.totalCount!=null?rows.totalCount:null;
+    if(clientsCountry==="ALL"&&!q&&sbClientsPaging.filteredTotal!=null)
+      sbClientsPaging.total=sbClientsPaging.filteredTotal;
+    sbPublicClients=fresh?rows:sbPublicClients.concat(rows.filter(function(r){
+      return !sbPublicClients.some(function(old){return old.slug===r.slug});
+    }));
+    sbClientsPaging.offset=offset+rows.length;
+    sbClientsPaging.hasMore=sbClientsPaging.filteredTotal!=null
+      ?sbClientsPaging.offset<sbClientsPaging.filteredTotal
+      :rows.length===SB_CLIENTS_PAGE;
+    renderClients();
+    return sbPublicClients;
+  }).catch(function(){
+    if(token===sbClientsPaging.token){
+      if(fresh){sbPublicClients=[];sbClientsPaging.filteredTotal=0}
+      sbClientsPaging.hasMore=false;
+      renderClients();
+    }
+    return sbPublicClients;
+  }).then(function(result){
+    if(token===sbClientsPaging.token){
+      sbClientsPaging.loading=false;
+      renderClients();
+    }
+    return result;
+  });
 }
 renderClients=function(){
   var totalEl=$("#clients-total");if(!totalEl)return;
-  totalEl.textContent=sbPublicClients.length;
+  totalEl.textContent=sbClientsPaging.total!=null?sbClientsPaging.total:sbPublicClients.length;
   var filters=$("#country-filters");filters.innerHTML="";
   var counts={};
-  sbPublicClients.forEach(function(agent){
-    var cc=agent.country_code||sbCountryFromSlug(agent.slug);
-    if(cc)counts[cc]=(counts[cc]||0)+1;
-  });
+  if(sbClientsCountryCounts){
+    Object.keys(sbClientsCountryCounts).forEach(function(cc){
+      counts[cc]=sbClientsCountryCounts[cc];
+    });
+  }else{
+    sbPublicClients.forEach(function(agent){
+      var cc=agent.country_code||sbCountryFromSlug(agent.slug);
+      if(cc)counts[cc]=(counts[cc]||0)+1;
+    });
+  }
   mergeDemoCounts(counts);
   function chip(code,label,count){
     var b=document.createElement("button");b.type="button";
@@ -8613,10 +9113,13 @@ renderClients=function(){
     var nameEl=b.querySelector(".cname");
     if(code==="ALL")nameEl.textContent=label;
     else{nameEl.setAttribute("data-no-i18n","");nameEl.textContent=label}
-    b.addEventListener("click",function(){clientsCountry=code;renderClients()});
+    b.addEventListener("click",function(){
+      clientsCountry=code;sbLoadPublicClients(true);
+    });
     filters.appendChild(b);
   }
-  chip("ALL","عرض الكل",sbPublicClients.length+DEMO_CLIENTS.length);
+  var realTotal=sbClientsPaging.total!=null?sbClientsPaging.total:sbPublicClients.length;
+  chip("ALL","عرض الكل",realTotal+DEMO_CLIENTS.length);
   Object.keys(counts).sort(function(a,b){
     return counts[b]-counts[a]||countryName(a).localeCompare(countryName(b));
   }).forEach(function(code){chip(code,countryName(code),counts[code])});
@@ -8627,9 +9130,18 @@ renderClients=function(){
     return true;
   });
   var demo=demoVisible();
-  $("#clients-visible").textContent="الظاهر: "+(visible.length+demo.length);
-  $("#clients-empty").hidden=(visible.length+demo.length)>0;
-  $("#clients-grid").innerHTML=visible.map(function(agent){
+  var batch=sbClientsPaging.batch;
+  var shownReal=visible.slice(0,batch),shownDemo=demo.slice(0,batch);
+  var filteredReal=sbClientsPaging.filteredTotal!=null
+    ?sbClientsPaging.filteredTotal:visible.length;
+  $("#clients-visible").textContent="الظاهر: "+(filteredReal+demo.length);
+  $("#clients-empty").hidden=(shownReal.length+shownDemo.length)>0;
+  var moreBtn=$("#clients-load-more");
+  if(moreBtn){
+    moreBtn.hidden=!(sbClientsPaging.hasMore||demo.length>batch||visible.length>batch);
+    moreBtn.disabled=!!sbClientsPaging.loading;
+  }
+  $("#clients-grid").innerHTML=shownReal.map(function(agent){
     var initial=escHtml((agent.name||"ع").trim()[0]||"ع");
     var avatarUrl=sbPublicAvatarUrl(agent.avatar_path);
     var avatar=avatarUrl
@@ -8648,8 +9160,20 @@ renderClients=function(){
         langs+'</div>'+
       '<p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/a/'+
         encodeURIComponent(agent.slug)+'">فتح الوكيل</a></p></article>';
-  }).join("")+demo.map(demoCardHtml).join("");
+  }).join("")+shownDemo.map(demoCardHtml).join("");
 };
+var clientsLoadMoreBtn=$("#clients-load-more");
+if(clientsLoadMoreBtn)clientsLoadMoreBtn.addEventListener("click",function(){
+  sbClientsPaging.batch+=SB_CLIENTS_PAGE;
+  if(sbClientsPaging.hasMore&&!sbClientsPaging.loading)sbLoadPublicClients(false);
+  else renderClients();
+});
+var sbClientsSearchTimer=null;
+var clientsSearchEl=$("#clients-search");
+if(clientsSearchEl)clientsSearchEl.addEventListener("input",function(){
+  clearTimeout(sbClientsSearchTimer);
+  sbClientsSearchTimer=setTimeout(function(){sbLoadPublicClients(true)},350);
+});
 function sbApplyPublicAgent(agent,link){
   state.name=agent.name||state.name;
   $("#agent-name-input").value=state.name;$("#reg-agent-name").value=state.name;
@@ -8676,6 +9200,7 @@ function sbApplyPublicAgent(agent,link){
   chatBody.innerHTML="";
   addAgent(LANGS[state.lang].greet.replace("{name}",state.name),"greet");
   goto("chat");
+  if(window.__micoReveal)window.__micoReveal();
 }
 var sbLegacyOpenAgentFromUrl=openAgentFromUrl;
 openAgentFromUrl=function(){
@@ -8685,6 +9210,7 @@ openAgentFromUrl=function(){
       agentVisitorMode=false;document.body.classList.remove("agent-visitor");
       if(sbSession)sbLoadCurrentMember();
     }
+    if(window.__micoReveal)window.__micoReveal();
     return false;
   }
   agentVisitorMode=true;
@@ -8783,7 +9309,7 @@ $("#member-login-form").addEventListener("submit",function(ev){
 $("#member-login-forgot").addEventListener("click",function(){
   var email=$("#member-login-email").value.trim().toLowerCase();
   var err=$("#member-login-error");
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     err.textContent="أدخل بريدك الإلكتروني أولًا";err.classList.add("show");
     $("#member-login-email").focus();return;
   }
@@ -8847,7 +9373,7 @@ updateDashboardCountry=function(){
 var sbLegacyUpdateTrial=updateTrial;
 updateTrial=function(){sbLegacyUpdateTrial();sbSyncSignedOutState()};
 var sbLegacyRefreshLocalizedDynamic=refreshLocalizedDynamic;
-refreshLocalizedDynamic=function(){sbLegacyRefreshLocalizedDynamic();sbSyncSignedOutState()};
+refreshLocalizedDynamic=function(){sbLegacyRefreshLocalizedDynamic();sbSyncSignedOutState();sbRenderStorage()};
 var sbLegacyApplyAgent=applyAgent;
 applyAgent=function(){sbLegacyApplyAgent();sbSyncSignedOutState()};
 var sbLegacySyncPublish=syncPublish;
@@ -8873,9 +9399,9 @@ syncPublish=function(){
   var card=$("#share-card");if(card)card.classList.add("is-off");
   var off=$("#share-card .qr-off");if(off)off.textContent="سجّل دخولك أو أكمل تسجيلك لنشر وكيلك";
   var urlInput=$("#publish-url");
-  if(urlInput){urlInput.value="";urlInput.placeholder="#/a/your-agent";urlInput.disabled=true}
-  var linkText=$("#publish-link-text");if(linkText)linkText.textContent="#/a/your-agent";
-  $$(".publish-example").forEach(function(e){e.textContent="#/a/your-agent"});
+  if(urlInput){urlInput.value="";urlInput.placeholder="#/a/x7k2p9";urlInput.disabled=true}
+  var linkText=$("#publish-link-text");if(linkText)linkText.textContent="#/a/x7k2p9";
+  $$(".publish-example").forEach(function(e){e.textContent="#/a/x7k2p9"});
   ["#publish-copy","#publish-download","#publish-regen"].forEach(function(sel){
     var el=$(sel);if(el)el.disabled=true;
   });
@@ -9025,7 +9551,7 @@ syncPublish();
       {cap:"افتح «نشر الوكيل» من مساحة العضو",html:nav("نشر الوكيل")},
       {cap:"انسخ رابط وكيلك الجاهز للنشر",html:'<h4>نشر الوكيل</h4>'+
         '<div class="gm-field"><span>رابط الوكيل</span><div class="gm-linkrow">'+
-        '<span class="gm-link">'+IC.link+'<span dir="ltr" data-no-i18n>#/a/agent</span></span>'+
+        '<span class="gm-link">'+IC.link+'<span dir="ltr" data-no-i18n>#/a/x7k2p9</span></span>'+
         '<span class="gm-btn gm-tap">'+IC.copy+'نسخ الرابط</span></div></div>'+
         '<span class="gm-copied">'+IC.check+'تم النسخ</span>'},
       {cap:"حمّل رمز QR وشاركه في أي مكان",html:'<div class="gm-center">'+QR_SVG+
@@ -9339,12 +9865,24 @@ Object.assign(I18N.zh,{"8 خطوات": "8 步", "6 خطوات": "6 步"});
 Object.assign(I18N.ru,{"8 خطوات": "8 шагов", "6 خطوات": "6 шагов"});
 Object.assign(I18N.hi,{"8 خطوات": "8 चरण", "6 خطوات": "6 चरण"});
 Object.assign(I18N.es,{"8 خطوات": "8 pasos", "6 خطوات": "6 pasos"});
+Object.assign(I18N.en,{"رابط مختصر":"Short link"});
+Object.assign(I18N.fr,{"رابط مختصر":"Lien court"});
+Object.assign(I18N.zh,{"رابط مختصر":"短链接"});
+Object.assign(I18N.ru,{"رابط مختصر":"Короткая ссылка"});
+Object.assign(I18N.hi,{"رابط مختصر":"छोटा लिंक"});
+Object.assign(I18N.es,{"رابط مختصر":"Enlace corto"});
+Object.assign(I18N.en,{"عرض المزيد":"Show more","مساحة بيانات قاعدة المعرفة":"Knowledge base storage","المتبقي:":"Remaining:","المستخدم":"Used","الحصة":"Quota","تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك":"You have exceeded your allocated knowledge base storage","حصة مساحة البيانات (MB)":"Storage quota (MB)","حفظ الحصة":"Save quota","حُفظت حصة مساحة البيانات":"Storage quota saved","أدخل حصة صحيحة بالميغابايت":"Enter a valid quota in MB"});
+Object.assign(I18N.fr,{"عرض المزيد":"Afficher plus","مساحة بيانات قاعدة المعرفة":"Stockage de la base de connaissances","المتبقي:":"Restant :","المستخدم":"Utilisé","الحصة":"Quota","تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك":"Vous avez dépassé le stockage alloué à votre base de connaissances","حصة مساحة البيانات (MB)":"Quota de stockage (Mo)","حفظ الحصة":"Enregistrer le quota","حُفظت حصة مساحة البيانات":"Quota de stockage enregistré","أدخل حصة صحيحة بالميغابايت":"Saisissez un quota valide en Mo"});
+Object.assign(I18N.zh,{"عرض المزيد":"显示更多","مساحة بيانات قاعدة المعرفة":"知识库存储空间","المتبقي:":"剩余：","المستخدم":"已用","الحصة":"配额","تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك":"您已超出分配的知识库存储空间","حصة مساحة البيانات (MB)":"存储配额 (MB)","حفظ الحصة":"保存配额","حُفظت حصة مساحة البيانات":"存储配额已保存","أدخل حصة صحيحة بالميغابايت":"请输入有效的 MB 配额"});
+Object.assign(I18N.ru,{"عرض المزيد":"Показать ещё","مساحة بيانات قاعدة المعرفة":"Хранилище базы знаний","المتبقي:":"Осталось:","المستخدم":"Использовано","الحصة":"Квота","تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك":"Вы превысили выделенное хранилище базы знаний","حصة مساحة البيانات (MB)":"Квота хранилища (МБ)","حفظ الحصة":"Сохранить квоту","حُفظت حصة مساحة البيانات":"Квота хранилища сохранена","أدخل حصة صحيحة بالميغابايت":"Введите корректную квоту в МБ"});
+Object.assign(I18N.hi,{"عرض المزيد":"और दिखाएँ","مساحة بيانات قاعدة المعرفة":"ज्ञान आधार संग्रहण","المتبقي:":"शेष:","المستخدم":"उपयोग किया गया","الحصة":"कोटा","تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك":"आपने अपने आवंटित ज्ञान आधार संग्रहण को पार कर लिया है","حصة مساحة البيانات (MB)":"संग्रहण कोटा (MB)","حفظ الحصة":"कोटा सहेजें","حُفظت حصة مساحة البيانات":"संग्रहण कोटा सहेजा गया","أدخل حصة صحيحة بالميغابايت":"MB में सही कोटा दर्ज करें"});
+Object.assign(I18N.es,{"عرض المزيد":"Mostrar más","مساحة بيانات قاعدة المعرفة":"Almacenamiento de la base de conocimientos","المتبقي:":"Restante:","المستخدم":"Usado","الحصة":"Cuota","تجاوزت مساحة بيانات قاعدة المعرفة المخصصة لك":"Has superado el almacenamiento asignado a tu base de conocimientos","حصة مساحة البيانات (MB)":"Cuota de almacenamiento (MB)","حفظ الحصة":"Guardar cuota","حُفظت حصة مساحة البيانات":"Cuota de almacenamiento guardada","أدخل حصة صحيحة بالميغابايت":"Introduce una cuota válida en MB"});
 window.__i18nText=i18nText;
 function setUILang(code,persist){
   if(UI_CODES.indexOf(code)===-1)code="en";
   uiLang=code;
   if(persist!==false){
-    try{window.localStorage.setItem("mico-ui-lang",code)}catch(e){}
+    try{window.localStorage.removeItem("mico-ui-lang")}catch(e){} /* session-only choice: never saved, a reload starts again in English */
   }
   document.documentElement.lang=code==="zh"?"zh-CN":code;
   document.documentElement.dir=code==="ar"?"rtl":"ltr";
@@ -9357,7 +9895,7 @@ function setUILang(code,persist){
     setCurrency(LANG_CURRENCY[UI_CODES.indexOf(code)],false);
 }
 window.setUILang=setUILang;
-window.__setUILangByIndex=function(i){setUILang(UI_CODES[i]||"ar")};
+window.__setUILangByIndex=function(i){setUILang(UI_CODES[i]||"en")};
 $$(".agent-name,.agent-initial").forEach(function(e){e.setAttribute("data-no-i18n","")});
 $("#ui-lang").addEventListener("change",function(){setUILang(this.value)});
 $("#sup-lang").addEventListener("change",function(){setUILang(this.value)});
@@ -9368,10 +9906,15 @@ var i18nObserver=new MutationObserver(function(muts){
   });
 });
 i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
-var savedUiLang=null;
-try{savedUiLang=window.localStorage.getItem("mico-ui-lang")}catch(e){}
-setUILang(savedUiLang||"en",false); /* first visit starts in English */
-openAgentFromUrl();
+/* English is the default start language on EVERY fresh opening/reload:
+   any previously saved platform language is removed and ignored, with
+   English selected in the dropdown. The visitor can still switch to
+   any of the 7 languages during the session; a reload/new visit starts
+   again in English. Exception: a published agent page (#/a/<slug>)
+   applies that agent's member-chosen default operating language. */
+try{window.localStorage.removeItem("mico-ui-lang")}catch(e){}
+setUILang("en",false);
+if(!openAgentFromUrl()&&window.__micoReveal)window.__micoReveal();
 window.addEventListener("hashchange",function(){openAgentFromUrl()});
 
 })();
