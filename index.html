@@ -1729,6 +1729,9 @@ html[lang="zh"] .sup-q,html[lang="hi"] .sup-q{font-family:"IBM Plex Sans Arabic"
 .country-chip.sel .cc{background:rgba(255,255,255,.22);color:#fff}
 .country-chip .n{font-family:"Changa",sans-serif}
 .clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.clients-total-demo b{color:var(--clay-dark)}
+.client-card .avatar.demo-av{font-size:26px;letter-spacing:.02em}
+.badge.demo-badge{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
 .client-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px;text-align:center;box-shadow:var(--shadow)}
 .client-card .avatar{margin-inline:auto}
 .client-card h4{font-family:"Changa","IBM Plex Sans Arabic",sans-serif;font-size:18px;margin:12px 0 2px;overflow-wrap:anywhere}
@@ -1936,9 +1939,10 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <span class="clients-globe" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
         <div class="grow">
           <h3 id="clients-title">عملاء المنصة</h3>
-          <p class="muted">الوكلاء المنشورون على المنصة</p>
+          <p class="muted">عملاء حقيقيون ووكلاء نموذجيون حول العالم</p>
         </div>
         <div class="clients-total"><b id="clients-total">0</b><span>الوكلاء المنشورون</span></div>
+        <div class="clients-total clients-total-demo"><b id="clients-demo-total">35</b><span>وكلاء نموذجيون حول العالم</span></div>
         <button type="button" class="btn btn-clay" id="clients-toggle" aria-expanded="true" aria-controls="clients-panel">
           <svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
           عرض العملاء حسب الدولة
@@ -6989,6 +6993,102 @@ function updateDashboardContact(){
   el.textContent=(email||phone)?
     "البريد الإلكتروني: "+(email||"—")+" · رقم الجوال: "+(phone||"—"):"";
 }
+
+/* ---------- global demo showcase: 5 sample agents per language ----------
+   Invented businesses shown beside real published agents, always with a
+   "demo agent" badge, and never counted in the real published total. */
+var DEMO_LANG_NATIVE={en:"English",fr:"Français",zh:"中文",ru:"Русский",hi:"हिन्दी",es:"Español",ar:"العربية"};
+var DEMO_BY_LANG={
+en:[
+ {name:"Harbor Pine Dental",cc:"US",sector:"طب الأسنان",mono:"HP"},
+ {name:"Northgate Legal",cc:"GB",sector:"المحاماة",mono:"NL"},
+ {name:"Maple Route Logistics",cc:"CA",sector:"اللوجستيات",mono:"MR"},
+ {name:"Coral Coast Realty",cc:"AU",sector:"العقارات",mono:"CC"},
+ {name:"Orchid Lane Learning",cc:"SG",sector:"التعليم",mono:"OL"}],
+fr:[
+ {name:"Maison Lumière Beauté",cc:"FR",sector:"التجميل",mono:"ML"},
+ {name:"Horizon Immobilier",cc:"BE",sector:"العقارات",mono:"HI"},
+ {name:"Maison Léman",cc:"CH",sector:"الضيافة",mono:"ML"},
+ {name:"Librairie Saint-Laurent",cc:"CA",sector:"التجزئة",mono:"SL"},
+ {name:"Atlas Conseil Juridique",cc:"MA",sector:"المحاماة",mono:"AC"}],
+zh:[
+ {name:"明州口腔诊所",cc:"CN",sector:"طب الأسنان",mono:"明"},
+ {name:"青禾教育中心",cc:"TW",sector:"التعليم",mono:"青"},
+ {name:"星桥物流",cc:"SG",sector:"اللوجستيات",mono:"星"},
+ {name:"维港置业",cc:"HK",sector:"العقارات",mono:"维"},
+ {name:"槟城风味餐厅",cc:"MY",sector:"المطاعم",mono:"槟"}],
+ru:[
+ {name:"Клиника «Северная Звезда»",cc:"RU",sector:"العيادات",mono:"СЗ"},
+ {name:"Каспий Логистика",cc:"KZ",sector:"اللوجستيات",mono:"КЛ"},
+ {name:"Агентство «Ворота Минска»",cc:"BY",sector:"العقارات",mono:"ВМ"},
+ {name:"Учебный центр «Илм»",cc:"UZ",sector:"التعليم",mono:"Ил"},
+ {name:"Автосервис «Ала-Тоо»",cc:"KG",sector:"السيارات",mono:"АТ"}],
+hi:[
+ {name:"आरोग्य दंत चिकित्सालय",cc:"IN",sector:"طب الأسنان",mono:"आ"},
+ {name:"प्रवासी शिक्षा केंद्र",cc:"AE",sector:"التعليم",mono:"प्र"},
+ {name:"शिकागो रसोई",cc:"US",sector:"المطاعم",mono:"शि"},
+ {name:"लंदन सौंदर्य स्टूडियो",cc:"GB",sector:"التجميل",mono:"लं"},
+ {name:"टोरंटो रियल एस्टेट समूह",cc:"CA",sector:"العقارات",mono:"टो"}],
+es:[
+ {name:"Clínica Dental Sol",cc:"ES",sector:"طب الأسنان",mono:"CS"},
+ {name:"Cocina La Herradura",cc:"MX",sector:"المطاعم",mono:"LH"},
+ {name:"Estudio Jurídico del Plata",cc:"AR",sector:"المحاماة",mono:"EP"},
+ {name:"Inmobiliaria Andina",cc:"CO",sector:"العقارات",mono:"IA"},
+ {name:"Academia Pacífico",cc:"CL",sector:"التعليم",mono:"AP"}],
+ar:[
+ {name:"عيادات واحة الشفاء",cc:"SA",sector:"العيادات",mono:"و"},
+ {name:"مجموعة الخليج للعقارات",cc:"AE",sector:"العقارات",mono:"خ"},
+ {name:"مطعم النيل الأصيل",cc:"EG",sector:"المطاعم",mono:"ن"},
+ {name:"أكاديمية الخليج للتعليم",cc:"BH",sector:"التعليم",mono:"أ"},
+ {name:"مكتب الدوحة للمحاماة",cc:"QA",sector:"المحاماة",mono:"د"}]
+};
+/* interleaved round-robin across languages/countries for a global mix */
+var DEMO_CLIENTS=(function(){
+  var order=["en","fr","zh","ru","hi","es","ar"],out=[],i,j;
+  for(i=0;i<5;i++)for(j=0;j<order.length;j++){
+    var d=DEMO_BY_LANG[order[(j+i)%order.length]][i];
+    out.push({name:d.name,cc:d.cc,sector:d.sector,mono:d.mono,lang:order[(j+i)%order.length]});
+  }
+  return out;
+})();
+var DEMO_COLORS=[["#123332","#F6F0E6"],["#D95D39","#FFF7EA"],["#7A8450","#F6F0E6"],
+ ["#E9A13B","#123332"],["#AE4526","#FFF7EA"],["#1B4441","#F6F0E6"],["#5C6638","#F6F0E6"]];
+function demoCountryCounts(){
+  var counts={};
+  DEMO_CLIENTS.forEach(function(d){counts[d.cc]=(counts[d.cc]||0)+1});
+  return counts;
+}
+function demoVisible(){
+  var q=clientsQuery.trim().toLowerCase();
+  return DEMO_CLIENTS.filter(function(d){
+    if(clientsCountry!=="ALL"&&d.cc!==clientsCountry)return false;
+    if(q){
+      var hay=(d.name+" "+d.sector+" "+DEMO_LANG_NATIVE[d.lang]+" "+d.cc+" "+
+        countryNameIn(d.cc,"ar")+" "+countryNameIn(d.cc,"en")).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
+  });
+}
+function demoCardHtml(d,idx){
+  var c=DEMO_COLORS[idx%DEMO_COLORS.length];
+  return '<article class="client-card demo-card">'+
+    '<div class="avatar av-76 demo-av" data-no-i18n aria-hidden="true" style="background:'+c[0]+';color:'+c[1]+'"><span>'+escHtml(d.mono)+'</span></div>'+
+    '<h4 dir="auto" data-no-i18n>'+escHtml(d.name)+'</h4>'+
+    '<p class="agent-line">'+escHtml(d.sector)+'</p>'+
+    '<div class="client-meta">'+
+      '<span class="badge"><span data-no-i18n>'+escHtml(countryName(d.cc))+'</span> <span dir="ltr">('+escHtml(d.cc)+')</span></span>'+
+      '<span class="badge" data-no-i18n>'+escHtml(DEMO_LANG_NATIVE[d.lang])+'</span>'+
+      '<span class="badge demo-badge">وكيل نموذجي</span>'+
+    '</div></article>';
+}
+function mergeDemoCounts(counts){
+  var demo=demoCountryCounts();
+  Object.keys(demo).forEach(function(cc){counts[cc]=(counts[cc]||0)+demo[cc]});
+  var el=$("#clients-demo-total");if(el)el.textContent=DEMO_CLIENTS.length;
+  return counts;
+}
+
 function clientVisible(m){
   return true; /* every registered member appears automatically by country */
 }
@@ -7009,7 +7109,8 @@ function renderClients(){
   var counts={};
   adminMembers.forEach(function(m){if(m.country)counts[m.country]=(counts[m.country]||0)+1});
   totalEl.textContent=adminMembers.length;
-  renderAdminCountryFilter(counts);
+  renderAdminCountryFilter(counts); /* admin filter: real members only, never demo */
+  mergeDemoCounts(counts);
   var filters=$("#country-filters");filters.innerHTML="";
   function chip(code,label,count){
     var b=document.createElement("button");b.type="button";
@@ -7023,7 +7124,7 @@ function renderClients(){
     b.addEventListener("click",function(){clientsCountry=code;renderClients()});
     filters.appendChild(b);
   }
-  chip("ALL","عرض الكل",adminMembers.length);
+  chip("ALL","عرض الكل",adminMembers.length+DEMO_CLIENTS.length);
   Object.keys(counts).sort(function(a,b){
     return counts[b]-counts[a]||countryName(a).localeCompare(countryName(b));
   }).forEach(function(code){chip(code,countryName(code),counts[code])});
@@ -7034,8 +7135,9 @@ function renderClients(){
     if(q&&(m.name+" "+m.agent).toLowerCase().indexOf(q)===-1)return false;
     return true;
   });
-  $("#clients-visible").textContent="الظاهر: "+visible.length;
-  $("#clients-empty").hidden=visible.length>0;
+  var demo=demoVisible();
+  $("#clients-visible").textContent="الظاهر: "+(visible.length+demo.length);
+  $("#clients-empty").hidden=(visible.length+demo.length)>0;
   $("#clients-grid").innerHTML=visible.map(function(m){
     var initial=escHtml((m.agent||m.name||"ع").trim()[0]||"ع");
     var avatar=m.logoUrl
@@ -7047,7 +7149,7 @@ function renderClients(){
       '<div class="client-meta"><span class="badge">'+(m.type==="org"?"مؤسسة":"شخص")+'</span>'+
       '<span class="badge"><span data-no-i18n>'+escHtml(countryName(m.country))+'</span> <span dir="ltr">('+escHtml(m.country||"—")+')</span></span></div>'+
       '</article>';
-  }).join("");
+  }).join("")+demo.map(demoCardHtml).join("");
 }
 $("#clients-search").addEventListener("input",function(){
   clientsQuery=this.value;renderClients();
@@ -8259,6 +8361,7 @@ renderClients=function(){
     var cc=agent.country_code||sbCountryFromSlug(agent.slug);
     if(cc)counts[cc]=(counts[cc]||0)+1;
   });
+  mergeDemoCounts(counts);
   function chip(code,label,count){
     var b=document.createElement("button");b.type="button";
     b.className="country-chip"+(clientsCountry===code?" sel":"");
@@ -8271,7 +8374,7 @@ renderClients=function(){
     b.addEventListener("click",function(){clientsCountry=code;renderClients()});
     filters.appendChild(b);
   }
-  chip("ALL","عرض الكل",sbPublicClients.length);
+  chip("ALL","عرض الكل",sbPublicClients.length+DEMO_CLIENTS.length);
   Object.keys(counts).sort(function(a,b){
     return counts[b]-counts[a]||countryName(a).localeCompare(countryName(b));
   }).forEach(function(code){chip(code,countryName(code),counts[code])});
@@ -8281,8 +8384,9 @@ renderClients=function(){
     if(q&&(agent.name+" "+agent.slug).toLowerCase().indexOf(q)===-1)return false;
     return true;
   });
-  $("#clients-visible").textContent="الظاهر: "+visible.length;
-  $("#clients-empty").hidden=visible.length>0;
+  var demo=demoVisible();
+  $("#clients-visible").textContent="الظاهر: "+(visible.length+demo.length);
+  $("#clients-empty").hidden=(visible.length+demo.length)>0;
   $("#clients-grid").innerHTML=visible.map(function(agent){
     var initial=escHtml((agent.name||"ع").trim()[0]||"ع");
     var avatarUrl=sbPublicAvatarUrl(agent.avatar_path);
@@ -8302,7 +8406,7 @@ renderClients=function(){
         langs+'</div>'+
       '<p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/a/'+
         encodeURIComponent(agent.slug)+'">فتح الوكيل</a></p></article>';
-  }).join("");
+  }).join("")+demo.map(demoCardHtml).join("");
 };
 function sbApplyPublicAgent(agent,link){
   state.name=agent.name||state.name;
@@ -8589,6 +8693,12 @@ Object.keys(I18N).forEach(function(code){
   I18N_KEYS[code]=Object.keys(I18N[code]).filter(function(k){return k.length>3})
     .sort(function(a,b){return b.length-a.length});
 });
+Object.assign(I18N.en,{"وكيل نموذجي":"Demo agent","وكلاء نموذجيون حول العالم":"Demo agents worldwide","عملاء حقيقيون ووكلاء نموذجيون حول العالم":"Real clients and demo agents worldwide","طب الأسنان":"Dentistry","المحاماة":"Law","العقارات":"Real estate","المطاعم":"Restaurants","التعليم":"Education","التجزئة":"Retail","اللوجستيات":"Logistics","الضيافة":"Hospitality","التجميل":"Beauty","السيارات":"Automotive","العيادات":"Clinics"});
+Object.assign(I18N.fr,{"وكيل نموذجي":"Agent de démonstration","وكلاء نموذجيون حول العالم":"Agents de démonstration dans le monde","عملاء حقيقيون ووكلاء نموذجيون حول العالم":"Clients réels et agents de démonstration dans le monde","طب الأسنان":"Dentisterie","المحاماة":"Droit","العقارات":"Immobilier","المطاعم":"Restaurants","التعليم":"Éducation","التجزئة":"Commerce de détail","اللوجستيات":"Logistique","الضيافة":"Hôtellerie","التجميل":"Beauté","السيارات":"Automobile","العيادات":"Cliniques"});
+Object.assign(I18N.zh,{"وكيل نموذجي":"示例智能体","وكلاء نموذجيون حول العالم":"全球示例智能体","عملاء حقيقيون ووكلاء نموذجيون حول العالم":"全球真实客户与示例智能体","طب الأسنان":"牙科","المحاماة":"法律","العقارات":"房地产","المطاعم":"餐饮","التعليم":"教育","التجزئة":"零售","اللوجستيات":"物流","الضيافة":"酒店","التجميل":"美容","السيارات":"汽车","العيادات":"诊所"});
+Object.assign(I18N.ru,{"وكيل نموذجي":"Демо-агент","وكلاء نموذجيون حول العالم":"Демо-агенты по всему миру","عملاء حقيقيون ووكلاء نموذجيون حول العالم":"Реальные клиенты и демо-агенты по всему миру","طب الأسنان":"Стоматология","المحاماة":"Юриспруденция","العقارات":"Недвижимость","المطاعم":"Рестораны","التعليم":"Образование","التجزئة":"Розничная торговля","اللوجستيات":"Логистика","الضيافة":"Гостиничный бизнес","التجميل":"Красота","السيارات":"Автомобили","العيادات":"Клиники"});
+Object.assign(I18N.hi,{"وكيل نموذجي":"डेमो एजेंट","وكلاء نموذجيون حول العالم":"दुनिया भर के डेमो एजेंट","عملاء حقيقيون ووكلاء نموذجيون حول العالم":"दुनिया भर के वास्तविक ग्राहक और डेमो एजेंट","طب الأسنان":"दंत चिकित्सा","المحاماة":"कानून","العقارات":"रियल एस्टेट","المطاعم":"रेस्तरां","التعليم":"शिक्षा","التجزئة":"खुदरा","اللوجستيات":"लॉजिस्टिक्स","الضيافة":"आतिथ्य","التجميل":"सौंदर्य","السيارات":"ऑटोमोबाइल","العيادات":"क्लीनिक"});
+Object.assign(I18N.es,{"وكيل نموذجي":"Agente de demostración","وكلاء نموذجيون حول العالم":"Agentes de demostración en todo el mundo","عملاء حقيقيون ووكلاء نموذجيون حول العالم":"Clientes reales y agentes de demostración en todo el mundo","طب الأسنان":"Odontología","المحاماة":"Abogacía","العقارات":"Bienes raíces","المطاعم":"Restaurantes","التعليم":"Educación","التجزئة":"Comercio minorista","اللوجستيات":"Logística","الضيافة":"Hotelería","التجميل":"Belleza","السيارات":"Automoción","العيادات":"Clínicas"});
 function i18nDigits(s){return s.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
 function i18nText(orig,code){
   if(code==="ar"||!I18N[code])return orig;
