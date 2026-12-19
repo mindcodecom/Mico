@@ -8,7 +8,7 @@
 <title>MICO ميكو — نخدمك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Unbounded:wght@600;800&family=Noto+Serif+SC:wght@700;900&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#edf2f1; --surface:#ffffff; --surface-2:#e4edea; --ink:#12262b; --muted:#5a6f74;
@@ -1215,32 +1215,38 @@ main{padding-bottom:150px}
 .feat-grid .feat:nth-child(12){grid-column:span 6;background:var(--primary-soft)}
 .feat.publish-feat .ic-wrap{background:var(--clay);color:#FFF6E8}
 .publish-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
-.share-card{background:var(--side);color:#F6F0E6;border:1.5px solid var(--side);border-radius:28px;
-  box-shadow:8px 8px 0 var(--sand);padding:clamp(22px,3.5vw,34px);text-align:center;position:relative;overflow:hidden}
-.share-card::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;
-  background:var(--clay);opacity:.16;top:-150px;inset-inline-end:-110px;pointer-events:none}
+.share-card{background:linear-gradient(180deg,#FDFAF2,#F6EDDB);color:#123332;border:2px solid #123332;border-radius:30px;
+  box-shadow:8px 8px 0 var(--sand);padding:clamp(28px,3.5vw,42px) clamp(20px,3vw,36px);text-align:center;position:relative;overflow:hidden}
+.share-card::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(201,138,35,.8);border-radius:22px;pointer-events:none}
+.share-card::after{content:"";position:absolute;top:0;left:0;right:0;height:9px;
+  background:linear-gradient(90deg,#E9A13B 0 33.4%,#D95D39 33.4% 66.7%,#7A8450 66.7%)}
 .share-card>*{position:relative}
-.share-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.share-brand .brand-line{display:flex;align-items:baseline;gap:9px}
-.share-brand .mico-inline{color:var(--primary);font-size:27px}
-.share-brand .ar{font-family:"Aref Ruqaa","Changa",serif;font-size:21px;color:#F6F0E6}
-.share-brand .tag{font-size:13px;color:#CDBFA3;font-weight:700}
-.share-card .avatar{margin-inline:auto;border:4px solid var(--primary);box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.share-card h3{font-size:clamp(24px,3.4vw,31px);color:#F6F0E6;margin-top:14px}
-.share-card .share-desc{color:#E4D9C2;max-width:42ch;margin:6px auto 0}
-.share-card .badge{background:#1B4441;color:#F6F0E6;border-color:#2C5A55;margin-top:12px}
-.qr-tile{position:relative;width:min(268px,78vw);margin:22px auto 6px;background:#fff;border:1.5px solid #0B2422;
-  border-radius:22px;padding:14px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.share-card h3{font-family:"Aref Ruqaa","Bricolage Grotesque","Unbounded","Noto Serif SC","Rozha One","Changa",serif;
+  font-size:clamp(34px,5vw,50px);font-weight:700;line-height:1.4;color:#123332;margin:4px 0 2px;overflow-wrap:anywhere}
+.qr-ornament{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px auto 2px}
+.qr-ornament i{display:block;width:64px;height:2px;background:rgba(18,51,50,.45);border-radius:2px}
+.qr-ornament b{width:11px;height:11px;border-radius:50%;display:block}
+.qr-ornament .o1{background:#E9A13B}.qr-ornament .o2{background:#D95D39}.qr-ornament .o3{background:#7A8450}
+.share-card .publish-avatar{width:min(252px,74%);height:170px;margin:16px auto 6px;border-radius:26px;background:#fff;
+  border:3px solid #E9A13B;box-shadow:5px 5px 0 rgba(18,51,50,.18);color:#123332;
+  font-family:"Aref Ruqaa","Bricolage Grotesque","Unbounded","Noto Serif SC","Rozha One","Changa",serif;font-size:66px}
+.share-card .publish-avatar img{padding:16px}
+.share-card .share-desc{color:#5C6B66;max-width:42ch;margin:8px auto 0}
+.share-card .badge{background:#fff;color:#123332;border-color:#D8C9A8;margin-top:12px}
+.qr-tile{position:relative;width:min(302px,80vw);margin:24px auto 12px;background:#fff;border:2.5px solid #123332;
+  border-radius:26px;padding:16px;box-shadow:6px 6px 0 rgba(217,93,57,.55)}
 .qr-tile canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-.qr-off{position:absolute;inset:0;display:none;place-items:center;background:rgba(246,240,230,.88);
-  border-radius:22px;color:var(--clay-dark);font-family:"Changa",sans-serif;font-weight:800;font-size:21px;padding:16px}
+.qr-off{position:absolute;inset:0;display:none;place-items:center;background:rgba(246,240,230,.9);
+  border-radius:26px;color:var(--clay-dark);font-family:"Changa",sans-serif;font-weight:800;font-size:21px;padding:16px}
 .share-card.is-off .qr-off{display:grid}
 .share-card.is-off .qr-tile canvas{filter:grayscale(1);opacity:.45}
+.share-scan{font-weight:800;color:#123332;font-size:16.5px;margin:0}
 .share-status{margin-top:14px}
 .share-status .badge.on{background:var(--wa-soft);color:var(--wa-dark);border-color:var(--line)}
 .share-status .badge.off{background:var(--danger-soft);color:var(--danger);border-color:var(--line)}
-.share-url{margin-top:12px;font-weight:700;color:var(--primary);overflow-wrap:anywhere}
-.share-foot{margin-top:16px;font-size:13px;color:#CDBFA3}
+.share-url{display:inline-block;margin-top:12px;font-weight:700;color:#F6F0E6;background:#123332;
+  padding:7px 20px;border-radius:999px;overflow-wrap:anywhere;max-width:100%}
+.share-foot{margin-top:16px;font-size:13px;color:#7A6A4F}
 .publish-controls h3{font-size:21px}
 .link-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
 .link-row input{flex:1;min-width:min(260px,100%);direction:ltr;text-align:left;font-weight:600}
@@ -1711,8 +1717,8 @@ html[lang="zh"] .sup-q,html[lang="hi"] .sup-q{font-family:"IBM Plex Sans Arabic"
 .lang-badges span.def{background:var(--primary);border-color:var(--ink);color:#123332;box-shadow:2.5px 2.5px 0 var(--sand)}
 .lang-badges .star{color:var(--clay-dark)}
 .share-card .lang-badges{justify-content:center}
-.share-card .lang-badges span{background:#1B4441;color:#F6F0E6;border-color:#2C5A55}
-.share-card .lang-badges span.def{background:var(--primary);color:#123332}
+.share-card .lang-badges span{background:#fff;color:#123332;border-color:#D8C9A8}
+.share-card .lang-badges span.def{background:#E9A13B;border-color:#123332;color:#123332}
 .visitor-langs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .visitor-langs .vl-label{font-size:12.5px;font-weight:800;color:var(--muted)}
 .visitor-langs button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
@@ -2932,29 +2938,25 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
   <section class="view" id="view-publish">
     <div class="view-head">
       <h2>نشر الوكيل وتصديره</h2>
-      <p>رابط جاهز للنشر · <span dir="ltr">QR</span> جاهز للتحميل</p>
+      <p>رابط جاهز للنشر · <span dir="ltr">QR</span> جاهز للطباعة والنشر في أي مكان</p>
     </div>
     <div class="grid publish-cols">
       <div class="share-card" id="share-card">
-        <div class="share-brand">
-          <span class="brand-line"><span class="mico-inline" dir="ltr">MICO</span><span class="ar">ميكو</span></span>
-          <span class="tag">نخدمك</span>
-          <span class="lang-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        </div>
-        <div class="avatar av-96 agent-avatar publish-avatar"><span class="agent-initial">م</span><img alt="لوجو الوكيل"></div>
         <h3 class="agent-name">مساعدي الذكي</h3>
-        <p class="share-desc" id="publish-desc">أجيب عن أسئلتكم حول خدماتنا ومنتجاتنا</p>
-        <p><span class="badge">لغة التشغيل الافتراضية: <span class="agent-lang">العربية</span></span></p>
-        <div class="lang-badges"></div>
+        <div class="qr-ornament" aria-hidden="true"><i></i><b class="o1"></b><b class="o2"></b><b class="o3"></b><i></i></div>
+        <div class="avatar av-96 agent-avatar publish-avatar"><span class="agent-initial">م</span><img alt="لوجو الوكيل"></div>
         <div class="qr-tile">
           <canvas id="publish-qr" width="290" height="290" role="img"
             aria-label="رمز QR يفتح صفحة الوكيل عند مسحه بكاميرا الجوال"></canvas>
           <div class="qr-off" aria-hidden="true">النشر متوقف حاليًا</div>
         </div>
-        <p class="muted" style="color:#CDBFA3;font-size:14px">امسح الرمز بكاميرا جوالك للوصول إلى الوكيل مباشرة</p>
+        <p class="share-scan">امسح الرمز بكاميرا جوالك للوصول إلى الوكيل مباشرة</p>
+        <p class="share-desc" id="publish-desc">أجيب عن أسئلتكم حول خدماتنا ومنتجاتنا</p>
+        <p><span class="badge">لغة التشغيل الافتراضية: <span class="agent-lang">العربية</span></span></p>
+        <div class="lang-badges"></div>
         <p class="share-status"><span class="badge on" id="publish-status"><i class="dot"></i> النشر العام مفعّل</span></p>
         <p class="share-url" dir="ltr" id="publish-link-text" data-no-i18n>#/a/x7k2p9</p>
-        <p class="share-foot">وكيل ذكي من منصة <span class="mico-inline" dir="ltr" style="color:var(--primary)">MICO</span> ميكو — تنفيذ وتطوير: <span dir="ltr">MIND CODE FOR COMPUTER PROGRAMMING</span></p>
+        <p class="share-foot">وكيل ذكي من منصة <span class="mico-inline" dir="ltr" style="color:#B96F14">MICO</span> ميكو — تنفيذ وتطوير: <span dir="ltr">MIND CODE FOR COMPUTER PROGRAMMING</span></p>
       </div>
 
       <div class="card publish-controls">
@@ -2988,7 +2990,11 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="publish-actions" id="publish-actions">
           <button type="button" class="btn btn-clay" id="publish-download">
             <svg class="ic sm" viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
-            تحميل <span dir="ltr">QR</span>
+            تحميل كارت QR للطباعة
+          </button>
+          <button type="button" class="btn btn-ghost" id="publish-download-pdf">
+            <svg class="ic sm" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+            تحميل PDF للطباعة
           </button>
           <a class="btn btn-wa" id="publish-wa-share" href="#" target="_blank" rel="noopener">
             <svg class="ic sm" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
@@ -2998,7 +3004,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
             <svg class="ic sm" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4L10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>
             فتح الرابط
           </a>
-          <button type="button" class="btn btn-ghost" id="publish-regen">
+          <button type="button" class="btn btn-ghost" id="publish-regen" style="grid-column:1/-1">
             <svg class="ic sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
             إنشاء رابط جديد
           </button>
@@ -3006,13 +3012,13 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
 
         <div class="publish-steps">
           <div><span class="n">1</span><b>انسخ الرابط</b></div>
-          <div><span class="n">2</span><b>حمّل رمز <span dir="ltr">QR</span></b></div>
+          <div><span class="n">2</span><b>حمّل كارت QR للطباعة</b></div>
           <div><span class="n">3</span><b>استقبل سائليك</b></div>
         </div>
 
         <div class="note">
           <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18.5h.01"/></svg>
-          <p><b>تنبيه:</b> يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.</p>
+          <p><b>تنبيه:</b> يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك. كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.</p>
         </div>
       </div>
     </div>
@@ -6823,7 +6829,7 @@ function syncPublish(){
   status.className="badge "+(on?"on":"off");
   status.innerHTML=on?'<i class="dot"></i> النشر العام مفعّل':"النشر العام متوقف";
   $("#publish-url").disabled=!on;
-  ["#publish-copy","#publish-download","#publish-regen"].forEach(function(sel){
+  ["#publish-copy","#publish-download","#publish-download-pdf","#publish-regen"].forEach(function(sel){
     $(sel).disabled=!on;
   });
   ["#publish-wa-share","#publish-open"].forEach(function(sel){
@@ -6903,89 +6909,404 @@ function fitFont(ctx,text,weight,size,family,maxWidth,minSize){
   }
   return s;
 }
-$("#publish-download").addEventListener("click",function(){
-  var W=1200,H=1560;
-  var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
-  var ctx=canvas.getContext("2d");
-  /* petrol ink ground with warm craft accents */
-  ctx.fillStyle="#123332";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#D95D39";ctx.beginPath();ctx.arc(W-60,-70,300,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#E9A13B";ctx.beginPath();ctx.arc(40,H+40,260,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#123332";ctx.globalAlpha=.16;
-  for(var gy=60;gy<H;gy+=44)for(var gx=60;gx<W;gx+=44){ctx.beginPath();ctx.arc(gx,gy,3,0,Math.PI*2);ctx.fill()}
-  ctx.globalAlpha=1;
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  /* brand */
-  ctx.fillStyle="#E9A13B";
-  ctx.font='800 74px "Bricolage Grotesque","Changa",sans-serif';
-  ctx.fillText("MICO",W/2-86,104);
-  ctx.fillStyle="#F6F0E6";
-  ctx.font='700 62px "Aref Ruqaa","Changa",serif';
-  ctx.fillText("ميكو",W/2+118,112);
-  ctx.fillStyle="#CDBFA3";
-  ctx.font='700 34px "IBM Plex Sans Arabic",sans-serif';
-  ctx.fillText("نخدمك",W/2,178);
-  /* seven language dots */
-  var dotColors=["#E9A13B","#D95D39","#7A8450","#E7DCC8","#B96F14","#AE4526","#5C6638"];
-  dotColors.forEach(function(c,i){
-    ctx.fillStyle=c;ctx.beginPath();ctx.arc(W/2+(i-3)*44,228,13,0,Math.PI*2);ctx.fill();
+/* ---------- QR print card: agent name, then logo, then QR ----------
+   A6 at 300dpi (1748x2480), chic cream card, distinctive display font
+   per script, card text in the platform language (all 7 languages). */
+var QR_CARD_TEXT=[
+ {scan:"Scan with your phone camera to chat instantly",
+  sub:"A smart agent from MICO · We serve you"},
+ {scan:"Scannez avec l'appareil photo de votre téléphone",
+  sub:"Un agent intelligent de MICO · À votre service"},
+ {scan:"用手机相机扫描，立即开始对话",
+  sub:"来自 MICO 的智能体 · 为您服务"},
+ {scan:"Отсканируйте камерой телефона — и сразу в чат",
+  sub:"Умный агент от MICO · Мы к вашим услугам"},
+ {scan:"अपने फ़ोन के कैमरे से स्कैन करें और तुरंत बात करें",
+  sub:"MICO का स्मार्ट एजेंट · आपकी सेवा में"},
+ {scan:"Escanea con la cámara de tu teléfono y chatea al instante",
+  sub:"Un agente inteligente de MICO · Te servimos"},
+ {scan:"امسح الرمز بكاميرا جوالك للوصول إلى الوكيل مباشرة",
+  sub:"وكيل ذكي من منصة MICO ميكو — نخدمك"}
+];
+function qrCardLangIndex(){
+  if(typeof UI_CODES!=="undefined"&&typeof uiLang!=="undefined"){
+    var i=UI_CODES.indexOf(uiLang);
+    if(i!==-1)return i;
+  }
+  return state.lang;
+}
+function qrDisplayFamily(text){
+  text=String(text||"");
+  if(/[\u0600-\u06FF]/.test(text))return '"Aref Ruqaa","Changa",serif';
+  if(/[\u0400-\u04FF]/.test(text))return '"Unbounded","Segoe UI",sans-serif';
+  if(/[\u4E00-\u9FFF]/.test(text))return '"Noto Serif SC","PingFang SC",serif';
+  if(/[\u0900-\u097F]/.test(text))return '"Rozha One","Noto Sans Devanagari",serif';
+  return '"Bricolage Grotesque","Changa",sans-serif';
+}
+function qrBodyFamily(idx){
+  return ['"Bricolage Grotesque","Segoe UI",sans-serif',
+          '"Bricolage Grotesque","Segoe UI",sans-serif',
+          '"Noto Serif SC","PingFang SC","Microsoft YaHei",sans-serif',
+          '"Unbounded","Segoe UI",sans-serif',
+          '"Rozha One","Noto Sans Devanagari",sans-serif',
+          '"Bricolage Grotesque","Segoe UI",sans-serif',
+          '"IBM Plex Sans Arabic","Changa",sans-serif'][idx]||'"Changa",sans-serif';
+}
+function wrapCardText(ctx,text,maxWidth,maxLines){
+  text=String(text||"").trim().replace(/\s+/g," ");
+  if(!text)return [];
+  var words=/[\u4E00-\u9FFF]/.test(text)&&text.indexOf(" ")===-1
+    ?text.split(""):text.split(" ");
+  var joiner=words.length&&words[0].length===1&&/[\u4E00-\u9FFF]/.test(text)?"":" ";
+  var lines=[],line="";
+  words.forEach(function(w){
+    var trial=line?line+joiner+w:w;
+    if(ctx.measureText(trial).width<=maxWidth||!line)line=trial;
+    else{lines.push(line);line=w}
   });
-  /* agent avatar */
-  var avX=W/2,avY=372,avR=104;
-  ctx.fillStyle="#E9A13B";ctx.beginPath();ctx.arc(avX,avY,avR+10,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#1B4441";ctx.beginPath();ctx.arc(avX,avY,avR,0,Math.PI*2);ctx.fill();
-  var img=$(".publish-avatar img");
-  var drewImg=false;
-  if(img&&$(".publish-avatar").classList.contains("has-img")&&img.complete&&img.naturalWidth){
+  if(line)lines.push(line);
+  if(lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    var last=lines[maxLines-1];
+    while(last.length>1&&ctx.measureText(last+"…").width>maxWidth)
+      last=last.slice(0,-1);
+    lines[maxLines-1]=last+"…";
+  }
+  return lines;
+}
+function loadCardLogo(){
+  return new Promise(function(resolve){
+    var holder=$(".publish-avatar");
+    var imgEl=$(".publish-avatar img");
+    var src=(typeof agentPhotoDataUrl!=="undefined"&&agentPhotoDataUrl)||
+            (imgEl?imgEl.getAttribute("src"):"");
+    if(!src||!holder||!holder.classList.contains("has-img")){resolve(null);return}
+    function attempt(cors,next){
+      var im=new Image();
+      var done=false;
+      var timer=setTimeout(function(){if(!done){done=true;next()}},7000);
+      im.onload=function(){
+        if(done)return;done=true;clearTimeout(timer);
+        resolve(im.naturalWidth?im:null);
+      };
+      im.onerror=function(){
+        if(done)return;done=true;clearTimeout(timer);next();
+      };
+      if(cors&&/^https?:/i.test(src))im.crossOrigin="anonymous";
+      im.src=src;
+    }
+    attempt(true,function(){attempt(false,function(){resolve(null)})});
+  });
+}
+function renderQrCard(withLogo){
+  var idx=qrCardLangIndex(),T=QR_CARD_TEXT[idx];
+  var name=(state.name||"").trim()||"MICO";
+  var desc=($("#agent-desc-input").value||"").trim();
+  var nameFamily=qrDisplayFamily(name),bodyFamily=qrBodyFamily(idx);
+  var fontJobs=[];
+  if(document.fonts&&document.fonts.load){
+    fontJobs=[
+      document.fonts.load('700 120px '+nameFamily,name),
+      document.fonts.load('700 56px '+bodyFamily,T.scan),
+      document.fonts.load('800 64px "Bricolage Grotesque"',"MICO"),
+      document.fonts.load('700 64px "Aref Ruqaa"',"ميكو")
+    ].map(function(p){return p.catch(function(){return null})});
+  }
+  var timeout=new Promise(function(r){setTimeout(r,3000)});
+  return Promise.all([Promise.race([Promise.all(fontJobs),timeout]),
+                      withLogo?loadCardLogo():Promise.resolve(null)])
+  .then(function(res){
+    var logo=res[1];
+    var W=1748,H=2480,footerH=210,contentBottom=H-footerH;
+    var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+    var ctx=canvas.getContext("2d");
+    var PETROL="#123332",CREAM="#F6F0E6",AMBER="#E9A13B",CLAY="#D95D39",
+        OLIVE="#7A8450",MUTED="#5C6B66";
+    /* paper ground */
+    ctx.fillStyle="#FBF5E9";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(18,51,50,.05)";
+    for(var gy=70;gy<contentBottom-30;gy+=52)
+      for(var gx=70;gx<W-40;gx+=52){
+        ctx.beginPath();ctx.arc(gx,gy,3.2,0,Math.PI*2);ctx.fill();
+      }
+    /* tricolour top rule */
+    ctx.fillStyle=AMBER;ctx.fillRect(0,0,W/3,26);
+    ctx.fillStyle=CLAY;ctx.fillRect(W/3,0,W/3,26);
+    ctx.fillStyle=OLIVE;ctx.fillRect(2*W/3,0,W/3+2,26);
+    /* double frame */
+    ctx.strokeStyle="rgba(18,51,50,.65)";ctx.lineWidth=3;
+    roundRectPath(ctx,56,56,W-112,contentBottom-96,44);ctx.stroke();
+    ctx.strokeStyle="rgba(201,138,35,.85)";ctx.lineWidth=1.6;
+    roundRectPath(ctx,76,76,W-152,contentBottom-136,34);ctx.stroke();
+
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var cx=W/2,maxW=W-300;
+    /* measure: name (max 2 lines, distinctive display font) */
+    var nameSize=168,nameLines=[];
+    while(nameSize>72){
+      ctx.font="700 "+nameSize+"px "+nameFamily;
+      nameLines=wrapCardText(ctx,name,maxW,2);
+      var widest=Math.max.apply(null,nameLines.map(function(l){
+        return ctx.measureText(l).width;
+      }));
+      if(nameLines.length<=2&&widest<=maxW)break;
+      nameSize-=8;
+    }
+    var nameLH=nameSize*1.34,nameH=nameLines.length*nameLH;
+    /* measure: logo tile (full logo, contain, never cropped) */
+    var tileW=540,tileH=450,logoW=0,logoH=0;
+    if(logo){
+      var scale=Math.min(884/logo.naturalWidth,444/logo.naturalHeight);
+      logoW=logo.naturalWidth*scale;logoH=logo.naturalHeight*scale;
+      tileW=Math.max(540,logoW+96);tileH=Math.max(400,logoH+96);
+    }
+    /* measure: scan line + description */
+    ctx.font="700 57px "+bodyFamily;
+    var scanLines=wrapCardText(ctx,T.scan,maxW,2),scanLH=76;
+    ctx.font="600 45px "+bodyFamily;
+    var descLines=desc?wrapCardText(ctx,desc,maxW-80,2):[],descLH=62;
+    var langsLine=(typeof allowedLangs!=="undefined"&&allowedLangs.length
+      ?allowedLangs:[state.lang]).map(function(i){return LANGS[i].native})
+      .join("  ·  ");
+    var qrTile=862,urlH=94;
+    var gaps={top:128,afterName:52,afterLogo:60,afterQr:42,afterScan:16,
+              afterDesc:32,afterUrl:28};
+    function totalH(){
+      return gaps.top+nameH+gaps.afterName+tileH+gaps.afterLogo+qrTile+
+        gaps.afterQr+scanLines.length*scanLH+
+        (descLines.length?gaps.afterScan+descLines.length*descLH:0)+
+        gaps.afterDesc+urlH+gaps.afterUrl+48;
+    }
+    var avail=contentBottom-64;
+    if(totalH()>avail)qrTile=Math.max(596,qrTile-(totalH()-avail));
+    if(totalH()>avail&&descLines.length>1)descLines=descLines.slice(0,1);
+    if(totalH()>avail&&tileH>340){
+      var shrink=Math.min(tileH-340,totalH()-avail);
+      if(logo&&logoH>0){
+        var ls=(tileH-shrink-96)/logoH;
+        logoW*=ls;logoH*=ls;tileW=Math.max(460,logoW+96);
+      }
+      tileH-=shrink;
+    }
+    if(totalH()>avail){
+      var over=totalH()-avail;
+      gaps.top=Math.max(84,gaps.top-over*0.4);
+      gaps.afterLogo=Math.max(36,gaps.afterLogo-over*0.3);
+      gaps.afterQr=Math.max(28,gaps.afterQr-over*0.3);
+    }
+    var extra=avail-totalH();
+    if(extra>0){
+      var add=extra/5;
+      gaps.top+=add;gaps.afterName+=add;gaps.afterLogo+=add;
+      gaps.afterQr+=add;gaps.afterDesc+=add;
+    }
+    var y=gaps.top;
+    /* 1) agent name */
+    ctx.fillStyle=PETROL;
+    ctx.font="700 "+nameSize+"px "+nameFamily;
+    nameLines.forEach(function(line,i){
+      ctx.fillText(line,cx,y+nameLH*(i+0.5));
+    });
+    y+=nameH+gaps.afterName;
+    /* ornament divider */
+    var oy=y-gaps.afterName/2;
+    ctx.strokeStyle="rgba(18,51,50,.45)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(cx-300,oy);ctx.lineTo(cx-92,oy);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx+92,oy);ctx.lineTo(cx+300,oy);ctx.stroke();
+    [AMBER,CLAY,OLIVE].forEach(function(c,i){
+      ctx.fillStyle=c;ctx.beginPath();
+      ctx.arc(cx+(i-1)*52,oy,15,0,Math.PI*2);ctx.fill();
+    });
+    /* 2) agent logo */
+    var tileX=cx-tileW/2;
+    ctx.fillStyle="rgba(217,93,57,.4)";
+    roundRectPath(ctx,tileX+14,y+14,tileW,tileH,52);ctx.fill();
+    ctx.fillStyle="#FFFFFF";
+    roundRectPath(ctx,tileX,y,tileW,tileH,52);ctx.fill();
+    ctx.strokeStyle=AMBER;ctx.lineWidth=6;
+    roundRectPath(ctx,tileX,y,tileW,tileH,52);ctx.stroke();
+    ctx.strokeStyle="rgba(18,51,50,.16)";ctx.lineWidth=1.6;
+    roundRectPath(ctx,tileX+16,y+16,tileW-32,tileH-32,40);ctx.stroke();
+    if(logo){
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      ctx.drawImage(logo,cx-logoW/2,y+(tileH-logoH)/2,logoW,logoH);
+    }else{
+      ctx.fillStyle=PETROL;ctx.beginPath();
+      ctx.arc(cx,y+tileH/2,128,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=AMBER;ctx.lineWidth=7;
+      ctx.beginPath();ctx.arc(cx,y+tileH/2,128,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=CREAM;
+      ctx.font="700 150px "+nameFamily;
+      ctx.fillText(name.trim()[0]||"M",cx,y+tileH/2+8);
+    }
+    y+=tileH+gaps.afterLogo;
+    /* 3) QR code */
+    var qrX=cx-qrTile/2;
+    ctx.fillStyle="rgba(18,51,50,.22)";
+    roundRectPath(ctx,qrX+14,y+14,qrTile,qrTile,58);ctx.fill();
+    ctx.fillStyle="#FFFFFF";
+    roundRectPath(ctx,qrX,y,qrTile,qrTile,58);ctx.fill();
+    ctx.strokeStyle=PETROL;ctx.lineWidth=4;
+    roundRectPath(ctx,qrX,y,qrTile,qrTile,58);ctx.stroke();
+    /* corner brackets */
+    ctx.strokeStyle=CLAY;ctx.lineWidth=15;ctx.lineCap="round";
+    var bo=30,bl=104;
+    [[qrX-bo,y-bo,1,1],[qrX+qrTile+bo,y-bo,-1,1],
+     [qrX-bo,y+qrTile+bo,1,-1],[qrX+qrTile+bo,y+qrTile+bo,-1,-1]]
+    .forEach(function(c){
+      ctx.beginPath();
+      ctx.moveTo(c[0]+c[2]*bl,c[1]);ctx.lineTo(c[0],c[1]);
+      ctx.lineTo(c[0],c[1]+c[3]*bl);ctx.stroke();
+    });
+    var qrCanvas=document.createElement("canvas");
+    qrCanvas.width=1024;qrCanvas.height=1024;
+    drawQrCanvas(qrCanvas,publishState.qrUrl||publishQrUrl(publishState.url));
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(qrCanvas,qrX+56,y+56,qrTile-112,qrTile-112);
+    ctx.imageSmoothingEnabled=true;
+    y+=qrTile+gaps.afterQr;
+    /* scan line */
+    ctx.fillStyle=PETROL;
+    ctx.font="700 57px "+bodyFamily;
+    scanLines.forEach(function(line,i){
+      ctx.fillText(line,cx,y+scanLH*(i+0.5));
+    });
+    y+=scanLines.length*scanLH;
+    if(descLines.length){
+      y+=gaps.afterScan;
+      ctx.fillStyle=MUTED;
+      ctx.font="600 45px "+bodyFamily;
+      descLines.forEach(function(line,i){
+        ctx.fillText(line,cx,y+descLH*(i+0.5));
+      });
+      y+=descLines.length*descLH;
+    }
+    y+=gaps.afterDesc;
+    /* link pill */
+    var cardUrl=publishDisplayUrl();
+    var urlSize=fitFont(ctx,cardUrl,"700",46,
+      '"Bricolage Grotesque","Segoe UI",sans-serif',maxW-140,26);
+    ctx.font="700 "+urlSize+"px \"Bricolage Grotesque\",\"Segoe UI\",sans-serif";
+    var pillW=Math.min(maxW,ctx.measureText(cardUrl).width+120);
+    ctx.fillStyle=PETROL;
+    roundRectPath(ctx,cx-pillW/2,y,pillW,urlH,urlH/2);ctx.fill();
+    ctx.fillStyle=AMBER;
+    ctx.beginPath();ctx.arc(cx-pillW/2+46,y+urlH/2,11,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=CREAM;
+    ctx.fillText(cardUrl,cx+16,y+urlH/2+2);
+    y+=urlH+gaps.afterUrl;
+    /* allowed languages */
+    ctx.fillStyle=MUTED;
+    fitFont(ctx,langsLine,"600",42,bodyFamily,maxW,28);
+    ctx.fillText(langsLine,cx,y+24);
+    /* footer band */
+    ctx.fillStyle=PETROL;ctx.fillRect(0,contentBottom,W,footerH);
+    ctx.fillStyle=AMBER;ctx.fillRect(0,contentBottom,W,10);
+    var fy=contentBottom+footerH/2;
+    ctx.font='800 66px "Bricolage Grotesque",sans-serif';
+    var wMico=ctx.measureText("MICO").width;
+    ctx.font='700 62px "Aref Ruqaa","Changa",serif';
+    var wAr=ctx.measureText("ميكو").width;
+    var groupW=wMico+34+wAr,startX=cx-groupW/2;
+    ctx.textAlign="left";
+    ctx.fillStyle=AMBER;
+    ctx.font='800 66px "Bricolage Grotesque",sans-serif';
+    ctx.fillText("MICO",startX,fy-38);
+    ctx.fillStyle=CREAM;
+    ctx.font='700 62px "Aref Ruqaa","Changa",serif';
+    ctx.fillText("ميكو",startX+wMico+34,fy-34);
+    ctx.textAlign="center";
+    ctx.fillStyle="#E4D9C2";
+    fitFont(ctx,T.sub,"600",39,bodyFamily,maxW,28);
+    ctx.fillText(T.sub,cx,fy+34);
+    ctx.fillStyle="rgba(246,240,230,.62)";
+    ctx.font='600 25px "Bricolage Grotesque","Segoe UI",sans-serif';
+    try{ctx.letterSpacing="5px"}catch(e){}
+    ctx.fillText("MIND CODE FOR COMPUTER PROGRAMMING",cx,fy+78);
+    try{ctx.letterSpacing="0px"}catch(e){}
+    return canvas;
+  });
+}
+function qrCardPdfBlob(jpegBytes){
+  /* A6 page (105x148mm) with the card as a full-page image */
+  var pageW=297.64,pageH=419.53;
+  var content="q "+pageW+" 0 0 "+pageH+" 0 0 cm /Im1 Do Q";
+  var chunks=[],offsets=[],length=0;
+  function push(data){
+    var bytes=typeof data==="string"
+      ?new TextEncoder().encode(data):data;
+    chunks.push(bytes);length+=bytes.length;
+  }
+  function obj(n,body){
+    offsets[n]=length;push(n+" 0 obj\n"+body+"\nendobj\n");
+  }
+  push("%PDF-1.4\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+
+        "] /Resources << /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>");
+  obj(4,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+  offsets[5]=length;
+  push("5 0 obj\n<< /Type /XObject /Subtype /Image /Width 1748 /Height 2480"+
+       " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode"+
+       " /Length "+jpegBytes.length+" >>\nstream\n");
+  push(jpegBytes);
+  push("\nendstream\nendobj\n");
+  var xrefAt=length;
+  var xref="xref\n0 6\n0000000000 65535 f \n";
+  for(var i=1;i<=5;i++)
+    xref+=("0000000000"+offsets[i]).slice(-10)+" 00000 n \n";
+  push(xref+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xrefAt+
+       "\n%%EOF");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function saveQrCardFile(blob,filename){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+var qrCardExporting=false;
+function exportQrCard(format){
+  if(qrCardExporting)return;
+  qrCardExporting=true;
+  toast("جارٍ تجهيز كارت QR للطباعة…");
+  var base="mico-qr-card-"+publishSlug(state.name);
+  function finish(canvas,retried){
+    function onBlob(blob){
+      qrCardExporting=false;
+      if(!blob){toast("انسخ الرابط يدويًا من الحقل");return}
+      if(format==="pdf"){
+        blob.arrayBuffer().then(function(buf){
+          saveQrCardFile(qrCardPdfBlob(new Uint8Array(buf)),base+".pdf");
+          toast("حُمّل كارت QR بصيغة PDF — جاهز للطباعة");
+        });
+      }else{
+        saveQrCardFile(blob,base+".png");
+        toast("حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان");
+      }
+    }
     try{
-      ctx.save();ctx.beginPath();ctx.arc(avX,avY,avR,0,Math.PI*2);ctx.clip();
-      var side=Math.min(img.naturalWidth,img.naturalHeight);
-      ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,
-        avX-avR,avY-avR,avR*2,avR*2);
-      ctx.restore();drewImg=true;
-    }catch(e){drewImg=false}
+      if(format==="pdf")canvas.toBlob(onBlob,"image/jpeg",0.94);
+      else canvas.toBlob(onBlob,"image/png");
+    }catch(e){
+      /* logo host blocked canvas export: redraw without the logo */
+      if(!retried)renderQrCard(false).then(function(c){finish(c,true)});
+      else{qrCardExporting=false;toast("انسخ الرابط يدويًا من الحقل")}
+    }
   }
-  if(!drewImg){
-    ctx.fillStyle="#E9A13B";
-    ctx.font='800 104px "Changa","IBM Plex Sans Arabic",sans-serif';
-    ctx.fillText((state.name.trim()[0]||"و"),avX,avY+8);
-  }
-  /* agent name + language */
-  ctx.fillStyle="#F6F0E6";
-  fitFont(ctx,state.name,"800",72,'"Changa","IBM Plex Sans Arabic",sans-serif',980);
-  ctx.fillText(state.name,W/2,548);
-  ctx.fillStyle="#E4D9C2";
-  ctx.font='600 36px "IBM Plex Sans Arabic",sans-serif';
-  ctx.fillText(LANGS[state.lang].native,W/2,616);
-  /* QR tile */
-  var tile=780,tileX=(W-tile)/2,tileY=668;
-  ctx.fillStyle="rgba(0,0,0,.35)";roundRectPath(ctx,tileX+14,tileY+14,tile,tile,44);ctx.fill();
-  ctx.fillStyle="#FFFFFF";roundRectPath(ctx,tileX,tileY,tile,tile,44);ctx.fill();
-  var qrCanvas=document.createElement("canvas");qrCanvas.width=720;qrCanvas.height=720;
-  try{drawQrCanvas(qrCanvas,publishState.qrUrl||publishQrUrl(publishState.url))}
-  catch(e){toast("انسخ الرابط يدويًا من الحقل");return}
-  ctx.drawImage(qrCanvas,tileX+30,tileY+30,tile-60,tile-60);
-  /* link + footer */
-  ctx.fillStyle="#E9A13B";
-  var cardUrl=publishDisplayUrl();
-  fitFont(ctx,cardUrl,"700",40,'"Bricolage Grotesque","Segoe UI",sans-serif',1040,15);
-  ctx.fillText(cardUrl,W/2,1512);
-  function save(blob){
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="mico-agent-"+publishSlug(state.name)+"-qr.png";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    toast("حُمّلت بطاقة QR عالية الدقة، جاهزة للطباعة والمشاركة");
-  }
-  if(canvas.toBlob)canvas.toBlob(function(blob){if(blob)save(blob)},"image/png");
-  else{
-    var a=document.createElement("a");
-    a.href=canvas.toDataURL("image/png");
-    a.download="mico-agent-qr.png";
-    document.body.appendChild(a);a.click();a.remove();
-    toast("حُمّلت بطاقة QR عالية الدقة، جاهزة للطباعة والمشاركة");
-  }
+  renderQrCard(true).then(function(canvas){finish(canvas,false)})
+  .catch(function(){
+    qrCardExporting=false;
+    toast("انسخ الرابط يدويًا من الحقل");
+  });
+}
+$("#publish-download").addEventListener("click",function(){
+  exportQrCard("png");
+});
+$("#publish-download-pdf").addEventListener("click",function(){
+  exportQrCard("pdf");
 });
 syncPublish();
 
@@ -9839,7 +10160,7 @@ syncPublish=function(){
   if(sbAgent&&sbAgent.slug){
     if(actions)actions.hidden=false;
     if(copyBtn){copyBtn.hidden=false;copyBtn.disabled=false}
-    ["#publish-download","#publish-regen"].forEach(function(sel){
+    ["#publish-download","#publish-download-pdf","#publish-regen"].forEach(function(sel){
       var el=$(sel);if(el)el.disabled=false;
     });
     ["#publish-wa-share","#publish-open"].forEach(function(sel){
@@ -9858,7 +10179,7 @@ syncPublish=function(){
   if(urlInput){urlInput.value="";urlInput.placeholder="#/a/x7k2p9";urlInput.disabled=true}
   var linkText=$("#publish-link-text");if(linkText)linkText.textContent="#/a/x7k2p9";
   $$(".publish-example").forEach(function(e){e.textContent="#/a/x7k2p9"});
-  ["#publish-copy","#publish-download","#publish-regen"].forEach(function(sel){
+  ["#publish-copy","#publish-download","#publish-download-pdf","#publish-regen"].forEach(function(sel){
     var el=$(sel);if(el)el.disabled=true;
   });
   ["#publish-wa-share","#publish-open"].forEach(function(sel){
@@ -10158,6 +10479,20 @@ Object.assign(I18N.zh,{"تغيير خطة الاشتراك": "更改订阅套餐
 Object.assign(I18N.ru,{"تغيير خطة الاشتراك": "Изменение тарифа подписки", "الخطة الجديدة": "Новый тариф", "تاريخ بداية الخطة": "Дата начала тарифа", "حفظ الخطة الجديدة": "Сохранить новый тариф", "بداية الخطة:": "Начало тарифа:", "نهايتها:": "Окончание:", "حصة مساحة البيانات لهذه الخطة:": "Квота данных этого тарифа:", "مدة الخطة بالأيام:": "Срок тарифа в днях:", "يومًا": "дн.", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "Проверьте даты начала и окончания тарифа — окончание должно быть позже начала", "غُيّرت خطة الاشتراك إلى": "Тариф подписки изменён на", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "Не удалось изменить тариф подписки — попробуйте ещё раз", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "Изменение сразу отображается в аккаунте участника: тариф, даты начала и окончания, статус и квота данных"});
 Object.assign(I18N.hi,{"تغيير خطة الاشتراك": "सदस्यता योजना बदलें", "الخطة الجديدة": "नई योजना", "تاريخ بداية الخطة": "योजना शुरू होने की तिथि", "حفظ الخطة الجديدة": "नई योजना सहेजें", "بداية الخطة:": "योजना शुरू:", "نهايتها:": "समाप्ति:", "حصة مساحة البيانات لهذه الخطة:": "इस योजना के लिए डेटा कोटा:", "مدة الخطة بالأيام:": "योजना की अवधि दिनों में:", "يومًا": "दिन", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "योजना की शुरुआत और समाप्ति तिथियाँ जाँचें — समाप्ति शुरुआत के बाद होनी चाहिए", "غُيّرت خطة الاشتراك إلى": "सदस्यता योजना बदलकर की गई", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "सदस्यता योजना नहीं बदली जा सकी — फिर कोशिश करें", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "बदलाव सदस्य के खाते में तुरंत दिखता है: योजना, शुरुआत और समाप्ति तिथियाँ, स्थिति और डेटा कोटा"});
 Object.assign(I18N.es,{"تغيير خطة الاشتراك": "Cambiar el plan de suscripción", "الخطة الجديدة": "Nuevo plan", "تاريخ بداية الخطة": "Fecha de inicio del plan", "حفظ الخطة الجديدة": "Guardar el nuevo plan", "بداية الخطة:": "Inicio del plan:", "نهايتها:": "Fin:", "حصة مساحة البيانات لهذه الخطة:": "Cuota de datos de este plan:", "مدة الخطة بالأيام:": "Duración del plan en días:", "يومًا": "días", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "Comprueba las fechas de inicio y fin del plan: el fin debe ser posterior al inicio", "غُيّرت خطة الاشتراك إلى": "Plan de suscripción cambiado a", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "No se pudo cambiar el plan de suscripción: inténtalo de nuevo", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "El cambio aparece inmediatamente en la cuenta del miembro: plan, fechas de inicio y fin, estado y cuota de datos"});
+/* QR print card: name, logo, QR — all platform languages */
+Object.assign(I18N.en,{"جاهز للطباعة والنشر في أي مكان": "ready to print and publish anywhere", "تحميل كارت QR للطباعة": "Download QR print card", "تحميل PDF للطباعة": "Download print PDF", "حمّل كارت QR للطباعة": "Download the QR print card", "جارٍ تجهيز كارت QR للطباعة…": "Preparing your QR print card…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "High-resolution QR card downloaded — ready to print and publish anywhere", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "QR card downloaded as PDF — ready to print", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "A high-quality print QR card: the agent's name, then its logo, then the code — ready to publish anywhere."});
+Object.assign(I18N.fr,{"جاهز للطباعة والنشر في أي مكان": "prêt à imprimer et à publier partout", "تحميل كارت QR للطباعة": "Télécharger la carte QR à imprimer", "تحميل PDF للطباعة": "Télécharger le PDF à imprimer", "حمّل كارت QR للطباعة": "Téléchargez la carte QR à imprimer", "جارٍ تجهيز كارت QR للطباعة…": "Préparation de votre carte QR à imprimer…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "Carte QR haute résolution téléchargée — prête à imprimer et à publier partout", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "Carte QR téléchargée en PDF — prête à imprimer", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "Une carte QR haute qualité pour l'impression : le nom de l'agent, puis son logo, puis le code — prête à publier partout."});
+Object.assign(I18N.zh,{"جاهز للطباعة والنشر في أي مكان": "可打印并发布到任何地方", "تحميل كارت QR للطباعة": "下载 QR 打印卡片", "تحميل PDF للطباعة": "下载打印 PDF", "حمّل كارت QR للطباعة": "下载 QR 打印卡片", "جارٍ تجهيز كارت QR للطباعة…": "正在准备 QR 打印卡片…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "高清 QR 卡片已下载 — 可打印并发布到任何地方", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "QR 卡片已下载为 PDF — 可直接打印", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "高质量打印 QR 卡片：智能体名称、标志，然后是二维码 — 可发布到任何地方。"});
+Object.assign(I18N.ru,{"جاهز للطباعة والنشر في أي مكان": "готово к печати и публикации где угодно", "تحميل كارت QR للطباعة": "Скачать QR-карточку для печати", "تحميل PDF للطباعة": "Скачать PDF для печати", "حمّل كارت QR للطباعة": "Скачайте QR-карточку для печати", "جارٍ تجهيز كارت QR للطباعة…": "Готовим QR-карточку для печати…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "QR-карточка высокого разрешения скачана — готова к печати и публикации где угодно", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "QR-карточка скачана в PDF — готова к печати", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "QR-карточка высокого качества для печати: имя агента, затем его логотип, затем код — готова к публикации где угодно."});
+Object.assign(I18N.hi,{"جاهز للطباعة والنشر في أي مكان": "छापने और कहीं भी प्रकाशित करने के लिए तैयार", "تحميل كارت QR للطباعة": "QR प्रिंट कार्ड डाउनलोड करें", "تحميل PDF للطباعة": "प्रिंट PDF डाउनलोड करें", "حمّل كارت QR للطباعة": "QR प्रिंट कार्ड डाउनलोड करें", "جارٍ تجهيز كارت QR للطباعة…": "आपका QR प्रिंट कार्ड तैयार हो रहा है…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "उच्च-रिज़ॉल्यूशन QR कार्ड डाउनलोड हो गया — छापने और कहीं भी प्रकाशित करने के लिए तैयार", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "QR कार्ड PDF में डाउनलोड हो गया — छापने के लिए तैयार", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "उच्च-गुणवत्ता वाला प्रिंट QR कार्ड: एजेंट का नाम, फिर उसका लोगो, फिर कोड — कहीं भी प्रकाशित करने के लिए तैयार।"});
+Object.assign(I18N.es,{"جاهز للطباعة والنشر في أي مكان": "listo para imprimir y publicar en cualquier lugar", "تحميل كارت QR للطباعة": "Descargar tarjeta QR para imprimir", "تحميل PDF للطباعة": "Descargar PDF para imprimir", "حمّل كارت QR للطباعة": "Descarga la tarjeta QR para imprimir", "جارٍ تجهيز كارت QR للطباعة…": "Preparando tu tarjeta QR para imprimir…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "Tarjeta QR de alta resolución descargada — lista para imprimir y publicar en cualquier lugar", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "Tarjeta QR descargada en PDF — lista para imprimir", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "Una tarjeta QR de alta calidad para imprimir: el nombre del agente, luego su logotipo y después el código — lista para publicar en cualquier lugar."});
+/* publish note, first sentence — all platform languages */
+Object.assign(I18N.en,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "The link is built automatically on the official MICO address mindcodecom.github.io/Mico and opens your agent page and chat directly; the QR code is generated locally in your browser."});
+Object.assign(I18N.fr,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "Le lien est créé automatiquement sur l'adresse officielle de MICO, mindcodecom.github.io/Mico, et ouvre directement la page et la discussion de votre agent ; le QR est généré localement dans votre navigateur."});
+Object.assign(I18N.zh,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "链接会根据 MICO 官方地址 mindcodecom.github.io/Mico 自动生成，并直接打开您的智能体页面和对话；二维码在您的浏览器本地生成。"});
+Object.assign(I18N.ru,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "Ссылка строится автоматически по официальному адресу MICO mindcodecom.github.io/Mico и открывает страницу и чат вашего агента напрямую; QR-код создаётся локально в вашем браузере."});
+Object.assign(I18N.hi,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "लिंक MICO के आधिकारिक पते mindcodecom.github.io/Mico पर अपने आप बनता है और आपके एजेंट का पेज व चैट सीधे खोलता है; QR कोड आपके ब्राउज़र में स्थानीय रूप से बनता है।"});
+Object.assign(I18N.es,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "El enlace se crea automáticamente en la dirección oficial de MICO, mindcodecom.github.io/Mico, y abre directamente la página y el chat de tu agente; el QR se genera localmente en tu navegador."});
 var I18N_KEYS={};
 Object.keys(I18N).forEach(function(code){
   I18N_KEYS[code]=Object.keys(I18N[code]).filter(function(k){return k.length>3})
