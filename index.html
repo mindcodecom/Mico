@@ -1812,8 +1812,8 @@ body.agent-visitor #view-chat .chat-body{min-height:320px}
       <button type="button" data-view="knowledge"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>قاعدة المعرفة</button>
       <button type="button" data-view="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>تجربة المحادثة</button>
       <button type="button" data-view="whatsapp"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 8.8c.3-.7 1.3-.7 1.7 0l.5 1c.1.3 0 .7-.2 1l-.4.5a6.5 6.5 0 0 0 2.6 2.6l.5-.4c.3-.2.7-.3 1-.2l1 .5c.7.4.7 1.4 0 1.7-2.9 1.4-8.1-3.8-6.7-6.7z"/></svg>إعدادات واتساب</button>
-      <p class="nav-group">الإدارة فقط</p>
-      <button type="button" class="nav-admin" data-view="admin"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>إدارة الأعضاء</button>
+      <p class="nav-group" id="nav-admin-group" hidden>الإدارة فقط</p>
+      <button type="button" class="nav-admin" data-view="admin" hidden><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>إدارة الأعضاء</button>
     </nav>
     <div class="account-box" id="account-box">
       <b id="account-title">حساب العضو</b>
@@ -3191,6 +3191,13 @@ function toast(msg){
 
 /* ---------- navigation ---------- */
 function goto(view){
+  if(view==="admin"&&typeof sbIsAuthorizedAdmin==="function"){
+    if(sbIsAuthorizedAdmin()){
+      if(typeof adminState!=="undefined"&&!adminState.unlocked&&
+         typeof sbUnlockAdmin==="function"&&sbUnlockAdmin()&&
+         typeof sbLoadAdminData==="function")sbLoadAdminData();
+    }else if(typeof sbLockAdmin==="function")sbLockAdmin();
+  }
   $$(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+view)});
   $$("nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
   window.scrollTo({top:0,behavior:"smooth"});
@@ -5444,6 +5451,10 @@ $("#iban-number").addEventListener("blur",function(){
 });
 $("#iban-settings-form").addEventListener("submit",function(ev){
   ev.preventDefault();
+  if(typeof sbIsAuthorizedAdmin!=="function"||!sbIsAuthorizedAdmin()||
+     typeof adminState==="undefined"||!adminState.unlocked){
+    if(typeof sbLockAdmin==="function")sbLockAdmin();return;
+  }
   var beneficiary=$("#iban-beneficiary").value.trim();
   var bank=$("#iban-bank").value.trim();
   var iban=ibanNormalize($("#iban-number").value);
@@ -6631,6 +6642,7 @@ function renderAdminDetail(){
     '<div class="member-actions">'+memberActionsHtml(m)+'</div>';
 }
 function renderAdmin(){
+  if(typeof sbIsAuthorizedAdmin==="function"&&!sbIsAuthorizedAdmin())return;
   renderAdminStats();renderPendingPayments();renderAdminMembers();renderAdminDetail();renderAdminLog();
   if(typeof saveLocal==="function")saveLocal();
 }
@@ -6639,7 +6651,10 @@ function findMember(id){
 }
 function adminAction(action,id){
   var m=findMember(id);if(!m)return;
-  if(action!=="view"&&action!=="delete"&&typeof sbAdminMemberAction==="function"&&sbProfile&&sbProfile.is_admin){
+  if(typeof sbIsAuthorizedAdmin!=="function"||!sbIsAuthorizedAdmin()||!adminState.unlocked){
+    if(typeof sbLockAdmin==="function")sbLockAdmin();return;
+  }
+  if(action!=="view"&&action!=="delete"&&typeof sbAdminMemberAction==="function"){
     sbAdminMemberAction(action,m);return;
   }
   if(action==="view"){
@@ -6720,7 +6735,10 @@ document.addEventListener("keydown",function(ev){
 $("#delete-confirm").addEventListener("click",function(){
   var m=findMember(adminState.pendingDeleteId);
   if(!m||$("#delete-confirm-input").value.trim()!=="حذف")return;
-  if(typeof sbAdminDeleteMember==="function"&&sbProfile&&sbProfile.is_admin){
+  if(typeof sbIsAuthorizedAdmin!=="function"||!sbIsAuthorizedAdmin()||!adminState.unlocked){
+    closeDeleteModal();if(typeof sbLockAdmin==="function")sbLockAdmin();return;
+  }
+  if(typeof sbAdminDeleteMember==="function"){
     sbAdminDeleteMember(m);return;
   }
   adminMembers=adminMembers.filter(function(x){return String(x.id)!==String(m.id)});
@@ -6733,6 +6751,9 @@ $("#delete-confirm").addEventListener("click",function(){
 });
 /* CSV export of the currently filtered members */
 $("#admin-export").addEventListener("click",function(){
+  if(typeof sbIsAuthorizedAdmin!=="function"||!sbIsAuthorizedAdmin()||!adminState.unlocked){
+    if(typeof sbLockAdmin==="function")sbLockAdmin();return;
+  }
   var rows=[["العضو","نوع العضو","دولة العضو","رمز الدولة","البريد (مقنّع)","رقم الجوال (مقنّع)","الوكيل","لغة الوكيل","تاريخ التسجيل","مرحلة إكمال التسجيل",
     "حالة الحساب","خطة الدفع","حالة الدفع","الانتهاء / التجديد","مصادر المعرفة","المحادثات","واتساب (مقنّع)","نسخة الشروط المقبولة","تاريخ ووقت قبول الشروط"]];
   filteredMembers().forEach(function(m){
@@ -7084,6 +7105,7 @@ var SB_LANG_CODES=["en","fr","zh","ru","hi","es","ar"];
 var SB_PLAN_DB={monthly:"month",half:"six_months",year:"year",two:"two_years",trial:"free_week"};
 var SB_PLAN_UI={month:"monthly",six_months:"half",year:"year",two_years:"two",free_week:"trial"};
 var SB_SESSION_KEY="mico-supabase-session-v1";
+var SB_ADMIN_EMAIL="mind.code.com@gmail.com";
 var SB_PENDING_KEY="mico-pending-registration-v1";
 var sbSession=null,sbProfile=null,sbAgent=null,sbSubscription=null,sbPayment=null;
 var sbPublicClients=[],sbVisitorLoadToken=0;
@@ -7101,8 +7123,29 @@ function sbSaveSession(session){
 function sbClearSession(){
   sbSession=null;sbProfile=null;sbAgent=null;sbSubscription=null;sbPayment=null;
   try{window.localStorage.removeItem(SB_SESSION_KEY)}catch(e){}
+  if(typeof sbLockAdmin==="function")sbLockAdmin();
 }
 function sbUserId(){return sbSession&&sbSession.user?sbSession.user.id:null}
+function sbSessionEmail(){
+  return sbSession&&sbSession.user&&sbSession.user.email
+    ?String(sbSession.user.email).trim().toLowerCase():"";
+}
+/* Member administration is restricted to one account: the Supabase Auth
+   session email must match exactly (case-insensitive) AND the profile must
+   carry is_admin. Supabase RLS enforces the same rule server-side. */
+function sbIsAuthorizedAdmin(profile){
+  var p=profile||sbProfile;
+  return !!(p&&p.is_admin&&sbSessionEmail()===SB_ADMIN_EMAIL);
+}
+function sbSyncAdminNav(){
+  var allowed=sbIsAuthorizedAdmin();
+  var group=$("#nav-admin-group"),btn=$('nav button[data-view="admin"]');
+  if(group)group.hidden=!allowed;
+  if(btn)btn.hidden=!allowed;
+  if(!allowed&&typeof adminState!=="undefined"&&adminState.unlocked&&
+     typeof sbLockAdmin==="function")sbLockAdmin();
+  return allowed;
+}
 function sbFriendlyError(message,status){
   var m=String(message||"").toLowerCase();
   if(m.indexOf("invalid login credentials")!==-1)return "بيانات الدخول غير صحيحة — تحقق من البريد وكلمة المرور";
@@ -7277,6 +7320,7 @@ function sbSetAccountUI(){
     status.removeAttribute("data-no-i18n");
     login.hidden=false;logout.hidden=true;
   }
+  sbSyncAdminNav();
   if(typeof sbSyncSignedOutState==="function")sbSyncSignedOutState();
 }
 function sbOpenLogin(email){
@@ -7296,14 +7340,22 @@ function sbCloseLogin(){
 }
 function sbLockAdmin(){
   adminState.unlocked=false;adminState.selectedId=null;
+  adminState.pendingDeleteId=null;adminState.log=[];
   $("#admin-content").hidden=true;$("#admin-gate").hidden=false;
   $("#admin-member-list").innerHTML="";$("#admin-stats").innerHTML="";
   $("#admin-detail").innerHTML="";$("#pending-payments").innerHTML="";
+  var log=$("#admin-log");if(log)log.innerHTML="";
+  var count=$("#pending-count");if(count)count.textContent="0";
+  var modal=$("#delete-modal");if(modal)modal.classList.remove("open");
+  sbSyncAdminNav();
 }
 function sbUnlockAdmin(){
+  if(!sbIsAuthorizedAdmin()){sbLockAdmin();return false}
   adminState.unlocked=true;
   $("#admin-gate").hidden=true;$("#admin-content").hidden=false;
+  sbSyncAdminNav();
   fillIbanSettingsForm();
+  return true;
 }
 function sbMemberStatusArabic(profile,subscription,payment){
   if(payment&&payment.review_status==="pending")return "بانتظار التحقق من التحويل";
@@ -7705,7 +7757,7 @@ function sbCompletePendingRegistration(){
 function sbLoadCurrentMember(options){
   options=options||{};
   return sbEnsureSession().then(function(session){
-    if(!session){sbSetAccountUI();return null}
+    if(!session){sbProfile=null;sbLockAdmin();sbSetAccountUI();return null}
     var uid=sbUserId();
     return sbRest("profiles","id=eq."+encodeURIComponent(uid)+"&select=*")
       .then(function(rows){
@@ -7718,7 +7770,7 @@ function sbLoadCurrentMember(options){
       })
       .then(function(profile){
         if(!profile){
-          sbProfile=null;sbSetAccountUI();
+          sbProfile=null;sbLockAdmin();sbSetAccountUI();
           toast("أكمل تسجيلك لإنشاء وكيلك");
           return null;
         }
@@ -7743,11 +7795,12 @@ function sbLoadCurrentMember(options){
               sbProfile=profile;sbAgent=agent;sbSubscription=subscription;sbPayment=payment;
               sbSetAccountUI();
             }
-            if(profile.is_admin&&options.applyAgent!==false){
+            if(sbIsAuthorizedAdmin(profile)&&options.applyAgent!==false){
               sbUnlockAdmin();
               return sbLoadAdminData().then(function(){return profile});
             }
-            if(!profile.is_admin)sbLockAdmin();
+            if(!sbIsAuthorizedAdmin(profile))sbLockAdmin();
+            else sbSyncAdminNav();
             return profile;
           });
         });
@@ -7950,7 +8003,7 @@ confirmIbanTransfer=function(){
       renderIbanPay();refreshPayFormLink();
       if(typeof sendPaymentRecord==="function")sendPaymentRecord(ref);
       toast("استلمنا صورة التحويل — اشتراكك بانتظار التحقق من التحويل");
-      if(sbProfile&&sbProfile.is_admin)sbLoadAdminData();
+      if(sbIsAuthorizedAdmin())sbLoadAdminData();
     })
     .catch(function(err){
       if(confirmBtn){confirmBtn.disabled=false;confirmBtn.textContent="تأكيد التحويل"}
@@ -7969,7 +8022,7 @@ renderAdmin=function(){
   sbRenderAdminCountryFilter();
 };
 function sbLoadAdminData(){
-  if(!sbProfile||!sbProfile.is_admin)return Promise.resolve();
+  if(!sbIsAuthorizedAdmin()){sbLockAdmin();return Promise.resolve()}
   return Promise.all([
     sbRest("profiles","select=*&order=created_at.desc"),
     sbRest("agents","select=*&order=created_at.desc"),
@@ -8015,6 +8068,7 @@ function sbLoadAdminData(){
   });
 }
 settlePendingPayment=function(id,approved){
+  if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
   var p=pendingPayments.filter(function(x){return String(x.id)===String(id)})[0];
   if(!p)return;
   var reason="";
@@ -8056,12 +8110,16 @@ function sbAdminLogin(form){
     err.textContent="أدخل بريدًا صحيحًا وكلمة مرور من ٦ خانات فأكثر.";
     err.classList.add("show");return;
   }
+  if(email!==SB_ADMIN_EMAIL){
+    err.textContent="هذا الحساب ليس حساب إدارة — الدخول مقصور على الإدارة فقط.";
+    err.classList.add("show");sbLockAdmin();return;
+  }
   err.classList.remove("show");
   var btn=form.querySelector("button[type='submit']");
   btn.disabled=true;
   sbSignIn(email,pass).then(function(profile){
     btn.disabled=false;
-    if(!profile||!profile.is_admin){
+    if(!sbIsAuthorizedAdmin(profile)){
       err.textContent="هذا الحساب ليس حساب إدارة — الدخول مقصور على الإدارة فقط.";
       err.classList.add("show");sbLockAdmin();return;
     }
@@ -8076,6 +8134,7 @@ function sbAdminLogin(form){
   });
 }
 function sbAdminMemberAction(action,m){
+  if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
   var status=action==="suspend"?"suspended":
     action==="activate"?(m.plan==="trial"?"free_week":"active"):
     (m.prevStatus==="في الأسبوع المجاني"?"free_week":"active");
@@ -8099,6 +8158,7 @@ function sbAdminMemberAction(action,m){
   .catch(function(err){toast(err.message||"تعذّر تحديث حساب العضو — حاول مجددًا")});
 }
 function sbAdminDeleteMember(m){
+  if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
   var btn=$("#delete-confirm");btn.disabled=true;
   var buckets=["agent-avatars","knowledge-files","payment-receipts"];
   Promise.all(buckets.map(function(bucket){
@@ -8321,7 +8381,7 @@ $("#member-login-form").addEventListener("submit",function(ev){
     if(window.__supAwaitingLogin){
       window.__supAwaitingLogin=false;
       if(supPanel.classList.contains("open"))supVerify();
-    }else goto(profile.is_admin?"admin":"dashboard");
+    }else goto(sbIsAuthorizedAdmin(profile)?"admin":"dashboard");
     sbLoadPublicClients();
   }).catch(function(e){
     btn.disabled=false;btn.textContent="دخول العضو";
@@ -8364,7 +8424,7 @@ $("#member-login-forgot").addEventListener("click",function(){
     sbSaveSession(sbSession);
     return sbLoadCurrentMember({announce:true});
   }).then(function(profile){
-    if(profile)goto(profile.is_admin?"admin":"dashboard");
+    if(profile)goto(sbIsAuthorizedAdmin(profile)?"admin":"dashboard");
   }).catch(function(){});
 })();
 function sbSyncSignedOutState(){
