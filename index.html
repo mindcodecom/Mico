@@ -1227,26 +1227,18 @@ main{padding-bottom:150px}
 .qr-ornament i{display:block;width:64px;height:2px;background:rgba(18,51,50,.45);border-radius:2px}
 .qr-ornament b{width:11px;height:11px;border-radius:50%;display:block}
 .qr-ornament .o1{background:#E9A13B}.qr-ornament .o2{background:#D95D39}.qr-ornament .o3{background:#7A8450}
-.share-card .publish-avatar{width:min(252px,74%);height:170px;margin:16px auto 6px;border-radius:26px;background:#fff;
+.share-card .publish-avatar{width:min(280px,78%);height:190px;margin:18px auto 4px;border-radius:26px;background:#fff;
   border:3px solid #E9A13B;box-shadow:5px 5px 0 rgba(18,51,50,.18);color:#123332;
   font-family:"Aref Ruqaa","Bricolage Grotesque","Unbounded","Noto Serif SC","Rozha One","Changa",serif;font-size:66px}
 .share-card .publish-avatar img{padding:16px}
-.share-card .share-desc{color:#5C6B66;max-width:42ch;margin:8px auto 0}
-.share-card .badge{background:#fff;color:#123332;border-color:#D8C9A8;margin-top:12px}
-.qr-tile{position:relative;width:min(302px,80vw);margin:24px auto 12px;background:#fff;border:2.5px solid #123332;
+.qr-tile{position:relative;width:min(348px,84vw);margin:26px auto 10px;background:#fff;border:2.5px solid #123332;
   border-radius:26px;padding:16px;box-shadow:6px 6px 0 rgba(217,93,57,.55)}
 .qr-tile canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-.qr-off{position:absolute;inset:0;display:none;place-items:center;background:rgba(246,240,230,.9);
-  border-radius:26px;color:var(--clay-dark);font-family:"Changa",sans-serif;font-weight:800;font-size:21px;padding:16px}
+.qr-off{position:absolute;inset:0;display:none;place-items:center;background:rgba(246,240,230,.88);
+  border-radius:26px;color:var(--clay-dark);padding:16px}
+.qr-off svg{width:64px;height:64px}
 .share-card.is-off .qr-off{display:grid}
 .share-card.is-off .qr-tile canvas{filter:grayscale(1);opacity:.45}
-.share-scan{font-weight:800;color:#123332;font-size:16.5px;margin:0}
-.share-status{margin-top:14px}
-.share-status .badge.on{background:var(--wa-soft);color:var(--wa-dark);border-color:var(--line)}
-.share-status .badge.off{background:var(--danger-soft);color:var(--danger);border-color:var(--line)}
-.share-url{display:inline-block;margin-top:12px;font-weight:700;color:#F6F0E6;background:#123332;
-  padding:7px 20px;border-radius:999px;overflow-wrap:anywhere;max-width:100%}
-.share-foot{margin-top:16px;font-size:13px;color:#7A6A4F}
 .publish-controls h3{font-size:21px}
 .link-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
 .link-row input{flex:1;min-width:min(260px,100%);direction:ltr;text-align:left;font-weight:600}
@@ -1716,9 +1708,6 @@ html[lang="zh"] .sup-q,html[lang="hi"] .sup-q{font-family:"IBM Plex Sans Arabic"
   border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
 .lang-badges span.def{background:var(--primary);border-color:var(--ink);color:#123332;box-shadow:2.5px 2.5px 0 var(--sand)}
 .lang-badges .star{color:var(--clay-dark)}
-.share-card .lang-badges{justify-content:center}
-.share-card .lang-badges span{background:#fff;color:#123332;border-color:#D8C9A8}
-.share-card .lang-badges span.def{background:#E9A13B;border-color:#123332;color:#123332}
 .visitor-langs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .visitor-langs .vl-label{font-size:12.5px;font-weight:800;color:var(--muted)}
 .visitor-langs button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
@@ -2025,7 +2014,6 @@ body.agent-visitor .guide-modal{display:none!important}
 html.lang-boot{background:var(--bg)}
 html.lang-boot body{visibility:hidden}
 /* short published-agent link, shown prominently */
-.share-url{font-size:19px;font-weight:800;letter-spacing:.2px}
 .link-row input{font-size:16.5px;font-weight:700}
 /* small clear side/corner tab: platform administration login */
 .admin-side-btn{position:fixed;z-index:64;inset-inline-end:14px;
@@ -2065,6 +2053,53 @@ body.agent-visitor .admin-side-btn{display:none!important}
 .plan-edit-note{margin-top:10px}
 .plan-edit-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
 @media(max-width:560px){.plan-edit{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===== voice interaction: ask by voice, spoken reply in the client's language ===== */
+.chat-form input{min-width:0}
+.voice-mic{position:relative;width:48px;height:48px;flex:none;border-radius:50%;
+  border:1.5px solid var(--ink);background:var(--primary-soft);color:var(--primary-dark);
+  display:grid;place-items:center;box-shadow:2.5px 2.5px 0 var(--sand);transition:.18s}
+.voice-mic:hover{background:var(--primary);color:#fff;transform:translateY(-1px)}
+.voice-mic .ic{width:22px;height:22px}
+.voice-mic.unsupported{opacity:.45;box-shadow:none}
+.voice-mic.listening{background:var(--clay);color:#FFF6E8}
+.voice-mic.listening::before,.voice-mic.listening::after{content:"";position:absolute;inset:-1.5px;
+  border-radius:50%;border:2px solid var(--clay);animation:voiceRing 1.5s ease-out infinite;pointer-events:none}
+.voice-mic.listening::after{animation-delay:.75s}
+@keyframes voiceRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+.voice-toggle{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--primary-dark);display:grid;place-items:center;transition:.18s}
+.voice-toggle:hover{border-color:var(--primary);transform:translateY(-1px)}
+.voice-toggle .ic{width:20px;height:20px}
+.voice-toggle.off{color:var(--muted);opacity:.6}
+.voice-toggle.speaking{background:var(--primary);color:#fff;border-color:var(--primary);
+  animation:voicePulse 1.1s ease-in-out infinite}
+@keyframes voicePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.chat-head .voice-toggle{margin-inline-start:2px}
+.sup-bar .voice-toggle{border-color:var(--ink);box-shadow:2.5px 2.5px 0 var(--sand)}
+.voice-status{display:flex;gap:8px;align-items:center;padding:0 16px 14px;background:var(--surface);
+  font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.5}
+.voice-status .v-dot{width:9px;height:9px;border-radius:50%;background:var(--primary);flex:none}
+.voice-status.listening{color:var(--clay-dark)}
+.voice-status.listening .v-dot{background:var(--clay);animation:blink .8s infinite}
+.voice-status.err{color:var(--danger)}
+.voice-status.err .v-dot{background:var(--danger)}
+.sup-panel .voice-status{padding:0 14px 13px;flex:none}
+.sup-panel .sup-head,.sup-panel .sup-bar,.sup-panel .sup-form{flex:none}
+.sup-panel .sup-body{min-height:0}
+.voice-hear{margin-top:10px;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--primary-dark);border-radius:999px;padding:5px 13px;
+  font-size:13px;font-weight:700;min-height:2.25rem;transition:.18s}
+.voice-hear:hover{border-color:var(--primary);background:var(--primary-soft)}
+.voice-hear .ic{width:16px;height:16px}
+.voice-hear.speaking{background:var(--primary);color:#fff;border-color:var(--primary)}
+.sup-kb .voice-hear{box-shadow:2px 2px 0 var(--sand)}
+@media(max-width:560px){
+  .voice-mic{width:46px;height:46px}
+  .chat-form{gap:7px;padding:12px}
+  .voice-status{padding:0 12px 12px}
+}
 </style>
 </head>
 <body>
@@ -2561,6 +2596,10 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="lang-chips"><span>English</span><span>Français</span><span>中文</span><span>Русский</span><span>हिन्दी</span><span>Español</span><span>العربية</span></div>
       </article>
       <article class="card feat">
+        <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+        <h3 id="feat-voice-title" data-no-i18n>اسأل بالصوت — ويرد الوكيل بالصوت بلغتك</h3>
+      </article>
+      <article class="card feat">
         <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg></div>
         <h3>أي صورة لوجو — بجودة قوية</h3>
       </article>
@@ -2948,15 +2987,8 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="qr-tile">
           <canvas id="publish-qr" width="290" height="290" role="img"
             aria-label="رمز QR يفتح صفحة الوكيل عند مسحه بكاميرا الجوال"></canvas>
-          <div class="qr-off" aria-hidden="true">النشر متوقف حاليًا</div>
+          <div class="qr-off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         </div>
-        <p class="share-scan">امسح الرمز بكاميرا جوالك للوصول إلى الوكيل مباشرة</p>
-        <p class="share-desc" id="publish-desc">أجيب عن أسئلتكم حول خدماتنا ومنتجاتنا</p>
-        <p><span class="badge">لغة التشغيل الافتراضية: <span class="agent-lang">العربية</span></span></p>
-        <div class="lang-badges"></div>
-        <p class="share-status"><span class="badge on" id="publish-status"><i class="dot"></i> النشر العام مفعّل</span></p>
-        <p class="share-url" dir="ltr" id="publish-link-text" data-no-i18n>#/a/x7k2p9</p>
-        <p class="share-foot">وكيل ذكي من منصة <span class="mico-inline" dir="ltr" style="color:#B96F14">MICO</span> ميكو — تنفيذ وتطوير: <span dir="ltr">MIND CODE FOR COMPUTER PROGRAMMING</span></p>
       </div>
 
       <div class="card publish-controls">
@@ -3097,6 +3129,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
             <span><i class="dot"></i> <span id="chat-status">متصل الآن</span></span>
           </div>
           <div class="visitor-langs" id="chat-lang-strip" role="group" aria-label="لغة تصفح الوكيل"></div>
+          <button type="button" class="voice-toggle" id="chat-voice-toggle" data-no-i18n aria-pressed="true" aria-label="الرد الصوتي مفعّل — اضغط لكتم الصوت" title="الرد الصوتي مفعّل — اضغط لكتم الصوت"></button>
         </div>
         <div class="chat-body" id="chat-body" aria-live="polite" data-no-i18n></div>
         <div class="chips">
@@ -3106,17 +3139,25 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         </div>
         <form class="chat-form" id="chat-form">
           <input type="text" id="chat-input" placeholder="اكتب سؤالك للوكيل…" autocomplete="off" aria-label="سؤالك للوكيل">
+          <button type="button" class="voice-mic" id="chat-mic" data-no-i18n aria-pressed="false" aria-label="اسأل بالصوت" title="اسأل بالصوت">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+          </button>
           <button type="submit" class="btn btn-primary">
             <svg class="ic sm" viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
             <span id="chat-send-label">إرسال</span>
           </button>
         </form>
+        <p class="voice-status" id="chat-voice-status" data-no-i18n aria-live="polite"><i class="v-dot" aria-hidden="true"></i><span>اسأل بالصوت: اضغط الميكروفون، ويرد الوكيل بالصوت بلغتك</span></p>
       </div>
 
       <div class="how">
         <div class="card">
           <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
           <div><h3>إجابة من قاعدة المعرفة</h3></div>
+        </div>
+        <div class="card">
+          <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+          <div><h3 id="chat-voice-how" data-no-i18n>اسأل بالصوت — ويرد الوكيل بالصوت بلغتك</h3></div>
         </div>
         <div class="card wa-card">
           <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
@@ -3424,6 +3465,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
   <div class="sup-bar">
     <span class="sup-step" id="sup-step"></span>
     <select class="sup-lang" id="sup-lang" aria-label="لغة الدعم"><option value="en" selected data-no-i18n>English</option><option value="fr" data-no-i18n>Français</option><option value="zh" data-no-i18n>中文</option><option value="ru" data-no-i18n>Русский</option><option value="hi" data-no-i18n>हिन्दी</option><option value="es" data-no-i18n>Español</option><option value="ar" data-no-i18n>العربية</option></select>
+    <button type="button" class="voice-toggle" id="sup-voice-toggle" data-no-i18n aria-pressed="true" aria-label="الرد الصوتي مفعّل — اضغط لكتم الصوت" title="الرد الصوتي مفعّل — اضغط لكتم الصوت"></button>
     <button type="button" class="sup-restart" id="sup-restart">
       <svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5"/></svg>
       البدء من جديد
@@ -3432,11 +3474,15 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
   <div class="sup-body" id="sup-body" aria-live="polite"></div>
   <form class="sup-form" id="sup-form">
     <input type="text" id="sup-input" placeholder="أو اكتب سؤالك لدعم MICO…" autocomplete="off" aria-label="سؤالك لوكيل دعم المنصة">
+    <button type="button" class="voice-mic" id="sup-mic" data-no-i18n aria-pressed="false" aria-label="اسأل بالصوت" title="اسأل بالصوت">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+    </button>
     <button type="submit" class="btn btn-clay">
       <svg class="ic sm" viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
       إرسال
     </button>
   </form>
+  <p class="voice-status" id="sup-voice-status" data-no-i18n aria-live="polite"><i class="v-dot" aria-hidden="true"></i><span>اسأل بالصوت: اضغط الميكروفون، ويرد الوكيل بالصوت بلغتك</span></p>
 </section>
 
 
@@ -6815,8 +6861,6 @@ function syncPublish(){
   publishState.url=url;
   publishState.qrUrl=publishQrUrl(url);
   $("#publish-url").value=url;
-  $("#publish-link-text").textContent=publishDisplayUrl();
-  $("#publish-desc").textContent=$("#agent-desc-input").value;
   try{drawQrCanvas($("#publish-qr"),publishState.qrUrl)}catch(e){/* name too long for QR: link still works */}
   $("#publish-wa-share").href="https://wa.me/?text="+encodeURIComponent(
     WA_TEXT[state.lang].share.replace("{name}",state.name)+url);
@@ -6826,8 +6870,8 @@ function syncPublish(){
   var on=publishState.enabled;
   $("#share-card").classList.toggle("is-off",!on);
   var status=$("#publish-status");
-  status.className="badge "+(on?"on":"off");
-  status.innerHTML=on?'<i class="dot"></i> النشر العام مفعّل':"النشر العام متوقف";
+  if(status){status.className="badge "+(on?"on":"off");
+    status.innerHTML=on?'<i class="dot"></i> النشر العام مفعّل':"النشر العام متوقف"}
   $("#publish-url").disabled=!on;
   ["#publish-copy","#publish-download","#publish-download-pdf","#publish-regen"].forEach(function(sel){
     $(sel).disabled=!on;
@@ -6911,30 +6955,8 @@ function fitFont(ctx,text,weight,size,family,maxWidth,minSize){
 }
 /* ---------- QR print card: agent name, then logo, then QR ----------
    A6 at 300dpi (1748x2480), chic cream card, distinctive display font
-   per script, card text in the platform language (all 7 languages). */
-var QR_CARD_TEXT=[
- {scan:"Scan with your phone camera to chat instantly",
-  sub:"A smart agent from MICO · We serve you"},
- {scan:"Scannez avec l'appareil photo de votre téléphone",
-  sub:"Un agent intelligent de MICO · À votre service"},
- {scan:"用手机相机扫描，立即开始对话",
-  sub:"来自 MICO 的智能体 · 为您服务"},
- {scan:"Отсканируйте камерой телефона — и сразу в чат",
-  sub:"Умный агент от MICO · Мы к вашим услугам"},
- {scan:"अपने फ़ोन के कैमरे से स्कैन करें और तुरंत बात करें",
-  sub:"MICO का स्मार्ट एजेंट · आपकी सेवा में"},
- {scan:"Escanea con la cámara de tu teléfono y chatea al instante",
-  sub:"Un agente inteligente de MICO · Te servimos"},
- {scan:"امسح الرمز بكاميرا جوالك للوصول إلى الوكيل مباشرة",
-  sub:"وكيل ذكي من منصة MICO ميكو — نخدمك"}
-];
-function qrCardLangIndex(){
-  if(typeof UI_CODES!=="undefined"&&typeof uiLang!=="undefined"){
-    var i=UI_CODES.indexOf(uiLang);
-    if(i!==-1)return i;
-  }
-  return state.lang;
-}
+   per script. Name, logo and code only — no written link and no extra
+   text on the card in any of the 7 languages. */
 function qrDisplayFamily(text){
   text=String(text||"");
   if(/[\u0600-\u06FF]/.test(text))return '"Aref Ruqaa","Changa",serif';
@@ -6942,15 +6964,6 @@ function qrDisplayFamily(text){
   if(/[\u4E00-\u9FFF]/.test(text))return '"Noto Serif SC","PingFang SC",serif';
   if(/[\u0900-\u097F]/.test(text))return '"Rozha One","Noto Sans Devanagari",serif';
   return '"Bricolage Grotesque","Changa",sans-serif';
-}
-function qrBodyFamily(idx){
-  return ['"Bricolage Grotesque","Segoe UI",sans-serif',
-          '"Bricolage Grotesque","Segoe UI",sans-serif',
-          '"Noto Serif SC","PingFang SC","Microsoft YaHei",sans-serif',
-          '"Unbounded","Segoe UI",sans-serif',
-          '"Rozha One","Noto Sans Devanagari",sans-serif',
-          '"Bricolage Grotesque","Segoe UI",sans-serif',
-          '"IBM Plex Sans Arabic","Changa",sans-serif'][idx]||'"Changa",sans-serif';
 }
 function wrapCardText(ctx,text,maxWidth,maxLines){
   text=String(text||"").trim().replace(/\s+/g," ");
@@ -6999,33 +7012,29 @@ function loadCardLogo(){
   });
 }
 function renderQrCard(withLogo){
-  var idx=qrCardLangIndex(),T=QR_CARD_TEXT[idx];
+  /* name, logo and QR code only — no written link or extra text on the
+     card, in any language; the QR itself still encodes the agent link */
   var name=(state.name||"").trim()||"MICO";
-  var desc=($("#agent-desc-input").value||"").trim();
-  var nameFamily=qrDisplayFamily(name),bodyFamily=qrBodyFamily(idx);
+  var nameFamily=qrDisplayFamily(name);
   var fontJobs=[];
   if(document.fonts&&document.fonts.load){
-    fontJobs=[
-      document.fonts.load('700 120px '+nameFamily,name),
-      document.fonts.load('700 56px '+bodyFamily,T.scan),
-      document.fonts.load('800 64px "Bricolage Grotesque"',"MICO"),
-      document.fonts.load('700 64px "Aref Ruqaa"',"ميكو")
-    ].map(function(p){return p.catch(function(){return null})});
+    fontJobs=[document.fonts.load('700 120px '+nameFamily,name)]
+      .map(function(p){return p.catch(function(){return null})});
   }
   var timeout=new Promise(function(r){setTimeout(r,3000)});
   return Promise.all([Promise.race([Promise.all(fontJobs),timeout]),
                       withLogo?loadCardLogo():Promise.resolve(null)])
   .then(function(res){
     var logo=res[1];
-    var W=1748,H=2480,footerH=210,contentBottom=H-footerH;
+    var W=1748,H=2480;
     var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
     var ctx=canvas.getContext("2d");
     var PETROL="#123332",CREAM="#F6F0E6",AMBER="#E9A13B",CLAY="#D95D39",
-        OLIVE="#7A8450",MUTED="#5C6B66";
+        OLIVE="#7A8450";
     /* paper ground */
     ctx.fillStyle="#FBF5E9";ctx.fillRect(0,0,W,H);
     ctx.fillStyle="rgba(18,51,50,.05)";
-    for(var gy=70;gy<contentBottom-30;gy+=52)
+    for(var gy=70;gy<H-40;gy+=52)
       for(var gx=70;gx<W-40;gx+=52){
         ctx.beginPath();ctx.arc(gx,gy,3.2,0,Math.PI*2);ctx.fill();
       }
@@ -7035,14 +7044,14 @@ function renderQrCard(withLogo){
     ctx.fillStyle=OLIVE;ctx.fillRect(2*W/3,0,W/3+2,26);
     /* double frame */
     ctx.strokeStyle="rgba(18,51,50,.65)";ctx.lineWidth=3;
-    roundRectPath(ctx,56,56,W-112,contentBottom-96,44);ctx.stroke();
+    roundRectPath(ctx,56,56,W-112,H-112,44);ctx.stroke();
     ctx.strokeStyle="rgba(201,138,35,.85)";ctx.lineWidth=1.6;
-    roundRectPath(ctx,76,76,W-152,contentBottom-136,34);ctx.stroke();
+    roundRectPath(ctx,76,76,W-152,H-152,34);ctx.stroke();
 
     ctx.textAlign="center";ctx.textBaseline="middle";
     var cx=W/2,maxW=W-300;
     /* measure: name (max 2 lines, distinctive display font) */
-    var nameSize=168,nameLines=[];
+    var nameSize=184,nameLines=[];
     while(nameSize>72){
       ctx.font="700 "+nameSize+"px "+nameFamily;
       nameLines=wrapCardText(ctx,name,maxW,2);
@@ -7054,51 +7063,32 @@ function renderQrCard(withLogo){
     }
     var nameLH=nameSize*1.34,nameH=nameLines.length*nameLH;
     /* measure: logo tile (full logo, contain, never cropped) */
-    var tileW=540,tileH=450,logoW=0,logoH=0;
+    var tileW=600,tileH=500,logoW=0,logoH=0;
     if(logo){
-      var scale=Math.min(884/logo.naturalWidth,444/logo.naturalHeight);
+      var scale=Math.min(980/logo.naturalWidth,520/logo.naturalHeight);
       logoW=logo.naturalWidth*scale;logoH=logo.naturalHeight*scale;
-      tileW=Math.max(540,logoW+96);tileH=Math.max(400,logoH+96);
+      tileW=Math.max(600,logoW+110);tileH=Math.max(460,logoH+110);
     }
-    /* measure: scan line + description */
-    ctx.font="700 57px "+bodyFamily;
-    var scanLines=wrapCardText(ctx,T.scan,maxW,2),scanLH=76;
-    ctx.font="600 45px "+bodyFamily;
-    var descLines=desc?wrapCardText(ctx,desc,maxW-80,2):[],descLH=62;
-    var langsLine=(typeof allowedLangs!=="undefined"&&allowedLangs.length
-      ?allowedLangs:[state.lang]).map(function(i){return LANGS[i].native})
-      .join("  ·  ");
-    var qrTile=862,urlH=94;
-    var gaps={top:128,afterName:52,afterLogo:60,afterQr:42,afterScan:16,
-              afterDesc:32,afterUrl:28};
+    var qrTile=1010;
+    var gaps={top:150,afterName:64,afterLogo:84,bottom:150};
     function totalH(){
-      return gaps.top+nameH+gaps.afterName+tileH+gaps.afterLogo+qrTile+
-        gaps.afterQr+scanLines.length*scanLH+
-        (descLines.length?gaps.afterScan+descLines.length*descLH:0)+
-        gaps.afterDesc+urlH+gaps.afterUrl+48;
+      return gaps.top+nameH+gaps.afterName+tileH+gaps.afterLogo+qrTile+gaps.bottom;
     }
-    var avail=contentBottom-64;
-    if(totalH()>avail)qrTile=Math.max(596,qrTile-(totalH()-avail));
-    if(totalH()>avail&&descLines.length>1)descLines=descLines.slice(0,1);
-    if(totalH()>avail&&tileH>340){
-      var shrink=Math.min(tileH-340,totalH()-avail);
+    if(totalH()>H){
+      qrTile=Math.max(720,qrTile-(totalH()-H));
+    }
+    if(totalH()>H&&tileH>380){
+      var shrink=Math.min(tileH-380,totalH()-H);
       if(logo&&logoH>0){
-        var ls=(tileH-shrink-96)/logoH;
-        logoW*=ls;logoH*=ls;tileW=Math.max(460,logoW+96);
+        var ls=(tileH-shrink-110)/logoH;
+        logoW*=ls;logoH*=ls;tileW=Math.max(500,logoW+110);
       }
       tileH-=shrink;
     }
-    if(totalH()>avail){
-      var over=totalH()-avail;
-      gaps.top=Math.max(84,gaps.top-over*0.4);
-      gaps.afterLogo=Math.max(36,gaps.afterLogo-over*0.3);
-      gaps.afterQr=Math.max(28,gaps.afterQr-over*0.3);
-    }
-    var extra=avail-totalH();
+    var extra=H-totalH();
     if(extra>0){
-      var add=extra/5;
-      gaps.top+=add;gaps.afterName+=add;gaps.afterLogo+=add;
-      gaps.afterQr+=add;gaps.afterDesc+=add;
+      var add=extra/4;
+      gaps.top+=add;gaps.afterName+=add;gaps.afterLogo+=add;gaps.bottom+=add;
     }
     var y=gaps.top;
     /* 1) agent name */
@@ -7132,15 +7122,15 @@ function renderQrCard(withLogo){
       ctx.drawImage(logo,cx-logoW/2,y+(tileH-logoH)/2,logoW,logoH);
     }else{
       ctx.fillStyle=PETROL;ctx.beginPath();
-      ctx.arc(cx,y+tileH/2,128,0,Math.PI*2);ctx.fill();
+      ctx.arc(cx,y+tileH/2,140,0,Math.PI*2);ctx.fill();
       ctx.strokeStyle=AMBER;ctx.lineWidth=7;
-      ctx.beginPath();ctx.arc(cx,y+tileH/2,128,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(cx,y+tileH/2,140,0,Math.PI*2);ctx.stroke();
       ctx.fillStyle=CREAM;
-      ctx.font="700 150px "+nameFamily;
+      ctx.font="700 164px "+nameFamily;
       ctx.fillText(name.trim()[0]||"M",cx,y+tileH/2+8);
     }
     y+=tileH+gaps.afterLogo;
-    /* 3) QR code */
+    /* 3) QR code (encodes the agent link; no link written on the card) */
     var qrX=cx-qrTile/2;
     ctx.fillStyle="rgba(18,51,50,.22)";
     roundRectPath(ctx,qrX+14,y+14,qrTile,qrTile,58);ctx.fill();
@@ -7164,66 +7154,6 @@ function renderQrCard(withLogo){
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(qrCanvas,qrX+56,y+56,qrTile-112,qrTile-112);
     ctx.imageSmoothingEnabled=true;
-    y+=qrTile+gaps.afterQr;
-    /* scan line */
-    ctx.fillStyle=PETROL;
-    ctx.font="700 57px "+bodyFamily;
-    scanLines.forEach(function(line,i){
-      ctx.fillText(line,cx,y+scanLH*(i+0.5));
-    });
-    y+=scanLines.length*scanLH;
-    if(descLines.length){
-      y+=gaps.afterScan;
-      ctx.fillStyle=MUTED;
-      ctx.font="600 45px "+bodyFamily;
-      descLines.forEach(function(line,i){
-        ctx.fillText(line,cx,y+descLH*(i+0.5));
-      });
-      y+=descLines.length*descLH;
-    }
-    y+=gaps.afterDesc;
-    /* link pill */
-    var cardUrl=publishDisplayUrl();
-    var urlSize=fitFont(ctx,cardUrl,"700",46,
-      '"Bricolage Grotesque","Segoe UI",sans-serif',maxW-140,26);
-    ctx.font="700 "+urlSize+"px \"Bricolage Grotesque\",\"Segoe UI\",sans-serif";
-    var pillW=Math.min(maxW,ctx.measureText(cardUrl).width+120);
-    ctx.fillStyle=PETROL;
-    roundRectPath(ctx,cx-pillW/2,y,pillW,urlH,urlH/2);ctx.fill();
-    ctx.fillStyle=AMBER;
-    ctx.beginPath();ctx.arc(cx-pillW/2+46,y+urlH/2,11,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=CREAM;
-    ctx.fillText(cardUrl,cx+16,y+urlH/2+2);
-    y+=urlH+gaps.afterUrl;
-    /* allowed languages */
-    ctx.fillStyle=MUTED;
-    fitFont(ctx,langsLine,"600",42,bodyFamily,maxW,28);
-    ctx.fillText(langsLine,cx,y+24);
-    /* footer band */
-    ctx.fillStyle=PETROL;ctx.fillRect(0,contentBottom,W,footerH);
-    ctx.fillStyle=AMBER;ctx.fillRect(0,contentBottom,W,10);
-    var fy=contentBottom+footerH/2;
-    ctx.font='800 66px "Bricolage Grotesque",sans-serif';
-    var wMico=ctx.measureText("MICO").width;
-    ctx.font='700 62px "Aref Ruqaa","Changa",serif';
-    var wAr=ctx.measureText("ميكو").width;
-    var groupW=wMico+34+wAr,startX=cx-groupW/2;
-    ctx.textAlign="left";
-    ctx.fillStyle=AMBER;
-    ctx.font='800 66px "Bricolage Grotesque",sans-serif';
-    ctx.fillText("MICO",startX,fy-38);
-    ctx.fillStyle=CREAM;
-    ctx.font='700 62px "Aref Ruqaa","Changa",serif';
-    ctx.fillText("ميكو",startX+wMico+34,fy-34);
-    ctx.textAlign="center";
-    ctx.fillStyle="#E4D9C2";
-    fitFont(ctx,T.sub,"600",39,bodyFamily,maxW,28);
-    ctx.fillText(T.sub,cx,fy+34);
-    ctx.fillStyle="rgba(246,240,230,.62)";
-    ctx.font='600 25px "Bricolage Grotesque","Segoe UI",sans-serif';
-    try{ctx.letterSpacing="5px"}catch(e){}
-    ctx.fillText("MIND CODE FOR COMPUTER PROGRAMMING",cx,fy+78);
-    try{ctx.letterSpacing="0px"}catch(e){}
     return canvas;
   });
 }
@@ -10174,10 +10104,8 @@ syncPublish=function(){
   var status=$("#publish-status");
   if(status){status.className="badge off";status.textContent="سجّل دخولك أو أكمل تسجيلك لنشر وكيلك"}
   var card=$("#share-card");if(card)card.classList.add("is-off");
-  var off=$("#share-card .qr-off");if(off)off.textContent="سجّل دخولك أو أكمل تسجيلك لنشر وكيلك";
   var urlInput=$("#publish-url");
   if(urlInput){urlInput.value="";urlInput.placeholder="#/a/x7k2p9";urlInput.disabled=true}
-  var linkText=$("#publish-link-text");if(linkText)linkText.textContent="#/a/x7k2p9";
   $$(".publish-example").forEach(function(e){e.textContent="#/a/x7k2p9"});
   ["#publish-copy","#publish-download","#publish-download-pdf","#publish-regen"].forEach(function(sel){
     var el=$(sel);if(el)el.disabled=true;
@@ -10876,6 +10804,366 @@ try{window.localStorage.removeItem("mico-ui-lang")}catch(e){}
 setUILang("en",false);
 if(!openAgentFromUrl()&&window.__micoReveal)window.__micoReveal();
 window.addEventListener("hashchange",function(){openAgentFromUrl()});
+
+/* ---------- voice interaction in EVERY agent ----------
+   Ask by voice and hear the reply by voice, in the language the client
+   is using: the member agent (chat preview + published agent page,
+   state.lang) and the MICO 24/7 platform support agent (uiLang).
+   Speech recognition + speech synthesis run in the visitor's browser
+   with the matching locale and voice for all 7 languages. */
+var VOICE_LOCALES=["en-US","fr-FR","zh-CN","ru-RU","hi-IN","es-ES","ar-SA"];
+var VOICE_UI=[
+ {ask:"Ask by voice",listening:"Listening… speak now — tap the microphone again to stop",
+  hint:"Ask by voice: tap the microphone, and the agent replies by voice in your language",
+  replyOn:"Voice reply on — tap to mute",replyOff:"Voice reply off — tap to hear answers",
+  hear:"Hear this answer",
+  denied:"Microphone access was blocked — allow it in your browser, or type your question",
+  noSpeech:"I didn't hear anything — tap the microphone and try again",
+  unsupported:"Voice questions aren't supported in this browser — type your question instead",
+  error:"Voice input stopped — please try again or type your question",
+  feat:"Ask by voice — the agent answers by voice in your language"},
+ {ask:"Poser la question à la voix",listening:"Je vous écoute… parlez maintenant — touchez à nouveau le micro pour arrêter",
+  hint:"Question vocale : touchez le micro, l'agent répond à la voix dans votre langue",
+  replyOn:"Réponse vocale activée — toucher pour couper le son",replyOff:"Réponse vocale désactivée — toucher pour entendre les réponses",
+  hear:"Écouter cette réponse",
+  denied:"Micro bloqué — autorisez-le dans le navigateur ou écrivez votre question",
+  noSpeech:"Je n'ai rien entendu — touchez le micro et réessayez",
+  unsupported:"Les questions vocales ne sont pas prises en charge par ce navigateur — écrivez votre question",
+  error:"La saisie vocale s'est arrêtée — réessayez ou écrivez votre question",
+  feat:"Posez votre question à la voix, l'agent répond à la voix dans votre langue"},
+ {ask:"语音提问",listening:"正在聆听…请说话 — 再次点击麦克风停止",
+  hint:"语音提问：点击麦克风，智能体将用您的语言语音回复",
+  replyOn:"语音回复已开启 — 点击静音",replyOff:"语音回复已关闭 — 点击开启语音回复",
+  hear:"收听此回复",
+  denied:"麦克风被阻止 — 请在浏览器中允许，或输入您的问题",
+  noSpeech:"没有听到声音 — 请点击麦克风重试",
+  unsupported:"此浏览器不支持语音提问 — 请输入您的问题",
+  error:"语音输入已停止 — 请重试或输入问题",
+  feat:"语音提问，智能体用您的语言语音回复"},
+ {ask:"Задать вопрос голосом",listening:"Слушаю… говорите — нажмите микрофон ещё раз, чтобы остановить",
+  hint:"Голосовой вопрос: нажмите микрофон, и агент ответит голосом на вашем языке",
+  replyOn:"Голосовой ответ включён — нажмите, чтобы выключить звук",replyOff:"Голосовой ответ выключен — нажмите, чтобы слышать ответы",
+  hear:"Прослушать этот ответ",
+  denied:"Микрофон заблокирован — разрешите доступ в браузере или напишите вопрос",
+  noSpeech:"Я ничего не услышал — нажмите микрофон и попробуйте ещё раз",
+  unsupported:"Голосовые вопросы не поддерживаются в этом браузере — напишите вопрос",
+  error:"Голосовой ввод остановился — попробуйте ещё раз или напишите вопрос",
+  feat:"Спрашивайте голосом — агент отвечает голосом на вашем языке"},
+ {ask:"आवाज़ से पूछें",listening:"सुन रहा हूँ… अब बोलें — रोकने के लिए माइक फिर दबाएँ",
+  hint:"आवाज़ से पूछें: माइक दबाएँ, एजेंट आपकी भाषा में आवाज़ से जवाब देगा",
+  replyOn:"आवाज़ जवाब चालू — बंद करने के लिए दबाएँ",replyOff:"आवाज़ जवाब बंद — जवाब सुनने के लिए दबाएँ",
+  hear:"यह जवाब सुनें",
+  denied:"माइक्रोफ़ोन अवरुद्ध है — ब्राउज़र में अनुमति दें या प्रश्न लिखें",
+  noSpeech:"कुछ सुनाई नहीं दिया — माइक दबाकर फिर प्रयास करें",
+  unsupported:"इस ब्राउज़र में आवाज़ प्रश्न समर्थित नहीं — प्रश्न लिखें",
+  error:"आवाज़ इनपुट रुक गया — फिर प्रयास करें या प्रश्न लिखें",
+  feat:"आवाज़ से पूछें, एजेंट आपकी भाषा में आवाज़ से जवाब देता है"},
+ {ask:"Preguntar por voz",listening:"Escuchando… habla ahora — toca el micrófono otra vez para detener",
+  hint:"Pregunta por voz: toca el micrófono y el agente responde por voz en tu idioma",
+  replyOn:"Respuesta por voz activada — toca para silenciar",replyOff:"Respuesta por voz desactivada — toca para escuchar las respuestas",
+  hear:"Escuchar esta respuesta",
+  denied:"Micrófono bloqueado — permítelo en el navegador o escribe tu pregunta",
+  noSpeech:"No escuché nada — toca el micrófono e inténtalo de nuevo",
+  unsupported:"Este navegador no admite preguntas por voz — escribe tu pregunta",
+  error:"La entrada de voz se detuvo — inténtalo de nuevo o escribe tu pregunta",
+  feat:"Pregunta por voz y el agente responde por voz en tu idioma"},
+ {ask:"اسأل بالصوت",listening:"أستمع إليك… تكلّم الآن — اضغط الميكروفون مجددًا للإيقاف",
+  hint:"اسأل بالصوت: اضغط الميكروفون، ويرد الوكيل بالصوت بلغتك",
+  replyOn:"الرد الصوتي مفعّل — اضغط لكتم الصوت",replyOff:"الرد الصوتي متوقف — اضغط لسماع الإجابات",
+  hear:"اسمع هذه الإجابة",
+  denied:"الميكروفون محظور — اسمح به في المتصفح أو اكتب سؤالك",
+  noSpeech:"لم أسمع شيئًا — اضغط الميكروفون وحاول مجددًا",
+  unsupported:"الأسئلة الصوتية غير مدعومة في هذا المتصفح — اكتب سؤالك",
+  error:"توقف الإدخال الصوتي — حاول مجددًا أو اكتب سؤالك",
+  feat:"اسأل بالصوت — ويرد الوكيل بالصوت بلغتك"}
+];
+var VOICE_SVG_ON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M15 9.5a4 4 0 0 1 0 5M17.8 7a7.5 7.5 0 0 1 0 10"/></svg>';
+var VOICE_SVG_OFF='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>';
+var voiceSR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var voiceTTS=("speechSynthesis" in window)?window.speechSynthesis:null;
+var voiceReply=true,voiceInteracted=false,voiceUnlocked=false;
+var voiceToken=0,voiceHearBtn=null,voiceResumeTimer=null;
+document.addEventListener("pointerdown",function(){voiceInteracted=true},{once:true,capture:true});
+document.addEventListener("keydown",function(){voiceInteracted=true},{once:true,capture:true});
+function supVoiceUi(){return VOICE_UI[UI_CODES.indexOf(uiLang)]||VOICE_UI[0]}
+function supVoiceLocale(){return VOICE_LOCALES[UI_CODES.indexOf(uiLang)]||"en-US"}
+function voiceUnlock(){
+  if(!voiceTTS||voiceUnlocked)return;
+  try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;voiceTTS.speak(u);voiceUnlocked=true}catch(e){}
+}
+function voicePickVoice(locale){
+  if(!voiceTTS)return null;
+  var voices=voiceTTS.getVoices()||[],prefix=locale.slice(0,2).toLowerCase(),best=null,bestScore=-1;
+  voices.forEach(function(v){
+    var lang=String(v.lang||"").replace("_","-").toLowerCase(),score=-1;
+    if(lang===locale.toLowerCase())score=4;
+    else if(lang.indexOf(prefix)===0)score=2;
+    if(score>=0&&v.localService)score+=1;
+    if(score>bestScore){bestScore=score;best=v}
+  });
+  return best;
+}
+if(voiceTTS&&typeof voiceTTS.addEventListener==="function")
+  voiceTTS.addEventListener("voiceschanged",function(){voicePickVoice("en-US")});
+function voiceSetSpeakingUI(on,btn){
+  $$(".voice-toggle").forEach(function(t){t.classList.toggle("speaking",on&&voiceReply)});
+  $$(".voice-hear.speaking").forEach(function(b){if(b!==btn)b.classList.remove("speaking")});
+  if(btn)btn.classList.toggle("speaking",on);
+  voiceHearBtn=on?btn:null;
+}
+function voiceStopSpeaking(){
+  voiceToken++;
+  if(voiceResumeTimer){clearInterval(voiceResumeTimer);voiceResumeTimer=null}
+  if(voiceTTS)try{voiceTTS.cancel()}catch(e){}
+  voiceSetSpeakingUI(false,null);
+}
+function voiceSpeak(text,locale,btn){
+  if(!voiceTTS||!text)return;
+  voiceStopSpeaking();
+  var token=++voiceToken;
+  var clean=String(text).replace(/[#*_`]/g," ").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  /* sentence chunks: long utterances stall in some browsers */
+  var parts=clean.match(/[^.!?؟。！？\n]+[.!?؟。！？]*/g)||[clean],chunks=[],cur="";
+  parts.forEach(function(p){
+    p=p.trim();if(!p)return;
+    if((cur+" "+p).length>190&&cur){chunks.push(cur);cur=p}else cur=cur?cur+" "+p:p;
+    while(cur.length>220){chunks.push(cur.slice(0,220));cur=cur.slice(220)}
+  });
+  if(cur)chunks.push(cur);
+  var voice=voicePickVoice(locale);
+  chunks.forEach(function(chunk,i){
+    var u=new SpeechSynthesisUtterance(chunk);
+    u.lang=locale;if(voice)u.voice=voice;u.rate=1;u.pitch=1;
+    if(i===0)u.onstart=function(){if(token===voiceToken)voiceSetSpeakingUI(true,btn||null)};
+    if(i===chunks.length-1){
+      u.onend=u.onerror=function(){
+        if(token!==voiceToken)return;
+        if(voiceResumeTimer){clearInterval(voiceResumeTimer);voiceResumeTimer=null}
+        voiceSetSpeakingUI(false,null);
+      };
+    }
+    voiceTTS.speak(u);
+  });
+  try{voiceTTS.resume()}catch(e){}
+  if(voiceResumeTimer)clearInterval(voiceResumeTimer);
+  voiceResumeTimer=setInterval(function(){
+    if(token!==voiceToken||!voiceTTS.speaking){clearInterval(voiceResumeTimer);voiceResumeTimer=null;return}
+    try{voiceTTS.resume()}catch(e){}
+  },9000);
+}
+function voiceAddHearButton(container,getText,getLocale,getUi){
+  if(!voiceTTS||!container||container.querySelector(".voice-hear"))return;
+  var b=document.createElement("button");
+  b.type="button";b.className="voice-hear";b.setAttribute("data-no-i18n","");
+  b.innerHTML=VOICE_SVG_ON+"<span></span>";
+  b.querySelector("span").textContent=getUi().hear;
+  b.setAttribute("aria-label",getUi().hear);
+  b.addEventListener("click",function(){
+    voiceUnlock();
+    if(b.classList.contains("speaking")){voiceStopSpeaking();return}
+    voiceSpeak(getText(),getLocale(),b);
+  });
+  container.appendChild(b);
+}
+function voiceSetStatus(el,msg,mode){
+  if(!el)return;
+  el.dataset.mode=mode||"hint";
+  el.className="voice-status"+(mode==="listening"?" listening":mode==="err"?" err":"");
+  var span=el.querySelector("span");if(span)span.textContent=msg;
+}
+function voiceMakeInput(opts){
+  var rec=null,listening=false,finalText="",interimText="",hadError=false;
+  function resetBtn(){
+    listening=false;
+    opts.btn.classList.remove("listening");
+    opts.btn.setAttribute("aria-pressed","false");
+  }
+  function start(){
+    var ui=opts.getUi();
+    if(listening){if(rec)try{rec.stop()}catch(e){}return}
+    if(!voiceSR){voiceSetStatus(opts.status,ui.unsupported,"err");return}
+    voiceStopSpeaking();voiceUnlock();
+    finalText="";interimText="";hadError=false;
+    rec=new voiceSR();
+    rec.lang=opts.getLocale();rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onstart=function(){
+      listening=true;
+      opts.btn.classList.add("listening");
+      opts.btn.setAttribute("aria-pressed","true");
+      voiceSetStatus(opts.status,opts.getUi().listening,"listening");
+    };
+    rec.onresult=function(ev){
+      var im="";
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        var t=ev.results[i][0].transcript;
+        if(ev.results[i].isFinal)finalText+=t;else im+=t;
+      }
+      interimText=im;
+      opts.input.value=(finalText+" "+interimText).replace(/\s+/g," ").trim();
+    };
+    rec.onerror=function(ev){
+      hadError=true;
+      var u=opts.getUi();
+      if(ev.error==="not-allowed"||ev.error==="service-not-allowed"||ev.error==="audio-capture"){
+        voiceSetStatus(opts.status,u.denied,"err");toast(u.denied);
+      }else if(ev.error==="no-speech"){
+        voiceSetStatus(opts.status,u.noSpeech,"err");
+      }else if(ev.error!=="aborted"){
+        voiceSetStatus(opts.status,u.error,"err");
+      }
+    };
+    rec.onend=function(){
+      resetBtn();
+      var text=(finalText||interimText).replace(/\s+/g," ").trim();
+      rec=null;
+      if(text&&(finalText||!hadError)){
+        opts.input.value="";
+        voiceSetStatus(opts.status,opts.getUi().hint,"hint");
+        opts.onSend(text);
+      }else if(!hadError){
+        voiceSetStatus(opts.status,opts.getUi().hint,"hint");
+      }
+    };
+    try{rec.start()}catch(e){
+      resetBtn();rec=null;
+      voiceSetStatus(opts.status,ui.error,"err");
+    }
+  }
+  opts.btn.addEventListener("click",start);
+  return{
+    stop:function(){if(rec)try{rec.abort()}catch(e){}resetBtn()},
+    isListening:function(){return listening}
+  };
+}
+var chatVoice=voiceMakeInput({
+  btn:$("#chat-mic"),input:$("#chat-input"),status:$("#chat-voice-status"),
+  getLocale:function(){return VOICE_LOCALES[state.lang]||"en-US"},
+  getUi:function(){return VOICE_UI[state.lang]||VOICE_UI[0]},
+  onSend:function(t){ask(t)}
+});
+var supVoice=voiceMakeInput({
+  btn:$("#sup-mic"),input:$("#sup-input"),status:$("#sup-voice-status"),
+  getLocale:supVoiceLocale,getUi:supVoiceUi,
+  onSend:function(t){supAsk(t)}
+});
+function voiceSyncLabels(){
+  var chatUi=VOICE_UI[state.lang]||VOICE_UI[0],supUi=supVoiceUi();
+  [["#chat-mic",chatUi],["#sup-mic",supUi]].forEach(function(pair){
+    var b=$(pair[0]);if(!b)return;
+    b.setAttribute("aria-label",pair[1].ask);b.title=pair[1].ask;
+    b.classList.toggle("unsupported",!voiceSR);
+  });
+  [["#chat-voice-toggle",chatUi],["#sup-voice-toggle",supUi]].forEach(function(pair){
+    var t=$(pair[0]);if(!t)return;
+    t.style.display=voiceTTS?"":"none";
+    t.innerHTML=voiceReply?VOICE_SVG_ON:VOICE_SVG_OFF;
+    t.classList.toggle("off",!voiceReply);
+    t.setAttribute("aria-pressed",voiceReply?"true":"false");
+    var label=voiceReply?pair[1].replyOn:pair[1].replyOff;
+    t.setAttribute("aria-label",label);t.title=label;
+  });
+  [["#chat-voice-status",chatUi],["#sup-voice-status",supUi]].forEach(function(pair){
+    var el=$(pair[0]);if(!el)return;
+    if(el.dataset.mode!=="listening"&&el.dataset.mode!=="err")
+      voiceSetStatus(el,voiceSR?pair[1].hint:pair[1].unsupported,"hint");
+  });
+  var feat=$("#feat-voice-title");if(feat)feat.textContent=supUi.feat;
+  var how=$("#chat-voice-how");if(how)how.textContent=chatUi.feat;
+  $$("#chat-body .voice-hear").forEach(function(b){
+    var s=b.querySelector("span");if(s)s.textContent=chatUi.hear;
+    b.setAttribute("aria-label",chatUi.hear);
+  });
+  $$("#sup-body .voice-hear").forEach(function(b){
+    var s=b.querySelector("span");if(s)s.textContent=supUi.hear;
+    b.setAttribute("aria-label",supUi.hear);
+  });
+}
+$$(".voice-toggle").forEach(function(t){
+  t.addEventListener("click",function(){
+    voiceReply=!voiceReply;
+    if(!voiceReply)voiceStopSpeaking();else voiceUnlock();
+    voiceSyncLabels();
+  });
+});
+/* member agent answers (preview + published page) speak in the
+   visitor's chosen browsing language */
+var voiceLegacyAddAgent=addAgent;
+addAgent=function(text,mode,question){
+  voiceLegacyAddAgent(text,mode,question);
+  var d=chatBody.lastElementChild;
+  if(!d||!d.classList.contains("msg"))return;
+  var spoken=text;
+  if(state.waEnabled&&(mode==="noanswer"||mode==="greet"||state.waFooter))
+    spoken+=" "+(mode==="noanswer"?CHAT_UI[state.lang].noanswerWa:LANGS[state.lang].more)+".";
+  voiceAddHearButton(d,
+    function(){return spoken},
+    function(){return VOICE_LOCALES[state.lang]||"en-US"},
+    function(){return VOICE_UI[state.lang]||VOICE_UI[0]});
+  if(voiceReply&&voiceInteracted)voiceSpeak(spoken,VOICE_LOCALES[state.lang]||"en-US");
+};
+/* MICO 24/7 support answers speak in the support language; the text is
+   read from the rendered answer after i18n translation */
+var voiceLegacySupRender=supRenderAnswer;
+supRenderAnswer=function(topic){
+  voiceLegacySupRender(topic);
+  var d=supBody.lastElementChild;
+  if(!d)return;
+  function collect(){
+    var parts=[],h=d.querySelector("h4");
+    if(h)parts.push(h.textContent.trim());
+    d.querySelectorAll("li").forEach(function(li){parts.push(li.textContent.trim())});
+    d.querySelectorAll(".sup-pay-row").forEach(function(r){
+      var k=r.querySelector(".k"),v=r.querySelector(".v");
+      if(!k||!v)return;
+      var val=v.textContent.trim();
+      if(/^[A-Z]{2}\d{2}/.test(val.replace(/\s/g,"")))
+        val=val.replace(/\s/g,"").split("").join(" ");
+      parts.push(k.textContent.trim()+": "+val);
+    });
+    return parts.join(". ")+".";
+  }
+  voiceAddHearButton(d,collect,supVoiceLocale,supVoiceUi);
+  if(voiceReply&&voiceInteracted)
+    setTimeout(function(){if(voiceReply)voiceSpeak(collect(),supVoiceLocale())},450);
+};
+/* hear button on the greeting already on screen */
+(function(){
+  var msgs=chatBody.querySelectorAll(".msg.agent");
+  var last=msgs[msgs.length-1];
+  if(last&&last.querySelector("p")){
+    var greetText=last.querySelector("p").textContent;
+    voiceAddHearButton(last,
+      function(){return greetText},
+      function(){return VOICE_LOCALES[state.lang]||"en-US"},
+      function(){return VOICE_UI[state.lang]||VOICE_UI[0]});
+  }
+})();
+/* labels follow every language switch, in both agents */
+var voiceLegacyApplyChatLang=applyChatLang;
+applyChatLang=function(){voiceLegacyApplyChatLang();voiceSyncLabels()};
+["#ui-lang","#sup-lang"].forEach(function(sel){
+  var el=$(sel);
+  if(el)el.addEventListener("change",function(){
+    voiceStopSpeaking();
+    setTimeout(voiceSyncLabels,0);
+  });
+});
+$("#sup-fab").addEventListener("click",function(){setTimeout(voiceSyncLabels,0)});
+/* stop voice when the conversation context changes */
+["#chat-form","#sup-form"].forEach(function(sel){
+  var f=$(sel);
+  if(f)f.addEventListener("submit",function(){voiceStopSpeaking();voiceUnlock()},true);
+});
+$$(".chip-q").forEach(function(b){
+  b.addEventListener("click",function(){voiceStopSpeaking();voiceUnlock()});
+});
+$("#sup-close").addEventListener("click",function(){voiceStopSpeaking();supVoice.stop()});
+$("#sup-restart").addEventListener("click",function(){voiceStopSpeaking();supVoice.stop()});
+$$("nav button").forEach(function(b){
+  b.addEventListener("click",function(){voiceStopSpeaking();chatVoice.stop()});
+});
+voiceSyncLabels();
 
 })();
 
