@@ -1766,10 +1766,24 @@ html[lang="zh"] .sup-q,html[lang="hi"] .sup-q{font-family:"IBM Plex Sans Arabic"
 .publish-link-pill{max-width:100%;overflow-wrap:anywhere;word-break:break-word;text-align:start}
 .publish-link-pill .publish-example{overflow-wrap:anywhere}
 .feat.publish-feat .publish-link-pill{margin-top:14px;background:var(--side);color:#F6F0E6}
-/* visitor opening an agent publish link: clean agent page, not the home board */
+/* published agent page: only the agent screen and its data — no platform
+   sidebar/nav, main board, features, plans, registration, member dashboard,
+   admin entry, site footer, or platform support agent */
+body.agent-visitor aside,body.agent-visitor .site-footer,
+body.agent-visitor #sup-fab,body.agent-visitor #sup-panel,
+body.agent-visitor .modal-overlay{display:none!important}
+body.agent-visitor .app{grid-template-columns:minmax(0,1fr)}
+body.agent-visitor main{max-width:860px;padding-top:clamp(18px,4vh,40px);
+  padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.agent-visitor .view{display:none}
+body.agent-visitor #view-chat{display:block}
 body.agent-visitor #view-chat .view-head,body.agent-visitor #view-chat .how{display:none}
 body.agent-visitor #view-chat .chat-cols{grid-template-columns:minmax(0,760px);justify-content:center}
 body.agent-visitor #view-chat .chat-body{min-height:320px}
+/* small credit line at the very bottom of every published agent page */
+.agent-credit{margin-top:18px;text-align:center;font-size:12.5px;line-height:1.7}
+.agent-credit a{color:var(--muted);text-decoration:none}
+.agent-credit a:hover,.agent-credit a:focus-visible{color:var(--clay-dark);text-decoration:underline}
 .account-box{background:#1B4441;border:1px solid #2C5A55;border-radius:18px;padding:13px 14px;color:#F6F0E6}
 .account-box b{display:block;font-size:14.5px;overflow-wrap:anywhere}
 .account-box span{display:block;color:var(--side-muted);font-size:12.5px;margin:2px 0 10px;overflow-wrap:anywhere}
@@ -1784,6 +1798,9 @@ body.agent-visitor #view-chat .chat-body{min-height:320px}
 </style>
 </head>
 <body>
+<script>/* published agent link: agent screen only, from the first paint */
+if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.location.search))
+  document.body.classList.add("agent-visitor");</script>
 <div class="app">
 
   <!-- ===== sidebar ===== -->
@@ -2787,6 +2804,7 @@ body.agent-visitor #view-chat .chat-body{min-height:320px}
         </div>
       </div>
     </div>
+    <p class="agent-credit"><a id="agent-credit-link" href="https://mindcodecom.github.io/Mico/" data-no-i18n>تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا</a></p>
   </section>
 
   <!-- ===== whatsapp ===== -->
@@ -3294,6 +3312,24 @@ var CHAT_UI=[
   hours:"مواعيد العمل من الأحد إلى الخميس، من ٩ صباحًا حتى ٥ مساءً. نوفر التوصيل داخل المدينة خلال يومي عمل، والشحن لبقية المدن خلال ٣ إلى ٥ أيام عمل.",
   hello:"مرحبًا بك! يسعدني خدمتك. اسألني عن خدماتنا وأسعارها أو مواعيد العمل والتوصيل."}
 ];
+/* credit line shown automatically at the bottom of every agent created
+   through the platform, in the agent page's browsing language (same
+   order as LANGS), linking straight to the final platform address */
+var AGENT_CREDIT=[
+ "Designed and set up by MICO for virtual agents — contact us by tapping here",
+ "Conçu et configuré par MICO pour les agents virtuels — contactez-nous en cliquant ici",
+ "由 MICO 为虚拟智能体设计与配置 — 点击此处联系我们",
+ "Дизайн и настройка MICO для виртуальных агентов — свяжитесь с нами, нажав здесь",
+ "वर्चुअल एजेंटों के लिए MICO द्वारा डिज़ाइन और सेटअप — संपर्क करने के लिए यहाँ टैप करें",
+ "Diseñado y configurado por MICO para agentes virtuales — contáctanos pulsando aquí",
+ "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا"
+];
+function syncAgentCredit(){
+  var link=$("#agent-credit-link");if(!link)return;
+  link.textContent=AGENT_CREDIT[state.lang]||AGENT_CREDIT[6];
+  link.setAttribute("dir",LANGS[state.lang].dir);
+  if(typeof publishBaseUrl==="function")link.href=publishBaseUrl();
+}
 function langAllowed(i){return allowedLangs.indexOf(i)!==-1}
 function buildLangPicker(container){
   var wrap=document.createElement("div");wrap.className="lang-orbit";
@@ -3436,6 +3472,7 @@ function applyChatLang(){
     input.setAttribute("data-no-i18n","")}
   var send=$("#chat-send-label");if(send){send.textContent=ui.send;send.setAttribute("data-no-i18n","")}
   $$(".chip-q").forEach(function(b,i){if(ui.chips[i]){b.textContent=ui.chips[i];b.setAttribute("data-no-i18n","")}});
+  syncAgentCredit();
 }
 function setVisitorLang(i,alsoUI){
   if(!langAllowed(i))return;
@@ -6404,6 +6441,9 @@ function openAgentFromUrl(){
   var link=parseAgentLink();
   if(!link)return false;
   agentVisitorMode=true;
+  document.body.classList.add("agent-visitor");
+  if(typeof supToggle==="function"&&typeof supPanel!=="undefined"&&supPanel&&
+     supPanel.classList.contains("open"))supToggle(false);
   var parts=link.id.split("-");
   var code=parts.length>1?parts[parts.length-1]:"";
   var hasCode=!!(code&&/^[a-z0-9]{4,10}$/i.test(code));
@@ -8302,6 +8342,11 @@ openAgentFromUrl=function(){
     return false;
   }
   agentVisitorMode=true;
+  /* agent screen only, immediately — never flash the platform while loading */
+  document.body.classList.add("agent-visitor");
+  if(typeof supToggle==="function"&&typeof supPanel!=="undefined"&&supPanel&&
+     supPanel.classList.contains("open"))supToggle(false);
+  goto("chat");
   var token=++sbVisitorLoadToken;
   var slug=link.id;
   sbRest("agents",
