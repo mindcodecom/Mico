@@ -2048,6 +2048,16 @@ body.agent-visitor .admin-side-btn{display:none!important}
 .storage-note{font-size:14px;margin-top:8px}
 .quota-edit{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin-top:12px}
 .quota-edit .field{flex:1;min-width:150px;margin:0}
+/* admin: change a member subscription plan with limited start/end dates */
+.plan-edit{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.plan-edit .field{margin:0;min-width:0}
+.plan-edit .plan-edit-wide{grid-column:1/-1}
+.plan-edit input[type="date"]{width:100%;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:16px;padding:10px 14px;font:inherit;color:inherit}
+.plan-edit input[type="date"]:focus{border-color:var(--clay);outline:none;box-shadow:3px 3px 0 var(--sand)}
+.plan-edit-note{margin-top:10px}
+.plan-edit-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+@media(max-width:560px){.plan-edit{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2450,7 +2460,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
       <span class="trial-count"><span><b id="sub-days">1</b><small>يوم</small></span></span>
       <div class="grow">
         <h3 id="sub-title">تجربة مجانية — تبقّى يوم واحد</h3>
-        <p>بداية اليوم المجاني: <b class="trial-start">—</b> · نهايته: <b class="trial-end">—</b></p>
+        <p id="sub-dates-line">بداية اليوم المجاني: <b class="trial-start">—</b> · نهايته: <b class="trial-end">—</b></p>
         <div class="dash-terms"><span id="dash-contact"></span></div>
         <div class="dash-terms"><span id="dash-terms">إقرار الشروط والأحكام: —</span><button type="button" data-terms-open>الشروط والأحكام والإقرار</button></div>
         <div class="trial-bar" aria-hidden="true"><i></i></div>
@@ -5010,6 +5020,10 @@ function updateTrial(){
   var on=trialOn();
   var rev=$("#rev-trial");
   if(rev)rev.textContent=on?("يوم مجاني: "+trialFmt.format(trialStartDate)+" ← "+trialFmt.format(trialEndDate)):"بدون اليوم المجاني";
+  /* a signed-in member's real subscription (incl. an admin-set plan)
+     owns the subscription card; never overwrite it with trial text */
+  if(typeof memberPayState!=="undefined"&&memberPayState)return;
+  if(typeof sbSubscription!=="undefined"&&sbSubscription&&sbSubscription.status==="active")return;
   $("#sub-title").textContent=on?"تجربة مجانية — تبقّى يوم واحد":"اشتراكك الحالي";
   $("#sub-days").textContent=on?"1":"—";
 }
@@ -5661,6 +5675,19 @@ function renderIbanPay(){
       ' · مرجع الدفع <span class="ref-code" dir="ltr">'+escHtml(memberPayState.ref)+
       '</span> · تُنشَّط خطتك فور اعتماد الإدارة</p></div>';
     refreshPayFormLink();
+    return;
+  }
+  if(typeof sbSubscription!=="undefined"&&sbSubscription&&
+     sbSubscription.plan!=="free_week"&&sbSubscription.status==="active"&&
+     sbSubscription.starts_at&&sbSubscription.ends_at&&
+     new Date(sbSubscription.ends_at)>new Date()&&
+     !(typeof sbProfile!=="undefined"&&sbProfile&&sbProfile.status==="suspended")){
+    var grantedPlan=planById(SB_PLAN_UI[sbSubscription.plan]);
+    box.innerHTML='<div class="iban-state"><span class="state-tile">'+BANK_ICON+'</span>'+
+      '<h5>اشتراكك نشط — خطة '+escHtml(grantedPlan?grantedPlan.name:"")+'</h5>'+
+      '<p>بداية الخطة: '+escHtml(trialFmt.format(new Date(sbSubscription.starts_at)))+
+      ' · نهايتها: '+escHtml(trialFmt.format(new Date(sbSubscription.ends_at)))+
+      ' · حصة مساحة البيانات لهذه الخطة: '+(SB_PLAN_QUOTA_MB[sbSubscription.plan]||100)+' MB</p></div>';
     return;
   }
   if(!ibanSettings.enabled){
@@ -7058,6 +7085,7 @@ function openAgentFromUrl(){
 /* ---------- admin only: members management (الإدارة فقط) ---------- */
 var adminState={unlocked:false,selectedId:null,pendingDeleteId:null,log:[]};
 var ADMIN_PLANS={trial:"يوم مجاني",monthly:"شهرية",half:"6 أشهر",year:"سنة كاملة",two:"24 شهرًا"};
+var ADMIN_PLAN_LABELS={trial:"يوم مجاني",monthly:"شهر واحد",half:"6 أشهر",year:"سنة كاملة",two:"سنتان (24 شهرًا)"};
 var adminMembers=[];
 var adminDateFmt={format:function(d){return new Intl.DateTimeFormat((window.__uiLocale?window.__uiLocale():"ar")+"-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(d)}};
 var adminTimeFmt={format:function(d){return new Intl.DateTimeFormat((window.__uiLocale?window.__uiLocale():"ar")+"-u-ca-gregory-nu-latn",
@@ -7065,6 +7093,28 @@ var adminTimeFmt={format:function(d){return new Intl.DateTimeFormat((window.__ui
 function adminDate(offset){
   var d=new Date();d.setDate(d.getDate()+offset);
   return adminDateFmt.format(d);
+}
+function adminFmtIso(iso){return iso?adminDateFmt.format(new Date(iso)):"—"}
+function adminDateInputValue(d){
+  var p=function(n){return (n<10?"0":"")+n};
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function adminParseDateInput(v){
+  var parts=String(v||"").split("-");
+  if(parts.length!==3)return null;
+  var d=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+  return isNaN(d.getTime())?null:d;
+}
+function adminPlanEndDate(start,uiPlan){
+  if(uiPlan==="trial"){var e=new Date(start);e.setDate(e.getDate()+1);return e}
+  var plan=planById(uiPlan);
+  return sbAddMonths(start,plan?plan.months:1);
+}
+function adminPlanNote(uiPlan,start,end){
+  var days=Math.round((end-start)/86400000);
+  var quota=(typeof SB_PLAN_QUOTA_MB!=="undefined"&&typeof SB_PLAN_DB!=="undefined")
+    ?(SB_PLAN_QUOTA_MB[SB_PLAN_DB[uiPlan]]||100):100;
+  return "مدة الخطة بالأيام: "+days+" · حصة مساحة البيانات لهذه الخطة: "+quota+" MB";
 }
 function escHtml(s){
   return String(s).replace(/[&<>"']/g,function(c){
@@ -7168,6 +7218,7 @@ function renderAdminMembers(){
           '<span class="stage-bar" aria-hidden="true"><i style="width:'+Math.round(m.stage/6*100)+'%"></i></span></div>'+
         '<div><span>خطة الدفع</span><b>'+ADMIN_PLANS[m.plan]+(planById(m.plan)?' · '+formatUsdMain(planById(m.plan))+' · '+bhdExactLabel(planById(m.plan)):'')+'</b></div>'+
         '<div><span>حالة الدفع</span><b>'+escHtml(m.pay)+'</b></div>'+
+        '<div><span>تاريخ بداية الخطة</span><b>'+adminFmtIso(m.subStart)+'</b></div>'+
         '<div><span>'+expiryLabel+'</span><b>'+adminDate(m.expiry)+'</b></div>'+
         '<div><span>قاعدة المعرفة · المحادثات</span><b>'+m.sources+' مصادر · '+m.chats+' محادثة</b></div>'+
         '<div><span>مساحة بيانات قاعدة المعرفة</span><b dir="ltr">'+(typeof sbFormatMb==="function"?sbFormatMb(m.storageUsedBytes||0):"0 MB")+' / '+(m.storageQuotaMb||100)+' MB</b></div>'+
@@ -7192,6 +7243,11 @@ function renderAdminDetail(){
     return;
   }
   var suspended=m.status==="موقوف مؤقتًا";
+  var planStartDefault=new Date();planStartDefault.setHours(0,0,0,0);
+  var planEndDefault=adminPlanEndDate(planStartDefault,m.plan);
+  var planOptions=["trial","monthly","half","year","two"].map(function(k){
+    return '<option value="'+k+'"'+(k===m.plan?" selected":"")+'>'+ADMIN_PLAN_LABELS[k]+'</option>';
+  }).join("");
   box.innerHTML=
     '<div class="member-top">'+
       '<div class="avatar av-44"><span>'+escHtml((m.name.trim()[0]||"ع"))+'</span></div>'+
@@ -7218,13 +7274,27 @@ function renderAdminDetail(){
       '<p>الخطة الحالية: <b style="color:var(--ink)">'+ADMIN_PLANS[m.plan]+'</b>'+
       (planById(m.plan)?' · العملة الرئيسية: '+escHtml(formatUsdMain(planById(m.plan)))+' · مبلغ التحويل: '+escHtml(bhdExactLabel(planById(m.plan))):'')+
       ' · حالة الدفع: '+escHtml(m.pay)+
-      ' · '+(m.plan==="trial"?"انتهاء اليوم المجاني":"الانتهاء / التجديد")+': '+adminDate(m.expiry)+'</p>'+
+      ' · بداية الخطة: '+adminFmtIso(m.subStart)+
+      ' · '+(m.plan==="trial"?"انتهاء اليوم المجاني":"الانتهاء / التجديد")+': '+adminDate(m.expiry)+
+      (m.expiry>=0?' · المتبقي: '+m.expiry+' يومًا':'')+'</p>'+
       '<ul class="pay-history" style="margin-top:10px">'+
       m.payments.map(function(p){
         var display=p.currency&&p.fxRate?' · '+formatCurrencyAmount(Number(String(p.mainAmount||"0").replace(/[^0-9.]/g,""))*p.fxRate,p.currency)+' ('+currencyLabel(p.currency)+' · '+fxRateText(p.currency,p.fxRate,p.fxDate)+')':'';
         return '<li><span><b>'+escHtml(p.label)+'</b> · '+adminDate(p.when)+'</span>'+
           '<span><b dir="ltr">'+escHtml(p.amount)+'</b>'+(p.mainAmount?' · <b dir="ltr">'+escHtml(p.mainAmount)+'</b>':'')+escHtml(display)+' · '+escHtml(p.status)+'</span></li>';
       }).join("")+'</ul></div>'+
+    '<div class="detail-sec"><h4>تغيير خطة الاشتراك</h4>'+
+      '<p>يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات</p>'+
+      '<div class="plan-edit">'+
+        '<label class="field plan-edit-wide"><span>الخطة الجديدة</span>'+
+        '<select id="admin-plan-select">'+planOptions+'</select></label>'+
+        '<label class="field"><span>تاريخ بداية الخطة</span>'+
+        '<input type="date" id="admin-plan-start" dir="ltr" value="'+adminDateInputValue(planStartDefault)+'"></label>'+
+        '<label class="field"><span>تاريخ انتهاء الخطة</span>'+
+        '<input type="date" id="admin-plan-end" dir="ltr" value="'+adminDateInputValue(planEndDefault)+'"></label>'+
+      '</div>'+
+      '<p class="plan-edit-note" id="admin-plan-note">'+adminPlanNote(m.plan,planStartDefault,planEndDefault)+'</p>'+
+      '<div class="plan-edit-actions"><button type="button" class="btn btn-primary btn-sm" id="admin-plan-save">حفظ الخطة الجديدة</button></div></div>'+
     '<div class="detail-sec"><h4>إقرار الشروط والأحكام</h4>'+
       '<p>'+escHtml(memberTermsLabel(m))+'</p></div>'+
     '<div class="detail-sec"><h4>مساحة بيانات قاعدة المعرفة</h4>'+
@@ -8153,7 +8223,9 @@ function sbMapMember(profile,agent,knowledgeCount,subscription,payment,payments,
   var langIndex=agent?SB_LANG_CODES.indexOf(agent.default_language):0;
   if(langIndex===-1)langIndex=0;
   var plan=subscription?SB_PLAN_UI[subscription.plan]||"trial":"trial";
-  var status=sbMemberStatusArabic(profile,subscription,payment);
+  var currentPayment=(payment&&payment.subscription_id&&subscription&&
+    payment.subscription_id!==subscription.id)?null:payment;
+  var status=sbMemberStatusArabic(profile,subscription,currentPayment);
   var history=(payments||[]).map(function(p){
     var subPlan=subscription&&p.subscription_id===subscription.id?plan:"trial";
     return {
@@ -8181,10 +8253,12 @@ function sbMapMember(profile,agent,knowledgeCount,subscription,payment,payments,
     agent:agent?agent.name:"—",
     lang:LANGS[langIndex].ar,langNative:LANGS[langIndex].native,
     reg:sbDayOffset(profile.created_at),stage:6,status:status,plan:plan,
-    pay:payment&&payment.review_status==="pending"?"بانتظار التحقق من التحويل":
+    pay:currentPayment&&currentPayment.review_status==="pending"?"بانتظار التحقق من التحويل":
       subscription&&subscription.plan!=="free_week"&&subscription.status==="active"?"مدفوع":
       profile.status==="free_week"?"تجريبي":"بانتظار إكمال التسجيل",
     expiry:subscription&&subscription.ends_at?sbDayOffset(subscription.ends_at):7,
+    subStart:subscription?subscription.starts_at||"":"",subEnd:subscription?subscription.ends_at||"":"",
+    subStatus:subscription?subscription.status||"":"",profileStatus:profile.status||"",
     sources:knowledgeCount||0,sourceTypes:knowledgeCount?"مصادر قاعدة المعرفة":"لا مصادر بعد",
     storageUsedBytes:Number(usedBytes)||0,storageQuotaMb:sbQuotaMb(profile),
     chats:0,lastChat:null,wa:maskContact(profile.whatsapp||""),
@@ -8213,12 +8287,23 @@ function sbMapKnowledge(row){
   };
 }
 function sbApplySubscriptionPayment(subscription,payment){
+  if(payment&&payment.subscription_id&&subscription&&
+     payment.subscription_id!==subscription.id)payment=null;
   sbSubscription=subscription||null;sbPayment=payment||null;
   if(subscription&&subscription.starts_at&&subscription.plan==="free_week"){
     trialStartDate=new Date(subscription.starts_at);
     trialEndDate=subscription.ends_at?new Date(subscription.ends_at):new Date(trialStartDate.getTime()+1*86400000);
     $$(".trial-start").forEach(function(e){e.textContent=trialFmt.format(trialStartDate)});
     $$(".trial-end").forEach(function(e){e.textContent=trialFmt.format(trialEndDate)});
+  }
+  if(subscription&&subscription.starts_at&&subscription.ends_at){
+    var subStart=new Date(subscription.starts_at),subEnd=new Date(subscription.ends_at);
+    var datesLine=$("#sub-dates-line");
+    if(datesLine)datesLine.textContent=(subscription.plan==="free_week"
+      ?"بداية اليوم المجاني: "+trialFmt.format(subStart)+" · نهايته: "+trialFmt.format(subEnd)
+      :"بداية الخطة: "+trialFmt.format(subStart)+" · نهايتها: "+trialFmt.format(subEnd));
+    var daysEl=$("#sub-days");
+    if(daysEl)daysEl.textContent=Math.max(0,Math.ceil((subEnd-new Date())/86400000));
   }
   if(payment){
     var planId=subscription?SB_PLAN_UI[subscription.plan]:"year";
@@ -8240,7 +8325,21 @@ function sbApplySubscriptionPayment(subscription,payment){
         :"بانتظار التحقق من التحويل — خطة "+memberPayState.planName;
   }else{
     memberPayState=null;
-    if(sbProfile&&sbProfile.status==="active")$("#sub-title").textContent="اشتراكك نشط";
+    if(subscription&&subscription.starts_at&&subscription.ends_at){
+      var uiPlan=SB_PLAN_UI[subscription.plan]||"trial";
+      var planName=uiPlan==="trial"?"يوم مجاني":
+        (planById(uiPlan)?planById(uiPlan).name:(ADMIN_PLANS[uiPlan]||""));
+      if(sbProfile&&sbProfile.status==="suspended")
+        $("#sub-title").textContent="الخدمة موقوفة مؤقتًا — خطة "+planName;
+      else if(new Date(subscription.ends_at)<=new Date()||
+              (sbProfile&&sbProfile.status==="expired"))
+        $("#sub-title").textContent="انتهى الاشتراك — خطة "+planName;
+      else if(uiPlan==="trial")
+        $("#sub-title").textContent="اشتراكك الحالي — يوم مجاني";
+      else
+        $("#sub-title").textContent="اشتراكك نشط — خطة "+planName;
+    }
+    else if(sbProfile&&sbProfile.status==="active")$("#sub-title").textContent="اشتراكك نشط";
     else if(sbProfile&&sbProfile.status==="suspended")$("#sub-title").textContent="الخدمة موقوفة مؤقتًا";
     else if(sbProfile&&sbProfile.status==="expired")$("#sub-title").textContent="انتهى الاشتراك";
     else updateTrial();
@@ -8606,8 +8705,8 @@ function sbLoadCurrentMember(options){
           var subscriptions=parts[1]||[],payments=parts[2]||[];
           var subscription=subscriptions[0]||null;
           var payment=payments[0]||null;
-          if(payment&&payment.subscription_id)
-            subscription=subscriptions.filter(function(s){return s.id===payment.subscription_id})[0]||subscription;
+          if(payment&&payment.subscription_id&&subscription&&
+             payment.subscription_id!==subscription.id)payment=null;
           var knowledgePromise=agent
             ?sbRest("knowledge_items","agent_id=eq."+encodeURIComponent(agent.id)+"&select=*&order=created_at.desc")
             :Promise.resolve([]);
@@ -9057,9 +9156,7 @@ function sbLoadAdminData(reset){
       var memberSubs=data.subscriptions.filter(function(x){return x.member_id===profile.id});
       var memberPayments=data.payments.filter(function(x){return x.member_id===profile.id});
       var payment=memberPayments[0]||null;
-      var subscription=payment&&payment.subscription_id
-        ?memberSubs.filter(function(x){return x.id===payment.subscription_id})[0]||memberSubs[0]
-        :memberSubs[0]||null;
+      var subscription=memberSubs[0]||null;
       var items=data.knowledge.filter(function(k){return k.owner_id===profile.id});
       var used=items.reduce(function(sum,k){return sum+(Number(k.size_bytes)||0)},0);
       return sbMapMember(profile,agent,items.length,subscription,payment,memberPayments,used);
@@ -9199,6 +9296,94 @@ if(adminDetailEl)adminDetailEl.addEventListener("click",function(ev){
   }).catch(function(err){
     btn.disabled=false;
     toast(err.message||"تعذّر حفظ الحصة — حاول مجددًا");
+  });
+});
+/* admin: change a member subscription plan with limited start/end dates.
+   The new plan is saved as the member's current subscription, so it shows
+   in the member's own dashboard (plan, dates, status, data quota) on
+   their next login or page refresh with no step from them. */
+if(adminDetailEl)adminDetailEl.addEventListener("change",function(ev){
+  var id=ev.target&&ev.target.id;
+  if(id!=="admin-plan-select"&&id!=="admin-plan-start"&&id!=="admin-plan-end")return;
+  var sel=$("#admin-plan-select"),startEl=$("#admin-plan-start"),
+      endEl=$("#admin-plan-end"),note=$("#admin-plan-note");
+  if(!sel||!startEl||!endEl)return;
+  var start=adminParseDateInput(startEl.value);
+  if(id!=="admin-plan-end"&&start)
+    endEl.value=adminDateInputValue(adminPlanEndDate(start,sel.value));
+  var end=adminParseDateInput(endEl.value);
+  if(note&&start&&end)note.textContent=adminPlanNote(sel.value,start,end);
+});
+if(adminDetailEl)adminDetailEl.addEventListener("click",function(ev){
+  if(!ev.target.closest||!ev.target.closest("#admin-plan-save"))return;
+  if(!sbIsAuthorizedAdmin()||!adminState.unlocked){sbLockAdmin();return}
+  var m=findMember(adminState.selectedId);if(!m)return;
+  var sel=$("#admin-plan-select"),startEl=$("#admin-plan-start"),endEl=$("#admin-plan-end");
+  var uiPlan=sel?sel.value:m.plan;
+  var start=adminParseDateInput(startEl&&startEl.value);
+  var end=adminParseDateInput(endEl&&endEl.value);
+  if(!start||!end||end<=start){
+    toast("تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية");return;
+  }
+  var dbPlan=SB_PLAN_DB[uiPlan]||"free_week";
+  var plan=planById(uiPlan);
+  var expired=end<=new Date();
+  var suspended=m.profileStatus==="suspended"||m.status==="موقوف مؤقتًا";
+  var quota=Math.max(SB_PLAN_QUOTA_MB[dbPlan]||100,
+    Math.ceil((m.storageUsedBytes||0)/1048576));
+  var row={member_id:m.id,plan:dbPlan,
+    amount_usd:plan?plan.price:0,amount_bhd:plan?plan.transferBhd:0,
+    starts_at:start.toISOString(),ends_at:end.toISOString(),status:"active"};
+  var btn=$("#admin-plan-save");btn.disabled=true;btn.textContent="جارٍ الحفظ…";
+  var newSub=null;
+  sbRest("subscriptions","select=*",{method:"POST",prefer:"return=representation",body:row})
+  .then(function(rows){newSub=rows&&rows[0]||null})
+  .catch(function(){
+    /* fallback: update the member's latest subscription row in place */
+    return sbRest("subscriptions","member_id=eq."+encodeURIComponent(m.id)+
+      "&select=*&order=created_at.desc&limit=1")
+    .then(function(rows){
+      var cur=rows&&rows[0];
+      if(!cur)throw new Error("تعذّر تغيير خطة الاشتراك — حاول مجددًا");
+      var patch={plan:dbPlan,amount_usd:row.amount_usd,amount_bhd:row.amount_bhd,
+        starts_at:row.starts_at,ends_at:row.ends_at,status:"active"};
+      return sbRest("subscriptions","id=eq."+encodeURIComponent(cur.id),
+        {method:"PATCH",body:patch}).then(function(){newSub=cur});
+    });
+  })
+  .then(function(){
+    /* supersede every older active/pending subscription */
+    var q="member_id=eq."+encodeURIComponent(m.id)+"&status=in.(active,pending)"+
+      (newSub?"&id=neq."+encodeURIComponent(newSub.id):"");
+    return sbRest("subscriptions",q,{method:"PATCH",body:{status:"cancelled"}})
+      .catch(function(){return null});
+  })
+  .then(function(){
+    var profileBody={storage_quota_mb:quota};
+    if(!suspended)
+      profileBody.status=expired?"expired":(uiPlan==="trial"?"free_week":"active");
+    var jobs=[sbRest("profiles","id=eq."+encodeURIComponent(m.id),
+      {method:"PATCH",body:profileBody})];
+    if(!suspended)
+      jobs.push(sbRest("agents","owner_id=eq."+encodeURIComponent(m.id),
+        {method:"PATCH",body:{is_published:!expired}}).catch(function(){return null}));
+    return Promise.all(jobs);
+  })
+  .then(function(){
+    adminState.selectedId=m.id;
+    adminLog("تغيير خطة الاشتراك — "+(ADMIN_PLANS[uiPlan]||uiPlan),m.name);
+    toast("غُيّرت خطة الاشتراك إلى "+(ADMIN_PLAN_LABELS[uiPlan]||uiPlan)+
+      " · بداية الخطة: "+adminDateFmt.format(start)+
+      " · نهايتها: "+adminDateFmt.format(end));
+    return sbLoadAdminData();
+  })
+  .then(function(){
+    sbLoadPublicClients();
+    if(String(m.id)===String(sbUserId()))return sbLoadCurrentMember();
+  })
+  .catch(function(err){
+    btn.disabled=false;btn.textContent="حفظ الخطة الجديدة";
+    toast(err.message||"تعذّر تغيير خطة الاشتراك — حاول مجددًا");
   });
 });
 function sbAdminMemberAction(action,m){
@@ -9619,6 +9804,8 @@ function sbSyncSignedOutState(){
   var title=$("#sub-title");if(title)title.textContent="سجّل دخولك لعرض اشتراكك";
   var days=$("#sub-days");if(days)days.textContent="—";
   $$("#sub-card .trial-start,#sub-card .trial-end").forEach(function(e){e.textContent="—"});
+  var datesLine=$("#sub-dates-line");
+  if(datesLine)datesLine.innerHTML='بداية اليوم المجاني: <b class="trial-start">—</b> · نهايته: <b class="trial-end">—</b>';
 }
 var sbLegacyUpdateDashboardCountry=updateDashboardCountry;
 updateDashboardCountry=function(){
@@ -9951,6 +10138,12 @@ Object.assign(I18N.zh,{"لوجو الوكيل أيقونة له": "智能体标�
 Object.assign(I18N.ru,{"لوجو الوكيل أيقونة له": "Логотип агента как его значок", "أي صورة لوجو — بجودة قوية": "Любое изображение логотипа — высокое качество", "إعداد الوكيل: الاسم واللوجو واللغة": "Настройка агента: имя, логотип и язык", "اسم الوكيل واللوجو": "Имя и логотип агента", "لوجو الوكيل": "Логотип агента", "دائري — كامل": "Круг — логотип целиком", "اللوجو كاملًا": "Логотип целиком", "رفع لوجو الوكيل": "Загрузить логотип агента", "حذف اللوجو": "Удалить логотип", "لوجو جاهز بجودة قوية": "Логотип готов в высоком качестве", "أي صيغة صورة": "Любой формат изображения", "أي أبعاد أو نسبة": "Любые размеры или пропорции", "أي حجم ملف": "Любой размер файла", "دون قص أطراف اللوجو": "Края логотипа не обрезаются", "حفاظ على الشفافية": "Прозрачность сохраняется", "معالجة عالية الجودة": "Высококачественная обработка", "الاسم · اللوجو · اللغة": "Имя · Логотип · Язык", "رفع اللوجو": "Загрузить логотип", "إزالة اللوجو": "Убрать логотип", "استبدال اللوجو": "Заменить логотип", "أُزيل لوجو الوكيل": "Логотип агента убран", "حُذف لوجو الوكيل": "Логотип агента удалён", "تم قبول اللوجو — جودة قوية": "Логотип принят — высокое качество", "تعذّرت قراءة صورة اللوجو — جرّب ملف صورة آخر": "Не удалось прочитать изображение логотипа — попробуйте другой файл изображения", "جارٍ تجهيز اللوجو بجودة قوية…": "Подготавливаем логотип в высоком качестве…", "اكتمل حسابك — أعد رفع لوجو الوكيل وملفات المعرفة من إعداداتك": "Ваш аккаунт готов — повторно загрузите логотип агента и файлы базы знаний в настройках", "التسجيل من قسم «التسجيل كعضو» المستقل في القائمة، أو من زر «سجّل كعضو» في اللوحة الأم. ست مراحل قصيرة: إنشاء الحساب، اسم الوكيل واللوجو، لغته، قاعدة معرفته، رقم واتساب، ثم المراجعة والإطلاق.": "Регистрация находится в отдельном разделе меню «Регистрация участника» или доступна по кнопке «Регистрация участника» на главной панели. Шесть коротких этапов: создание аккаунта, имя и логотип агента, его язык, база знаний, номер WhatsApp, затем проверка и запуск.", "أبرز خصائص المنصة: وكيل ذكي خاص لكل عضو، ٧ لغات عالمية، لوجو الوكيل أيقونة له، قاعدة معرفة من ملفاتك وبياناتك وإكسل وبوربوينت وصورك وفيديوهاتك وروابطك، إجابات من قاعدة معرفته فقط، وربط واتساب «للمزيد» وعند غياب الإجابة، ونشر الوكيل برابط جاهز ورمز QR جاهز للتحميل. التفاصيل في قسم «خصائص المنصة».": "Основные возможности платформы: личный умный агент для каждого участника, 7 мировых языков, логотип агента как его значок, база знаний из ваших файлов, данных, Excel, PowerPoint, изображений, видео и ссылок, ответы только из вашей базы знаний, WhatsApp «подробнее» и при отсутствии ответа, а также публикация агента с готовой ссылкой и загружаемым QR-кодом. Подробности — в разделе «Возможности платформы».", "يرفع العضو لوجو وكيله عند التسجيل أو من «إعداد الوكيل»، فيصبح أيقونته في المحادثة واللوحة وصفحة الوكيل، مع معاينة فورية للوجو كاملًا دون قص. تقبل المنصة أي صورة لوجو بأي صيغة أو أبعاد أو نسبة أو حجم، وتعالجها تلقائيًا بجودة قوية مع الحفاظ على نسبة أبعاده الأصلية ودون قص أطرافه ومع الحفاظ على الشفافية.": "Участник загружает логотип агента при регистрации или в разделе «Настройка агента»; он становится значком в чате, панели и на странице агента, с мгновенным предпросмотром логотипа целиком. Платформа принимает любое изображение логотипа любого формата, размера, пропорций или размера файла и автоматически обрабатывает его в высоком качестве, сохраняя исходные пропорции, не обрезая его края и сохраняя прозрачность.", "سؤالك وصلني، وأنا هنا لخدمتك على مدار الساعة. أقدر أساعدك في: التسجيل كعضو، خصائص المنصة، إضافة قاعدة المعرفة، واتساب «للمزيد»، لغات الوكيل واللوجو. جرّب أحد الأسئلة السريعة بالأعلى أو أعد صياغة سؤالك.": "Ваш вопрос получен, я на связи круглосуточно. Могу помочь с регистрацией участника, возможностями платформы, добавлением базы знаний, WhatsApp «подробнее», а также языками и логотипом агента. Попробуйте один из быстрых вопросов выше или переформулируйте вопрос.", "يظهر اسم الوكيل واللوجو تلقائيًا في قسم عملاء المنصة حسب دولة العضو عند إتمام التسجيل ونشر الوكيل. يقر العضو بحقه في استخدام الاسم واللوجو المعروضين.": "Имя и логотип агента автоматически появляются в клиентах платформы по стране участника после завершения регистрации и публикации агента. Участник подтверждает право использовать отображаемые имя и логотип."});
 Object.assign(I18N.hi,{"لوجو الوكيل أيقونة له": "एजेंट का लोगो ही उसका आइकन", "أي صورة لوجو — بجودة قوية": "कोई भी लोगो छवि — उच्च गुणवत्ता", "إعداد الوكيل: الاسم واللوجو واللغة": "एजेंट सेटअप: नाम, लोगो और भाषा", "اسم الوكيل واللوجو": "एजेंट का नाम और लोगो", "لوجو الوكيل": "एजेंट लोगो", "دائري — كامل": "वृत्त — पूरा लोगो", "اللوجو كاملًا": "पूरा लोगो", "رفع لوجو الوكيل": "एजेंट लोगो अपलोड करें", "حذف اللوجو": "लोगो मिटाएँ", "لوجو جاهز بجودة قوية": "लोगो उच्च गुणवत्ता में तैयार है", "أي صيغة صورة": "कोई भी छवि प्रारूप", "أي أبعاد أو نسبة": "कोई भी आयाम या अनुपात", "أي حجم ملف": "कोई भी फ़ाइल आकार", "دون قص أطراف اللوجو": "लोगो के किनारे नहीं कटते", "حفاظ على الشفافية": "पारदर्शिता सुरक्षित रहती है", "معالجة عالية الجودة": "उच्च-गुणवत्ता प्रसंस्करण", "الاسم · اللوجو · اللغة": "नाम · लोगो · भाषा", "رفع اللوجو": "लोगो अपलोड करें", "إزالة اللوجو": "लोगो हटाएँ", "استبدال اللوجو": "लोगो बदलें", "أُزيل لوجو الوكيل": "एजेंट लोगो हटाया गया", "حُذف لوجو الوكيل": "एजेंट लोगो मिटाया गया", "تم قبول اللوجو — جودة قوية": "लोगो स्वीकार हुआ — उच्च गुणवत्ता", "تعذّرت قراءة صورة اللوجو — جرّب ملف صورة آخر": "इस लोगो छवि को पढ़ा नहीं जा सका — कोई अन्य छवि फ़ाइल आज़माएँ", "جارٍ تجهيز اللوجو بجودة قوية…": "लोगो उच्च गुणवत्ता में तैयार किया जा रहा है…", "اكتمل حسابك — أعد رفع لوجو الوكيل وملفات المعرفة من إعداداتك": "आपका खाता तैयार है — अपनी सेटिंग से एजेंट लोगो और ज्ञान फ़ाइलें फिर अपलोड करें", "التسجيل من قسم «التسجيل كعضو» المستقل في القائمة، أو من زر «سجّل كعضو» في اللوحة الأم. ست مراحل قصيرة: إنشاء الحساب، اسم الوكيل واللوجو، لغته، قاعدة معرفته، رقم واتساب، ثم المراجعة والإطلاق.": "पंजीकरण मेनू के स्वतंत्र «सदस्य पंजीकरण» अनुभाग में या मुख्य बोर्ड के «सदस्य पंजीकरण» बटन से होता है। छह छोटे चरण: खाता बनाना, एजेंट का नाम और लोगो, उसकी भाषा, ज्ञान आधार, WhatsApp नंबर, फिर समीक्षा और लॉन्च।", "أبرز خصائص المنصة: وكيل ذكي خاص لكل عضو، ٧ لغات عالمية، لوجو الوكيل أيقونة له، قاعدة معرفة من ملفاتك وبياناتك وإكسل وبوربوينت وصورك وفيديوهاتك وروابطك، إجابات من قاعدة معرفته فقط، وربط واتساب «للمزيد» وعند غياب الإجابة، ونشر الوكيل برابط جاهز ورمز QR جاهز للتحميل. التفاصيل في قسم «خصائص المنصة».": "प्लेटफ़ॉर्म की मुख्य विशेषताएँ: हर सदस्य के लिए निजी स्मार्ट एजेंट, 7 विश्व भाषाएँ, एजेंट का लोगो ही उसका आइकन, आपकी फ़ाइलों, डेटा, Excel, PowerPoint, छवियों, वीडियो और लिंक से ज्ञान आधार, केवल आपके ज्ञान आधार से उत्तर, «अधिक जानकारी» के लिए और उत्तर न मिलने पर WhatsApp, तथा तैयार लिंक और डाउनलोड योग्य QR कोड के साथ एजेंट प्रकाशन। विवरण «प्लेटफ़ॉर्म विशेषताएँ» में है।", "يرفع العضو لوجو وكيله عند التسجيل أو من «إعداد الوكيل»، فيصبح أيقونته في المحادثة واللوحة وصفحة الوكيل، مع معاينة فورية للوجو كاملًا دون قص. تقبل المنصة أي صورة لوجو بأي صيغة أو أبعاد أو نسبة أو حجم، وتعالجها تلقائيًا بجودة قوية مع الحفاظ على نسبة أبعاده الأصلية ودون قص أطرافه ومع الحفاظ على الشفافية.": "सदस्य पंजीकरण के दौरान या «एजेंट सेटअप» से अपने एजेंट का लोगो अपलोड करता है; वह चैट, डैशबोर्ड और एजेंट पेज में आइकन बन जाता है, तुरंत पूरे लोगो के पूर्वावलोकन के साथ। प्लेटफ़ॉर्म किसी भी प्रारूप, आयाम, अनुपात या फ़ाइल आकार की कोई भी लोगो छवि स्वीकार करता है और मूल अनुपात सुरक्षित रखते हुए, लोगो के किनारे काटे बिना तथा पारदर्शिता सुरक्षित रखते हुए उसे स्वतः उच्च गुणवत्ता में संसाधित करता है।", "سؤالك وصلني، وأنا هنا لخدمتك على مدار الساعة. أقدر أساعدك في: التسجيل كعضو، خصائص المنصة، إضافة قاعدة المعرفة، واتساب «للمزيد»، لغات الوكيل واللوجو. جرّب أحد الأسئلة السريعة بالأعلى أو أعد صياغة سؤالك.": "आपका प्रश्न मिल गया है और मैं चौबीसों घंटे आपकी सेवा में हूँ। मैं इनमें मदद कर सकता हूँ: सदस्य पंजीकरण, प्लेटफ़ॉर्म विशेषताएँ, ज्ञान आधार जोड़ना, WhatsApp «अधिक जानकारी», तथा एजेंट की भाषाएँ और लोगो। ऊपर के त्वरित प्रश्नों में से एक आज़माएँ या अपना प्रश्न दूसरे शब्दों में पूछें।", "يظهر اسم الوكيل واللوجو تلقائيًا في قسم عملاء المنصة حسب دولة العضو عند إتمام التسجيل ونشر الوكيل. يقر العضو بحقه في استخدام الاسم واللوجو المعروضين.": "पंजीकरण पूरा होने और एजेंट प्रकाशित होने पर एजेंट का नाम और लोगो सदस्य के देश के अनुसार प्लेटफ़ॉर्म ग्राहकों में स्वतः दिखाई देते हैं। सदस्य प्रदर्शित नाम और लोगो उपयोग करने के अपने अधिकार की पुष्टि करता है।"});
 Object.assign(I18N.es,{"لوجو الوكيل أيقونة له": "El logotipo del agente como icono", "أي صورة لوجو — بجودة قوية": "Cualquier imagen de logotipo — alta calidad", "إعداد الوكيل: الاسم واللوجو واللغة": "Configuración del agente: nombre, logotipo e idioma", "اسم الوكيل واللوجو": "Nombre y logotipo del agente", "لوجو الوكيل": "Logotipo del agente", "دائري — كامل": "Círculo — logotipo completo", "اللوجو كاملًا": "Logotipo completo", "رفع لوجو الوكيل": "Subir el logotipo del agente", "حذف اللوجو": "Eliminar logotipo", "لوجو جاهز بجودة قوية": "Logotipo listo en alta calidad", "أي صيغة صورة": "Cualquier formato de imagen", "أي أبعاد أو نسبة": "Cualquier dimensión o proporción", "أي حجم ملف": "Cualquier tamaño de archivo", "دون قص أطراف اللوجو": "Sin recortar los bordes del logotipo", "حفاظ على الشفافية": "Transparencia preservada", "معالجة عالية الجودة": "Procesamiento de alta calidad", "الاسم · اللوجو · اللغة": "Nombre · Logotipo · Idioma", "رفع اللوجو": "Subir logotipo", "إزالة اللوجو": "Quitar logotipo", "استبدال اللوجو": "Reemplazar logotipo", "أُزيل لوجو الوكيل": "Logotipo del agente quitado", "حُذف لوجو الوكيل": "Logotipo del agente eliminado", "تم قبول اللوجو — جودة قوية": "Logotipo aceptado — alta calidad", "تعذّرت قراءة صورة اللوجو — جرّب ملف صورة آخر": "No se pudo leer esa imagen de logotipo — prueba con otro archivo de imagen", "جارٍ تجهيز اللوجو بجودة قوية…": "Preparando el logotipo en alta calidad…", "اكتمل حسابك — أعد رفع لوجو الوكيل وملفات المعرفة من إعداداتك": "Tu cuenta está lista — vuelve a subir el logotipo de tu agente y tus archivos de conocimiento desde tus ajustes", "التسجيل من قسم «التسجيل كعضو» المستقل في القائمة، أو من زر «سجّل كعضو» في اللوحة الأم. ست مراحل قصيرة: إنشاء الحساب، اسم الوكيل واللوجو، لغته، قاعدة معرفته، رقم واتساب، ثم المراجعة والإطلاق.": "El registro está en la sección independiente «Registrarse como miembro» del menú, o desde el botón «Registrarse como miembro» del panel principal. Seis etapas cortas: crear la cuenta, nombre y logotipo del agente, su idioma, su base de conocimiento, número de WhatsApp, y luego revisión y lanzamiento.", "أبرز خصائص المنصة: وكيل ذكي خاص لكل عضو، ٧ لغات عالمية، لوجو الوكيل أيقونة له، قاعدة معرفة من ملفاتك وبياناتك وإكسل وبوربوينت وصورك وفيديوهاتك وروابطك، إجابات من قاعدة معرفته فقط، وربط واتساب «للمزيد» وعند غياب الإجابة، ونشر الوكيل برابط جاهز ورمز QR جاهز للتحميل. التفاصيل في قسم «خصائص المنصة».": "Funciones principales de la plataforma: un agente inteligente privado para cada miembro, 7 idiomas mundiales, el logotipo del agente como icono, una base de conocimiento con tus archivos, datos, Excel, PowerPoint, imágenes, vídeos y enlaces, respuestas solo desde tu base de conocimiento, WhatsApp «para más información» y cuando no hay respuesta, y publicación del agente con un enlace listo y un código QR descargable. Los detalles están en «Funciones de la plataforma».", "يرفع العضو لوجو وكيله عند التسجيل أو من «إعداد الوكيل»، فيصبح أيقونته في المحادثة واللوحة وصفحة الوكيل، مع معاينة فورية للوجو كاملًا دون قص. تقبل المنصة أي صورة لوجو بأي صيغة أو أبعاد أو نسبة أو حجم، وتعالجها تلقائيًا بجودة قوية مع الحفاظ على نسبة أبعاده الأصلية ودون قص أطرافه ومع الحفاظ على الشفافية.": "El miembro sube el logotipo de su agente durante el registro o desde «Configuración del agente»; se convierte en el icono en el chat, el panel y la página del agente, con vista previa instantánea del logotipo completo. La plataforma acepta cualquier imagen de logotipo en cualquier formato, dimensiones, proporción o tamaño de archivo, y la procesa automáticamente en alta calidad preservando su proporción original, sin recortar sus bordes y preservando la transparencia.", "سؤالك وصلني، وأنا هنا لخدمتك على مدار الساعة. أقدر أساعدك في: التسجيل كعضو، خصائص المنصة، إضافة قاعدة المعرفة، واتساب «للمزيد»، لغات الوكيل واللوجو. جرّب أحد الأسئلة السريعة بالأعلى أو أعد صياغة سؤالك.": "Tu pregunta me llegó y estoy aquí para ti las 24 horas. Puedo ayudar con: registro de miembros, funciones de la plataforma, añadir la base de conocimiento, WhatsApp «para más información», e idiomas y logotipo del agente. Prueba una de las preguntas rápidas de arriba o reformula tu pregunta.", "يظهر اسم الوكيل واللوجو تلقائيًا في قسم عملاء المنصة حسب دولة العضو عند إتمام التسجيل ونشر الوكيل. يقر العضو بحقه في استخدام الاسم واللوجو المعروضين.": "El nombre y el logotipo del agente aparecen automáticamente en los clientes de la plataforma según el país del miembro al completar el registro y publicar el agente. El miembro confirma su derecho a usar el nombre y el logotipo mostrados."});
+Object.assign(I18N.en,{"تغيير خطة الاشتراك": "Change subscription plan", "الخطة الجديدة": "New plan", "تاريخ بداية الخطة": "Plan start date", "حفظ الخطة الجديدة": "Save new plan", "بداية الخطة:": "Plan start:", "نهايتها:": "Ends:", "حصة مساحة البيانات لهذه الخطة:": "Data quota for this plan:", "مدة الخطة بالأيام:": "Plan length in days:", "يومًا": "days", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "Check the plan start and end dates — the end must be after the start", "غُيّرت خطة الاشتراك إلى": "Subscription plan changed to", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "Could not change the subscription plan — try again", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "The change appears immediately in the member's account: plan, start and end dates, status and data quota"});
+Object.assign(I18N.fr,{"تغيير خطة الاشتراك": "Changer le forfait d'abonnement", "الخطة الجديدة": "Nouveau forfait", "تاريخ بداية الخطة": "Date de début du forfait", "حفظ الخطة الجديدة": "Enregistrer le nouveau forfait", "بداية الخطة:": "Début du forfait :", "نهايتها:": "Fin :", "حصة مساحة البيانات لهذه الخطة:": "Quota de données de ce forfait :", "مدة الخطة بالأيام:": "Durée du forfait en jours :", "يومًا": "jours", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "Vérifiez les dates de début et de fin du forfait — la fin doit être après le début", "غُيّرت خطة الاشتراك إلى": "Forfait d'abonnement modifié :", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "Impossible de modifier le forfait d'abonnement — réessayez", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "Le changement apparaît immédiatement dans le compte du membre : forfait, dates de début et de fin, statut et quota de données"});
+Object.assign(I18N.zh,{"تغيير خطة الاشتراك": "更改订阅套餐", "الخطة الجديدة": "新套餐", "تاريخ بداية الخطة": "套餐开始日期", "حفظ الخطة الجديدة": "保存新套餐", "بداية الخطة:": "套餐开始：", "نهايتها:": "结束：", "حصة مساحة البيانات لهذه الخطة:": "此套餐的数据配额：", "مدة الخطة بالأيام:": "套餐天数：", "يومًا": "天", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "请检查套餐的开始和结束日期——结束日期必须在开始日期之后", "غُيّرت خطة الاشتراك إلى": "订阅套餐已更改为", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "无法更改订阅套餐——请重试", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "更改会立即显示在会员账户中：套餐、开始和结束日期、状态和数据配额"});
+Object.assign(I18N.ru,{"تغيير خطة الاشتراك": "Изменение тарифа подписки", "الخطة الجديدة": "Новый тариф", "تاريخ بداية الخطة": "Дата начала тарифа", "حفظ الخطة الجديدة": "Сохранить новый тариф", "بداية الخطة:": "Начало тарифа:", "نهايتها:": "Окончание:", "حصة مساحة البيانات لهذه الخطة:": "Квота данных этого тарифа:", "مدة الخطة بالأيام:": "Срок тарифа в днях:", "يومًا": "дн.", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "Проверьте даты начала и окончания тарифа — окончание должно быть позже начала", "غُيّرت خطة الاشتراك إلى": "Тариф подписки изменён на", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "Не удалось изменить тариф подписки — попробуйте ещё раз", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "Изменение сразу отображается в аккаунте участника: тариф, даты начала и окончания, статус и квота данных"});
+Object.assign(I18N.hi,{"تغيير خطة الاشتراك": "सदस्यता योजना बदलें", "الخطة الجديدة": "नई योजना", "تاريخ بداية الخطة": "योजना शुरू होने की तिथि", "حفظ الخطة الجديدة": "नई योजना सहेजें", "بداية الخطة:": "योजना शुरू:", "نهايتها:": "समाप्ति:", "حصة مساحة البيانات لهذه الخطة:": "इस योजना के लिए डेटा कोटा:", "مدة الخطة بالأيام:": "योजना की अवधि दिनों में:", "يومًا": "दिन", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "योजना की शुरुआत और समाप्ति तिथियाँ जाँचें — समाप्ति शुरुआत के बाद होनी चाहिए", "غُيّرت خطة الاشتراك إلى": "सदस्यता योजना बदलकर की गई", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "सदस्यता योजना नहीं बदली जा सकी — फिर कोशिश करें", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "बदलाव सदस्य के खाते में तुरंत दिखता है: योजना, शुरुआत और समाप्ति तिथियाँ, स्थिति और डेटा कोटा"});
+Object.assign(I18N.es,{"تغيير خطة الاشتراك": "Cambiar el plan de suscripción", "الخطة الجديدة": "Nuevo plan", "تاريخ بداية الخطة": "Fecha de inicio del plan", "حفظ الخطة الجديدة": "Guardar el nuevo plan", "بداية الخطة:": "Inicio del plan:", "نهايتها:": "Fin:", "حصة مساحة البيانات لهذه الخطة:": "Cuota de datos de este plan:", "مدة الخطة بالأيام:": "Duración del plan en días:", "يومًا": "días", "تحقق من تاريخي بداية الخطة ونهايتها — يجب أن تكون النهاية بعد البداية": "Comprueba las fechas de inicio y fin del plan: el fin debe ser posterior al inicio", "غُيّرت خطة الاشتراك إلى": "Plan de suscripción cambiado a", "تعذّر تغيير خطة الاشتراك — حاول مجددًا": "No se pudo cambiar el plan de suscripción: inténtalo de nuevo", "يظهر التغيير مباشرة في حساب العضو: الخطة وتاريخا البداية والنهاية والحالة وحصة البيانات": "El cambio aparece inmediatamente en la cuenta del miembro: plan, fechas de inicio y fin, estado y cuota de datos"});
 var I18N_KEYS={};
 Object.keys(I18N).forEach(function(code){
   I18N_KEYS[code]=Object.keys(I18N[code]).filter(function(k){return k.length>3})
