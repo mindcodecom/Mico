@@ -1781,6 +1781,47 @@ html[lang="zh"] .sup-q,html[lang="hi"] .sup-q{font-family:"IBM Plex Sans Arabic"
 }
 </style>
 <style>
+/* visitor indicator: total + last day + countries (home) and
+   last day / week / 10 days with country distribution (admin) */
+.visitors-card{margin-top:16px}
+.visitors-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.visitors-head h3{font-size:22px;margin:0}
+.visitors-head .muted{margin:2px 0 0}
+.visitors-nums{display:flex;gap:12px;flex-wrap:wrap;margin-inline-start:auto}
+.visitors-num{text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:8px 18px;min-width:118px}
+.visitors-num b{font-family:"Changa",sans-serif;font-size:30px;display:block;line-height:1.15;color:var(--clay-dark)}
+.visitors-num.total b{color:var(--primary-dark)}
+.visitors-num span{font-size:13px;color:var(--muted);font-weight:600}
+.visitors-top{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;align-items:center}
+.visitors-top .vt-label{font-weight:800;font-size:14px;color:var(--muted)}
+.visitor-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600}
+.visitor-chip .cc{font-size:12px;font-weight:800;letter-spacing:.04em;background:var(--primary-soft);color:var(--primary-dark);border-radius:7px;padding:2px 7px}
+.visitor-chip .n{font-family:"Changa",sans-serif;color:var(--clay-dark)}
+.visitors-note{margin-top:12px;font-size:14px;color:var(--muted)}
+.visitors-periods{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.visitors-periods button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 20px;font-weight:800;font-size:15px;min-height:2.75rem;cursor:pointer;transition:.2s;font-family:inherit}
+.visitors-periods button:hover{transform:translateY(-2px);border-color:var(--clay)}
+.visitors-periods button.sel{background:var(--side);color:var(--primary);border-color:var(--ink);box-shadow:3px 3px 0 var(--sand)}
+.visitors-admin-nums{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.vbars{margin-top:18px;display:grid;gap:10px}
+.vbar-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:12px;align-items:center}
+.vbar-name{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.vbar-name .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar-name .cc{flex:none;font-size:12px;font-weight:800;letter-spacing:.04em;background:var(--surface-2);color:var(--primary-dark);border-radius:7px;padding:2px 7px}
+.vbar-track{height:14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.vbar-fill{height:100%;border-radius:999px;background:var(--clay);min-width:4px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.vbar-row:first-child .vbar-fill{background:var(--primary)}
+.vbar-count{font-family:"Changa",sans-serif;font-weight:700;white-space:nowrap}
+.vbar-count .pct{color:var(--muted);font-size:13px;font-family:inherit;font-weight:600}
+@media (prefers-reduced-motion:reduce){.vbar-fill{transition:none}.visitors-periods button:hover{transform:none}}
+@media (max-width:640px){
+  .visitors-nums{margin-inline-start:0;width:100%}
+  .visitors-num{flex:1}
+  .vbar-row{grid-template-columns:minmax(96px,1fr) auto;grid-template-areas:"name count" "bar bar"}
+  .vbar-name{grid-area:name}.vbar-count{grid-area:count}.vbar-track{grid-area:bar}
+}
+</style>
+<style>
 /* clear platform-language dropdown (all pages, sidebar / top bar) */
 .lang-switch{padding:10px 12px;border-radius:16px;flex-wrap:wrap}
 .lang-switch label{flex:1 1 auto}
@@ -2300,6 +2341,21 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <p class="empty" id="clients-empty" hidden>لا وكلاء منشورين هنا بعد.</p>
         <div class="load-more-row"><button type="button" class="btn btn-ghost" id="clients-load-more" hidden>عرض المزيد</button></div>
       </div>
+    </section>
+
+    <section class="card visitors-card" id="visitors-section" aria-labelledby="visitors-title">
+      <div class="visitors-head">
+        <span class="clients-globe" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="grow">
+          <h3 id="visitors-title">مؤشر زوار المنصة</h3>
+          <p class="muted">عدد الزوار ومن أي دولة</p>
+        </div>
+        <div class="visitors-nums">
+          <div class="visitors-num total"><b id="visitors-total">…</b><span>إجمالي الزوار</span></div>
+          <div class="visitors-num"><b id="visitors-day">…</b><span>زوار آخر يوم</span></div>
+        </div>
+      </div>
+      <div class="visitors-top" id="visitors-top" role="status"></div>
     </section>
 
     <div class="svc-head">
@@ -3279,6 +3335,32 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
       <p class="muted" style="margin:-8px 0 20px">الأعضاء المسجلون وخطط دفعهم</p>
 
       <div class="grid admin-stats" id="admin-stats"></div>
+
+      <div class="card visitors-card" id="admin-visitors-card" style="margin:0 0 16px">
+        <div class="visitors-head">
+          <span class="clients-globe" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div class="grow">
+            <h3 id="admin-visitors-title">مؤشر زوار المنصة</h3>
+            <p class="muted">عدد الزوار ومن أي دولة</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="admin-visitors-refresh">
+            <svg class="ic sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+            تحديث المؤشر
+          </button>
+        </div>
+        <div class="visitors-periods" id="admin-visitors-periods" role="group" aria-label="مؤشر زوار المنصة">
+          <button type="button" data-vperiod="day" class="sel" aria-pressed="true">آخر يوم</button>
+          <button type="button" data-vperiod="week" aria-pressed="false">آخر أسبوع</button>
+          <button type="button" data-vperiod="ten" aria-pressed="false">آخر 10 أيام</button>
+        </div>
+        <div class="visitors-admin-nums">
+          <div class="visitors-num"><b id="admin-visitors-count">…</b><span id="admin-visitors-count-label">زوار آخر يوم</span></div>
+          <div class="visitors-num"><b id="admin-visitors-countries">…</b><span>دول الزوار</span></div>
+          <div class="visitors-num total"><b id="admin-visitors-total">…</b><span>إجمالي الزوار</span></div>
+        </div>
+        <h4 style="margin:20px 0 0;font-size:17px">توزيع الزوار حسب الدولة</h4>
+        <div id="admin-visitors-body" role="status"></div>
+      </div>
 
       <div class="grid admin-pay-grid">
         <div class="card" id="iban-settings-card">
@@ -10114,6 +10196,217 @@ syncPublish=function(){
     var el=$(sel);if(el){el.href="#";el.classList.add("disabled");el.setAttribute("aria-disabled","true");el.setAttribute("tabindex","-1")}
   });
 };
+
+/* ===== visitor indicator: number of visitors and their countries =====
+   One visit is recorded per browser session in public.page_views with
+   the visitor's country only - no IP address is ever stored. The home
+   page shows a compact indicator (total, last day, top countries);
+   administration shows the full indicator for the last day, the last
+   week, or the last 10 days with the distribution by country. */
+var SB_VISITOR_PERIODS={day:86400000,week:7*86400000,ten:10*86400000};
+var SB_VISITOR_LABELS={day:"زوار آخر يوم",week:"زوار آخر أسبوع",ten:"زوار آخر 10 أيام"};
+var sbVisitors={rows:null,counts:null,period:"day",loading:false,error:false,loadedAt:0};
+function sbVisitorNum(n){
+  return (n===null||n===undefined||isNaN(n))?"—":Number(n).toLocaleString("en-US");
+}
+function sbVisitorCountryLabel(code){
+  if(!code)return {name:"دولة غير معروفة",known:false};
+  return {name:countryName(code),known:true};
+}
+function sbVisitorDistribution(sinceMs){
+  var tally={},total=0;
+  (sbVisitors.rows||[]).forEach(function(row){
+    if(sinceMs&&new Date(row.created_at).getTime()<sinceMs)return;
+    var code=(row.country_code||"").toUpperCase();
+    if(COUNTRY_CODES.indexOf(code)===-1)code="";
+    tally[code]=(tally[code]||0)+1;total++;
+  });
+  var list=Object.keys(tally).map(function(code){
+    return {code:code,n:tally[code]};
+  }).sort(function(a,b){return b.n-a.n});
+  return {list:list,total:total};
+}
+function sbRenderVisitors(){
+  var totalEl=$("#visitors-total"),dayEl=$("#visitors-day"),topEl=$("#visitors-top");
+  var counts=sbVisitors.counts;
+  if(totalEl)totalEl.textContent=sbVisitors.error?"—":
+    (counts?sbVisitorNum(counts.total):"…");
+  if(dayEl)dayEl.textContent=sbVisitors.error?"—":
+    (counts?sbVisitorNum(counts.day):"…");
+  if(topEl){
+    if(sbVisitors.error){
+      topEl.innerHTML='<span class="visitors-note">تعذّر تحميل مؤشر الزوار — تحقق من اتصالك</span>';
+    }else if(!sbVisitors.rows){
+      topEl.innerHTML='<span class="visitors-note">جارٍ تحميل مؤشر الزوار…</span>';
+    }else{
+      var dist=sbVisitorDistribution(0);
+      if(!dist.total){
+        topEl.innerHTML='<span class="visitors-note">لا زوار في هذه الفترة بعد</span>';
+      }else{
+        topEl.innerHTML='<span class="vt-label">أكثر دول الزوار</span>'+dist.list.slice(0,6).map(function(c){
+          var label=sbVisitorCountryLabel(c.code);
+          return '<span class="visitor-chip"><span'+(label.known?' data-no-i18n':'')+'>'+
+            escHtml(label.name)+'</span><span class="cc" data-no-i18n>'+(c.code||"—")+
+            '</span><span class="n" data-no-i18n>'+sbVisitorNum(c.n)+'</span></span>';
+        }).join("");
+      }
+    }
+  }
+  /* administration: only rendered while unlocked */
+  if(typeof adminState==="undefined"||!adminState.unlocked)return;
+  var period=sbVisitors.period;
+  $$("#admin-visitors-periods button").forEach(function(btn){
+    var sel=btn.getAttribute("data-vperiod")===period;
+    btn.classList.toggle("sel",sel);
+    btn.setAttribute("aria-pressed",sel?"true":"false");
+  });
+  var countEl=$("#admin-visitors-count"),labelEl=$("#admin-visitors-count-label"),
+      countriesEl=$("#admin-visitors-countries"),adminTotalEl=$("#admin-visitors-total"),
+      bodyEl=$("#admin-visitors-body");
+  if(labelEl)labelEl.textContent=SB_VISITOR_LABELS[period];
+  if(countEl)countEl.textContent=sbVisitors.error?"—":
+    (counts?sbVisitorNum(counts[period]):"…");
+  if(adminTotalEl)adminTotalEl.textContent=sbVisitors.error?"—":
+    (counts?sbVisitorNum(counts.total):"…");
+  if(!bodyEl)return;
+  if(sbVisitors.error){
+    if(countriesEl)countriesEl.textContent="—";
+    bodyEl.innerHTML='<p class="visitors-note">تعذّر تحميل مؤشر الزوار — تحقق من اتصالك</p>';
+    return;
+  }
+  if(!sbVisitors.rows){
+    if(countriesEl)countriesEl.textContent="…";
+    bodyEl.innerHTML='<p class="visitors-note">جارٍ تحميل مؤشر الزوار…</p>';
+    return;
+  }
+  var since=Date.now()-SB_VISITOR_PERIODS[period];
+  var dist2=sbVisitorDistribution(since);
+  var knownCountries=dist2.list.filter(function(c){return c.code}).length;
+  if(countriesEl)countriesEl.textContent=sbVisitorNum(knownCountries);
+  if(!dist2.total){
+    bodyEl.innerHTML='<p class="visitors-note">لا زوار في هذه الفترة بعد</p>';
+    return;
+  }
+  var max=dist2.list[0].n;
+  bodyEl.innerHTML='<div class="vbars">'+dist2.list.slice(0,15).map(function(c){
+    var label=sbVisitorCountryLabel(c.code);
+    var pct=Math.round(c.n/dist2.total*100);
+    return '<div class="vbar-row"><span class="vbar-name"><span class="nm"'+
+      (label.known?' data-no-i18n':'')+'>'+escHtml(label.name)+'</span>'+
+      '<span class="cc" data-no-i18n>'+(c.code||"—")+'</span></span>'+
+      '<span class="vbar-track"><span class="vbar-fill" style="display:block;width:'+
+      Math.max(3,Math.round(c.n/max*100))+'%"></span></span>'+
+      '<span class="vbar-count" data-no-i18n>'+sbVisitorNum(c.n)+
+      ' <span class="pct">'+pct+'%</span></span></div>';
+  }).join("")+"</div>";
+}
+function sbFetchVisitors(force){
+  if(sbVisitors.loading)return Promise.resolve();
+  if(!force&&sbVisitors.rows&&Date.now()-sbVisitors.loadedAt<60000){
+    sbRenderVisitors();return Promise.resolve();
+  }
+  sbVisitors.loading=true;
+  var now=Date.now();
+  function countQuery(sinceMs){
+    var q="select=id&limit=1";
+    if(sinceMs)q+="&created_at=gte."+encodeURIComponent(new Date(sinceMs).toISOString());
+    return sbRest("page_views",q,{auth:false,countExact:true})
+      .then(function(rows){return rows&&rows.totalCount!==undefined?rows.totalCount:null});
+  }
+  return Promise.all([
+    sbRest("page_views","select=country_code,created_at&order=created_at.desc&limit=10000",{auth:false}),
+    countQuery(0),
+    countQuery(now-SB_VISITOR_PERIODS.day),
+    countQuery(now-SB_VISITOR_PERIODS.week),
+    countQuery(now-SB_VISITOR_PERIODS.ten)
+  ]).then(function(parts){
+    sbVisitors.rows=Array.isArray(parts[0])?parts[0]:[];
+    sbVisitors.counts={total:parts[1],day:parts[2],week:parts[3],ten:parts[4]};
+    sbVisitors.error=false;sbVisitors.loadedAt=Date.now();
+  }).catch(function(){
+    sbVisitors.error=true;
+  }).then(function(){
+    sbVisitors.loading=false;sbRenderVisitors();
+  });
+}
+function sbDetectVisitorCountry(){
+  var sources=[
+    {url:"https://api.country.is/",pick:function(d){return d&&d.country}},
+    {url:"https://get.geojs.io/v1/ip/country.json",pick:function(d){return d&&d.country}},
+    {url:"https://ipwho.is/",pick:function(d){return d&&d.country_code}}
+  ];
+  return new Promise(function(resolve){
+    var pending=sources.length,done=false;
+    function finish(code){
+      if(done)return;done=true;resolve(code||"");
+    }
+    sources.forEach(function(src){
+      var ctrl=("AbortController" in window)?new AbortController():null;
+      var timer=setTimeout(function(){if(ctrl)ctrl.abort()},4000);
+      fetch(src.url,ctrl?{signal:ctrl.signal}:undefined)
+        .then(function(res){return res.ok?res.json():null})
+        .then(function(data){
+          clearTimeout(timer);
+          var code=String(src.pick(data)||"").toUpperCase();
+          if(/^[A-Z]{2}$/.test(code)&&COUNTRY_CODES.indexOf(code)!==-1)finish(code);
+          else if(--pending===0)finish("");
+        })
+        .catch(function(){
+          clearTimeout(timer);
+          if(--pending===0)finish("");
+        });
+    });
+  });
+}
+function sbRecordVisit(){
+  var KEY="mico-visit-recorded-v1";
+  try{
+    if(window.sessionStorage.getItem(KEY))return Promise.resolve(false);
+  }catch(e){}
+  if(navigator.webdriver)return Promise.resolve(false);
+  return sbDetectVisitorCountry().then(function(code){
+    var hash=window.location.hash||"";
+    var path=hash.indexOf("#/a/")===0?"#/a":(hash.split("?")[0]||"/");
+    return sbRest("page_views","",{method:"POST",auth:false,prefer:"return=minimal",body:{
+      country_code:code||null,
+      country_name:code?countryNameIn(code,"en"):null,
+      path:path.slice(0,160)
+    }}).then(function(){
+      try{window.sessionStorage.setItem(KEY,"1")}catch(e){}
+      return true;
+    });
+  }).catch(function(){return false});
+}
+$$("#admin-visitors-periods button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    sbVisitors.period=btn.getAttribute("data-vperiod")||"day";
+    sbRenderVisitors();
+    sbFetchVisitors(false);
+  });
+});
+var sbVisitorsRefreshBtn=$("#admin-visitors-refresh");
+if(sbVisitorsRefreshBtn)sbVisitorsRefreshBtn.addEventListener("click",function(){
+  sbFetchVisitors(true);
+});
+var sbLegacyRenderAdminVisitors=renderAdmin;
+renderAdmin=function(){
+  sbLegacyRenderAdminVisitors();
+  sbRenderVisitors();
+  sbFetchVisitors(false);
+};
+var sbLegacyLockAdminVisitors=sbLockAdmin;
+sbLockAdmin=function(){
+  sbLegacyLockAdminVisitors();
+  var body=$("#admin-visitors-body");if(body)body.innerHTML="";
+};
+var sbLegacyRefreshVisitors=refreshLocalizedDynamic;
+refreshLocalizedDynamic=function(){
+  sbLegacyRefreshVisitors();
+  sbRenderVisitors();
+};
+sbRenderVisitors();
+sbRecordVisit().then(function(){sbFetchVisitors(true)});
+
 sbSetAccountUI();
 sbSyncSignedOutState();
 renderClients();
@@ -10414,6 +10707,13 @@ Object.assign(I18N.zh,{"جاهز للطباعة والنشر في أي مكان"
 Object.assign(I18N.ru,{"جاهز للطباعة والنشر في أي مكان": "готово к печати и публикации где угодно", "تحميل كارت QR للطباعة": "Скачать QR-карточку для печати", "تحميل PDF للطباعة": "Скачать PDF для печати", "حمّل كارت QR للطباعة": "Скачайте QR-карточку для печати", "جارٍ تجهيز كارت QR للطباعة…": "Готовим QR-карточку для печати…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "QR-карточка высокого разрешения скачана — готова к печати и публикации где угодно", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "QR-карточка скачана в PDF — готова к печати", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "QR-карточка высокого качества для печати: имя агента, затем его логотип, затем код — готова к публикации где угодно."});
 Object.assign(I18N.hi,{"جاهز للطباعة والنشر في أي مكان": "छापने और कहीं भी प्रकाशित करने के लिए तैयार", "تحميل كارت QR للطباعة": "QR प्रिंट कार्ड डाउनलोड करें", "تحميل PDF للطباعة": "प्रिंट PDF डाउनलोड करें", "حمّل كارت QR للطباعة": "QR प्रिंट कार्ड डाउनलोड करें", "جارٍ تجهيز كارت QR للطباعة…": "आपका QR प्रिंट कार्ड तैयार हो रहा है…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "उच्च-रिज़ॉल्यूशन QR कार्ड डाउनलोड हो गया — छापने और कहीं भी प्रकाशित करने के लिए तैयार", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "QR कार्ड PDF में डाउनलोड हो गया — छापने के लिए तैयार", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "उच्च-गुणवत्ता वाला प्रिंट QR कार्ड: एजेंट का नाम, फिर उसका लोगो, फिर कोड — कहीं भी प्रकाशित करने के लिए तैयार।"});
 Object.assign(I18N.es,{"جاهز للطباعة والنشر في أي مكان": "listo para imprimir y publicar en cualquier lugar", "تحميل كارت QR للطباعة": "Descargar tarjeta QR para imprimir", "تحميل PDF للطباعة": "Descargar PDF para imprimir", "حمّل كارت QR للطباعة": "Descarga la tarjeta QR para imprimir", "جارٍ تجهيز كارت QR للطباعة…": "Preparando tu tarjeta QR para imprimir…", "حُمّل كارت QR عالي الدقة — جاهز للطباعة والنشر في أي مكان": "Tarjeta QR de alta resolución descargada — lista para imprimir y publicar en cualquier lugar", "حُمّل كارت QR بصيغة PDF — جاهز للطباعة": "Tarjeta QR descargada en PDF — lista para imprimir", "كارت QR بجودة طباعة عالية: اسم الوكيل ثم لوجوه ثم الرمز، جاهز للنشر في أي مكان.": "Una tarjeta QR de alta calidad para imprimir: el nombre del agente, luego su logotipo y después el código — lista para publicar en cualquier lugar."});
+/* visitor indicator: last day / week / 10 days — all platform languages */
+Object.assign(I18N.en,{"مؤشر زوار المنصة": "Platform visitor indicator", "عدد الزوار ومن أي دولة": "How many visitors, and from which country", "إجمالي الزوار": "Total visitors", "زوار آخر يوم": "Visitors in the last day", "آخر يوم": "Last day", "آخر أسبوع": "Last week", "آخر 10 أيام": "Last 10 days", "زوار آخر أسبوع": "Visitors in the last week", "زوار آخر 10 أيام": "Visitors in the last 10 days", "توزيع الزوار حسب الدولة": "Visitors by country", "أكثر دول الزوار": "Top visitor countries", "دول الزوار": "Visitor countries", "دولة غير معروفة": "Unknown country", "لا زوار في هذه الفترة بعد": "No visitors in this period yet", "جارٍ تحميل مؤشر الزوار…": "Loading the visitor indicator…", "تعذّر تحميل مؤشر الزوار — تحقق من اتصالك": "Could not load the visitor indicator — check your connection", "تحديث المؤشر": "Refresh indicator"});
+Object.assign(I18N.fr,{"مؤشر زوار المنصة": "Indicateur de visiteurs de la plateforme", "عدد الزوار ومن أي دولة": "Combien de visiteurs, et de quel pays", "إجمالي الزوار": "Total des visiteurs", "زوار آخر يوم": "Visiteurs du dernier jour", "آخر يوم": "Dernier jour", "آخر أسبوع": "Dernière semaine", "آخر 10 أيام": "10 derniers jours", "زوار آخر أسبوع": "Visiteurs de la dernière semaine", "زوار آخر 10 أيام": "Visiteurs des 10 derniers jours", "توزيع الزوار حسب الدولة": "Visiteurs par pays", "أكثر دول الزوار": "Principaux pays des visiteurs", "دول الزوار": "Pays des visiteurs", "دولة غير معروفة": "Pays inconnu", "لا زوار في هذه الفترة بعد": "Aucun visiteur sur cette période pour le moment", "جارٍ تحميل مؤشر الزوار…": "Chargement de l'indicateur de visiteurs…", "تعذّر تحميل مؤشر الزوار — تحقق من اتصالك": "Impossible de charger l'indicateur de visiteurs — vérifiez votre connexion", "تحديث المؤشر": "Actualiser l'indicateur"});
+Object.assign(I18N.zh,{"مؤشر زوار المنصة": "平台访客指标", "عدد الزوار ومن أي دولة": "访客数量及来源国家", "إجمالي الزوار": "访客总数", "زوار آخر يوم": "最近一天的访客", "آخر يوم": "最近一天", "آخر أسبوع": "最近一周", "آخر 10 أيام": "最近 10 天", "زوار آخر أسبوع": "最近一周的访客", "زوار آخر 10 أيام": "最近 10 天的访客", "توزيع الزوار حسب الدولة": "按国家分布的访客", "أكثر دول الزوار": "访客最多的国家", "دول الزوار": "访客国家", "دولة غير معروفة": "未知国家", "لا زوار في هذه الفترة بعد": "此期间尚无访客", "جارٍ تحميل مؤشر الزوار…": "正在加载访客指标…", "تعذّر تحميل مؤشر الزوار — تحقق من اتصالك": "无法加载访客指标 — 请检查网络连接", "تحديث المؤشر": "刷新指标"});
+Object.assign(I18N.ru,{"مؤشر زوار المنصة": "Показатель посетителей платформы", "عدد الزوار ومن أي دولة": "Сколько посетителей и из каких стран", "إجمالي الزوار": "Всего посетителей", "زوار آخر يوم": "Посетители за последний день", "آخر يوم": "Последний день", "آخر أسبوع": "Последняя неделя", "آخر 10 أيام": "Последние 10 дней", "زوار آخر أسبوع": "Посетители за последнюю неделю", "زوار آخر 10 أيام": "Посетители за последние 10 дней", "توزيع الزوار حسب الدولة": "Посетители по странам", "أكثر دول الزوار": "Главные страны посетителей", "دول الزوار": "Страны посетителей", "دولة غير معروفة": "Неизвестная страна", "لا زوار في هذه الفترة بعد": "В этом периоде пока нет посетителей", "جارٍ تحميل مؤشر الزوار…": "Загрузка показателя посетителей…", "تعذّر تحميل مؤشر الزوار — تحقق من اتصالك": "Не удалось загрузить показатель посетителей — проверьте соединение", "تحديث المؤشر": "Обновить показатель"});
+Object.assign(I18N.hi,{"مؤشر زوار المنصة": "प्लेटफ़ॉर्म आगंतुक संकेतक", "عدد الزوار ومن أي دولة": "कितने आगंतुक, और किस देश से", "إجمالي الزوار": "कुल आगंतुक", "زوار آخر يوم": "पिछले दिन के आगंतुक", "آخر يوم": "पिछला दिन", "آخر أسبوع": "पिछला सप्ताह", "آخر 10 أيام": "पिछले 10 दिन", "زوار آخر أسبوع": "पिछले सप्ताह के आगंतुक", "زوار آخر 10 أيام": "पिछले 10 दिनों के आगंतुक", "توزيع الزوار حسب الدولة": "देश के अनुसार आगंतुक", "أكثر دول الزوار": "शीर्ष आगंतुक देश", "دول الزوار": "आगंतुक देश", "دولة غير معروفة": "अज्ञात देश", "لا زوار في هذه الفترة بعد": "इस अवधि में अभी कोई आगंतुक नहीं", "جارٍ تحميل مؤشر الزوار…": "आगंतुक संकेतक लोड हो रहा है…", "تعذّر تحميل مؤشر الزوار — تحقق من اتصالك": "आगंतुक संकेतक लोड नहीं हो सका — अपना कनेक्शन जाँचें", "تحديث المؤشر": "संकेतक ताज़ा करें"});
+Object.assign(I18N.es,{"مؤشر زوار المنصة": "Indicador de visitantes de la plataforma", "عدد الزوار ومن أي دولة": "Cuántos visitantes y de qué país", "إجمالي الزوار": "Total de visitantes", "زوار آخر يوم": "Visitantes del último día", "آخر يوم": "Último día", "آخر أسبوع": "Última semana", "آخر 10 أيام": "Últimos 10 días", "زوار آخر أسبوع": "Visitantes de la última semana", "زوار آخر 10 أيام": "Visitantes de los últimos 10 días", "توزيع الزوار حسب الدولة": "Visitantes por país", "أكثر دول الزوار": "Principales países de visitantes", "دول الزوار": "Países de los visitantes", "دولة غير معروفة": "País desconocido", "لا زوار في هذه الفترة بعد": "Aún no hay visitantes en este periodo", "جارٍ تحميل مؤشر الزوار…": "Cargando el indicador de visitantes…", "تعذّر تحميل مؤشر الزوار — تحقق من اتصالك": "No se pudo cargar el indicador de visitantes — comprueba tu conexión", "تحديث المؤشر": "Actualizar indicador"});
 /* publish note, first sentence — all platform languages */
 Object.assign(I18N.en,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "The link is built automatically on the official MICO address mindcodecom.github.io/Mico and opens your agent page and chat directly; the QR code is generated locally in your browser."});
 Object.assign(I18N.fr,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "Le lien est créé automatiquement sur l'adresse officielle de MICO, mindcodecom.github.io/Mico, et ouvre directement la page et la discussion de votre agent ; le QR est généré localement dans votre navigateur."});
