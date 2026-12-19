@@ -1798,6 +1798,192 @@ body.agent-visitor #view-chat .chat-body{min-height:320px}
 .login-actions .btn{width:100%}
 .login-link{background:none;border:0;color:var(--clay-dark);font-weight:700;text-decoration:underline;min-height:2.75rem}
 @media (max-width:820px){.account-box{margin-top:12px}.account-box .btn{width:auto}}
+
+<style>
+/* ===== شرح الاستخدام: silent tutorial videos (fixed scenes, captions follow UI language) ===== */
+.guide-card{margin-top:16px}
+.guide-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.guide-head h3{font-size:22px}
+.guide-ic{width:52px;height:52px;border-radius:16px;background:var(--clay);color:#fff;display:grid;place-items:center;flex:none;box-shadow:4px 4px 0 var(--sand)}
+.guide-ic .ic{width:28px;height:28px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.guide-btn{display:block;width:100%;text-align:start;background:var(--surface);border:1.5px solid var(--ink);
+  border-radius:var(--radius);padding:0;overflow:hidden;box-shadow:5px 5px 0 var(--sand);
+  transition:transform .18s ease,box-shadow .18s ease}
+.guide-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--sand)}
+.guide-thumb{position:relative;height:132px;display:grid;place-items:center;overflow:hidden}
+.guide-thumb.gt-1{background:linear-gradient(135deg,#0b3a42,#0e7c6b)}
+.guide-thumb.gt-2{background:linear-gradient(135deg,#7a3a1e,#d95d39)}
+.guide-thumb.gt-3{background:linear-gradient(135deg,#3d4423,#7a8450)}
+.guide-thumb .gm-mini{position:absolute;inset-inline-start:16px;top:16px;width:46%;background:rgba(255,255,255,.94);
+  border-radius:10px;padding:10px 12px;display:grid;gap:7px}
+.guide-thumb .gm-mini i{display:block;height:8px;border-radius:99px;background:#cfe0db}
+.guide-thumb .gm-mini i.on{background:var(--clay);width:72%}
+.guide-thumb .gm-mini i.short{width:52%}
+.guide-play{position:relative;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--clay-dark);
+  display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.55);transition:transform .18s ease}
+.guide-btn:hover .guide-play{transform:scale(1.08)}
+.guide-play svg{width:26px;height:26px;fill:currentColor;margin-inline-start:3px}
+.guide-meta{display:flex;align-items:center;gap:10px;padding:15px 16px}
+.guide-meta b{font-family:"Changa","IBM Plex Sans Arabic",sans-serif;font-size:17px;line-height:1.45;flex:1}
+.guide-steps{flex:none;font-size:12.5px;font-weight:700;background:var(--primary-soft);color:var(--primary-dark);
+  border-radius:999px;padding:3px 11px}
+@media (max-width:900px){.guide-grid{grid-template-columns:1fr}.guide-thumb{height:118px}}
+
+/* player */
+.guide-modal{position:fixed;inset:0;z-index:130;background:rgba(8,30,35,.72);display:none;place-items:center;
+  padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.guide-modal.open{display:grid}
+body.agent-visitor .guide-modal{display:none!important}
+.guide-player{background:var(--surface);border:1.5px solid var(--ink);border-radius:22px;width:min(860px,100%);
+  box-shadow:8px 8px 0 rgba(0,0,0,.35);overflow:hidden;animation:supIn .3s cubic-bezier(.22,1,.36,1);
+  max-height:calc(100dvh - 32px);overflow-y:auto}
+.guide-p-head{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}
+.guide-p-head h3{font-size:20px;flex:1;line-height:1.4}
+.guide-close{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);display:grid;place-items:center}
+.guide-close:hover{border-color:var(--clay);color:var(--clay-dark)}
+.guide-stage{position:relative;margin:0 20px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(140deg,#0b2e35,#0e7c6b 130%);padding:clamp(14px,3vw,28px)}
+.guide-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(420px 200px at 85% -10%,rgba(233,161,59,.35),transparent 65%)}
+.gm-window{position:relative;z-index:1;background:var(--surface);border:1.5px solid var(--ink);
+  border-radius:16px;box-shadow:6px 6px 0 rgba(0,0,0,.28);overflow:hidden}
+.gm-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.gm-bar i{width:11px;height:11px;border-radius:50%;flex:none}
+.gm-bar i:nth-child(1){background:#d95d39}.gm-bar i:nth-child(2){background:#e9a13b}.gm-bar i:nth-child(3){background:#7a8450}
+.gm-url{margin-inline-start:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:2px 14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.gm-scene{padding:clamp(16px,3vw,26px);min-height:300px;display:flex;flex-direction:column;justify-content:center;
+  animation:gmIn .55s ease both}
+@keyframes gmIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gm-scene h4{font-family:"Changa","IBM Plex Sans Arabic",sans-serif;font-size:clamp(19px,2.6vw,24px);margin:0 0 16px}
+.gm-layout{display:flex;gap:18px;align-items:stretch}
+.gm-nav{flex:0 0 38%;display:grid;gap:8px;align-content:start}
+.gm-nav span{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:12px;font-weight:600;
+  border:1px solid var(--line);background:var(--surface);font-size:15px}
+.gm-nav span .ic{width:19px;height:19px;color:var(--primary)}
+.gm-nav span.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
+.gm-content{flex:1;display:grid;gap:11px;align-content:center}
+.gm-line{height:13px;border-radius:99px;background:var(--surface-2)}
+.gm-line.w60{width:60%}.gm-line.w75{width:75%}.gm-line.w45{width:45%}
+.gm-hero-line{height:26px;border-radius:10px;background:linear-gradient(90deg,var(--primary),#0ea5a4);width:82%}
+[dir="rtl"] .gm-hero-line{background:linear-gradient(-90deg,var(--primary),#0ea5a4)}
+.gm-field{margin-bottom:13px}
+.gm-field>span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.gm-input{border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--surface);
+  font-weight:600;display:flex;align-items:center;gap:9px;min-height:48px}
+.gm-input .ic{width:19px;height:19px;color:var(--muted);flex:none}
+.gm-input .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.gm-opt{border:1.5px solid var(--line);border-radius:14px;padding:15px;text-align:center;font-weight:700;
+  display:grid;justify-items:center;gap:7px;background:var(--surface)}
+.gm-opt .ic{width:26px;height:26px;color:var(--muted)}
+.gm-opt.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
+.gm-opt.on .ic{color:var(--primary)}
+.gm-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;
+  padding:12px 22px;font-weight:700;background:var(--clay);color:#fff;border:1.5px solid var(--ink);
+  box-shadow:3px 3px 0 var(--sand);font-size:15.5px}
+.gm-btn .ic{width:20px;height:20px}
+.gm-btn.wa{background:var(--wa)}
+.gm-btn.teal{background:var(--primary)}
+.gm-drop{border:2px dashed var(--primary);border-radius:16px;padding:24px 16px;text-align:center;
+  background:var(--primary-soft);display:grid;justify-items:center;gap:9px}
+.gm-drop .ic{width:38px;height:38px;color:var(--primary)}
+.gm-drop b{font-size:16.5px}
+.gm-chips{display:flex;flex-wrap:wrap;gap:9px}
+.gm-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;
+  padding:8px 15px;font-weight:700;background:var(--surface);font-size:14.5px}
+.gm-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.gm-chip .star{color:#e9a13b;font-size:15px}
+.gm-chip.file{background:var(--surface-2);border-color:transparent;letter-spacing:.04em}
+.gm-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gm-tile{border:1.5px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:700;
+  display:grid;justify-items:center;gap:8px;background:var(--surface);font-size:14.5px;animation:gmIn .5s ease both}
+.gm-tile .ic{width:27px;height:27px}
+.gm-tile:nth-child(1) .ic{color:var(--primary)}.gm-tile:nth-child(2) .ic{color:#1d7a4f}
+.gm-tile:nth-child(3) .ic{color:var(--clay)}.gm-tile:nth-child(4) .ic{color:#b96f14}
+.gm-tile:nth-child(5) .ic{color:#2563eb}.gm-tile:nth-child(6) .ic{color:var(--olive-dark)}
+.gm-tile:nth-child(2){animation-delay:.12s}.gm-tile:nth-child(3){animation-delay:.24s}
+.gm-tile:nth-child(4){animation-delay:.36s}.gm-tile:nth-child(5){animation-delay:.48s}
+.gm-tile:nth-child(6){animation-delay:.6s}
+.gm-up{margin-bottom:14px}
+.gm-up .row{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.gm-up .row .ok{margin-inline-start:auto;color:var(--wa-dark);display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.gm-track{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.gm-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary),#0ea5a4);
+  animation:gmFill 2.4s ease .3s forwards}
+[dir="rtl"] .gm-track i{background:linear-gradient(-90deg,var(--primary),#0ea5a4)}
+@keyframes gmFill{to{width:100%}}
+.gm-list{display:grid;gap:10px;margin-bottom:16px}
+.gm-list span{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;font-weight:600;background:var(--surface)}
+.gm-list .ic{width:20px;height:20px;color:var(--wa-dark);flex:none}
+.gm-bubble{background:var(--primary-soft);border-radius:16px;border-end-start-radius:4px;padding:13px 16px;
+  font-weight:600;max-width:88%}
+.gm-center{text-align:center;display:grid;justify-items:center;gap:13px}
+.gm-big-check{width:84px;height:84px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;
+  box-shadow:0 14px 30px -12px rgba(21,153,71,.7);animation:gmPop .6s cubic-bezier(.22,1.4,.36,1) both}
+.gm-big-check svg{width:42px;height:42px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes gmPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.gm-badge{display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);color:var(--amber);
+  border:1px solid var(--amber);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14.5px}
+.gm-linkrow{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.gm-link{flex:1 1 220px;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700;
+  background:var(--surface-2);display:flex;align-items:center;gap:9px;min-width:0}
+.gm-link .ic{width:19px;height:19px;color:var(--primary);flex:none}
+.gm-copied{display:inline-flex;align-items:center;gap:6px;color:var(--wa-dark);font-weight:700;font-size:14px;
+  animation:gmIn .5s ease .9s both}
+.gm-qr{width:168px;height:168px;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:14px;
+  box-shadow:4px 4px 0 var(--sand)}
+.gm-phone{width:min(330px,100%);margin-inline:auto;border:2px solid var(--ink);border-radius:28px;
+  padding:20px 18px 14px;background:var(--surface);box-shadow:5px 5px 0 var(--sand);display:grid;gap:12px}
+.gm-phone .ph-head{display:flex;align-items:center;gap:11px}
+.gm-phone .ph-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0e7c6b,#155e75);
+  color:#fff;display:grid;place-items:center;font-family:"Changa",sans-serif;font-weight:800;font-size:21px;flex:none}
+.gm-phone .ph-head b{font-size:16.5px;display:block;line-height:1.35}
+.gm-phone .ph-head span{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.gm-credit{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+.gm-credit.big{font-size:14px;color:var(--ink);font-weight:600;background:var(--amber-soft);
+  border:1px solid var(--amber);border-radius:12px;padding:14px}
+.gm-tap{position:relative;outline:3px solid #e9a13b;outline-offset:3px;animation:gmTap 1.6s ease-in-out infinite}
+@keyframes gmTap{0%,100%{outline-color:rgba(233,161,59,.95)}50%{outline-color:rgba(233,161,59,.25)}}
+.gm-cursor{position:absolute;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  border:2.5px solid #e9a13b;background:rgba(233,161,59,.22);pointer-events:none;
+  transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
+.gm-cursor::after{content:"";position:absolute;inset:0;margin:auto;width:7px;height:7px;border-radius:50%;background:#e9a13b}
+.gm-cursor.show{opacity:1;animation:gmPulse 1.6s ease-in-out infinite}
+@keyframes gmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.guide-caption{padding:18px 24px 4px;text-align:center;font-family:"Changa","IBM Plex Sans Arabic",sans-serif;
+  font-size:clamp(18px,2.6vw,23px);font-weight:700;line-height:1.55;min-height:3.2em;
+  display:flex;align-items:center;justify-content:center}
+.guide-controls{display:flex;align-items:center;gap:14px;padding:10px 20px 6px}
+.guide-ctl{flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);
+  background:var(--clay);color:#fff;display:grid;place-items:center;box-shadow:3px 3px 0 var(--sand)}
+.guide-ctl svg{width:22px;height:22px;fill:currentColor}
+.guide-ctl.ghost{background:var(--surface);color:var(--ink)}
+.guide-ctl.ghost svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.guide-progress{flex:1;height:12px;border-radius:99px;background:var(--surface-2);cursor:pointer;position:relative}
+.guide-progress i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--clay),#e9a13b)}
+[dir="rtl"] .guide-progress i{background:linear-gradient(-90deg,var(--clay),#e9a13b)}
+.guide-dots{display:flex;justify-content:center;gap:8px;padding:8px 20px 20px;flex-wrap:wrap}
+.guide-dot{width:34px;height:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--muted);font-weight:800;font-size:13.5px;display:grid;place-items:center;padding:0}
+.guide-dot.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.guide-dot.done{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
+@media (max-width:640px){
+  .guide-p-head .badge{display:none}
+  .guide-p-head h3{font-size:17.5px}
+  .guide-modal{padding:10px}
+  .guide-stage{margin:0 12px;padding:12px}
+  .gm-scene{min-height:320px;padding:16px 14px}
+  .gm-layout{flex-direction:column}
+  .gm-nav{flex:none;grid-template-columns:1fr 1fr}
+  .gm-tiles{grid-template-columns:repeat(2,1fr)}
+  .guide-caption{padding-inline:14px}
+  .guide-controls{padding-inline:14px}
+}
 </style>
 </head>
 <body>
@@ -1933,6 +2119,37 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
       </div>
     </div>
 
+
+    <section class="card guide-card" id="guide-section" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <span class="guide-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></span>
+        <h3 id="guide-title">شرح الاستخدام</h3>
+        <span class="badge amber">فيديوهات صامتة</span>
+      </div>
+      <div class="guide-grid">
+        <button type="button" class="guide-btn" data-guide="register">
+          <span class="guide-thumb gt-1" aria-hidden="true">
+            <span class="gm-mini"><i class="on"></i><i></i><i class="short"></i></span>
+            <span class="guide-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </span>
+          <span class="guide-meta"><b>التسجيل</b><span class="guide-steps">8 خطوات</span></span>
+        </button>
+        <button type="button" class="guide-btn" data-guide="sources">
+          <span class="guide-thumb gt-2" aria-hidden="true">
+            <span class="gm-mini"><i></i><i class="on"></i><i class="short"></i></span>
+            <span class="guide-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </span>
+          <span class="guide-meta"><b>أنواع مصادر البيانات وكيفية رفعها</b><span class="guide-steps">6 خطوات</span></span>
+        </button>
+        <button type="button" class="guide-btn" data-guide="publish">
+          <span class="guide-thumb gt-3" aria-hidden="true">
+            <span class="gm-mini"><i class="short"></i><i></i><i class="on"></i></span>
+            <span class="guide-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </span>
+          <span class="guide-meta"><b>تصدير الوكيل ونشره بالوسائل المختلفة</b><span class="guide-steps">6 خطوات</span></span>
+        </button>
+      </div>
+    </section>
 
     <section class="card clients-card" id="clients-section" aria-labelledby="clients-title">
       <div class="clients-head">
@@ -3154,6 +3371,31 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <button type="button" class="btn btn-ghost" id="member-login-close">إغلاق</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="guide-modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-p-title">
+  <div class="guide-player">
+    <div class="guide-p-head">
+      <span class="guide-ic" aria-hidden="true" style="width:44px;height:44px"><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></span>
+      <h3 id="guide-p-title">شرح الاستخدام</h3>
+      <span class="badge amber">فيديوهات صامتة</span>
+      <button type="button" class="guide-close" id="guide-close" aria-label="إغلاق"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="guide-stage" id="guide-stage">
+      <div class="gm-window">
+        <div class="gm-bar" aria-hidden="true"><i></i><i></i><i></i><span class="gm-url" dir="ltr" data-no-i18n>MICO</span></div>
+        <div class="gm-scene" id="guide-scene"></div>
+      </div>
+      <div class="gm-cursor" id="guide-cursor" aria-hidden="true"></div>
+    </div>
+    <p class="guide-caption" id="guide-caption" role="status"></p>
+    <div class="guide-controls">
+      <button type="button" class="guide-ctl" id="guide-play" aria-label="تشغيل"></button>
+      <div class="guide-progress" id="guide-progress" role="progressbar" aria-label="شرح الاستخدام"><i id="guide-progress-fill"></i></div>
+      <button type="button" class="guide-ctl ghost" id="guide-replay" aria-label="إعادة التشغيل"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></button>
+    </div>
+    <div class="guide-dots" id="guide-dots"></div>
   </div>
 </div>
 
@@ -8651,6 +8893,246 @@ if(sbSession&&window.location.hash.indexOf("access_token=")===-1){
 syncPublish();
 
 
+
+/* ===== شرح الاستخدام: silent tutorial videos — fixed scenes for every language,
+   only titles/captions/labels follow the selected platform language ===== */
+(function(){
+  var IC={
+    home:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+    spark:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/></svg>',
+    user:'<svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2.5 21c1.3-3.4 4-5.2 7.5-5.2 1.2 0 2.3.2 3.3.6"/><path d="M18.5 15v6M15.5 18h6"/></svg>',
+    building:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>',
+    book:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+    qr:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>',
+    globe:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
+    mail:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    phone:'<svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>',
+    lock:'<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    image:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>',
+    file:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 2.5h8L19 8v13.5H6z"/><path d="M13.5 2.5V8H19"/></svg>',
+    table:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16M15.5 4v16"/></svg>',
+    present:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8.5 21l3.5-2 3.5 2"/></svg>',
+    video:'<svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3"/></svg>',
+    link:'<svg class="ic" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+    upload:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M6.5 9.5L12 4l5.5 5.5"/><path d="M4 20h16"/></svg>',
+    download:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 4v12M6.5 11L12 16.5 17.5 11"/><path d="M4 20h16"/></svg>',
+    check:'<svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
+    gift:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>',
+    chat:'<svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+    copy:'<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    chev:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+  function nav(active){
+    var items=[["home","اللوحة الأم"],["spark","خصائص المنصة"],["user","التسجيل كعضو"],
+               ["book","قاعدة المعرفة"],["qr","نشر الوكيل"]];
+    var h='<div class="gm-layout"><div class="gm-nav">';
+    items.forEach(function(it){
+      h+='<span class="'+(it[1]===active?"on gm-tap":"")+'">'+IC[it[0]]+it[1]+"</span>";
+    });
+    return h+'</div><div class="gm-content"><div class="gm-hero-line"></div>'+
+      '<div class="gm-line w75"></div><div class="gm-line w60"></div><div class="gm-line w45"></div></div></div>';
+  }
+  function field(label,icon,value,attrs){
+    return '<div class="gm-field"><span>'+label+'</span><div class="gm-input">'+icon+
+      '<span class="grow" '+(attrs||"")+">"+value+"</span></div></div>";
+  }
+  var QR_SVG='<svg class="gm-qr" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/>'+
+    '<g fill="#12262b"><rect x="4" y="4" width="26" height="26" rx="3"/><rect x="70" y="4" width="26" height="26" rx="3"/>'+
+    '<rect x="4" y="70" width="26" height="26" rx="3"/></g><g fill="#fff"><rect x="10" y="10" width="14" height="14" rx="2"/>'+
+    '<rect x="76" y="10" width="14" height="14" rx="2"/><rect x="10" y="76" width="14" height="14" rx="2"/></g>'+
+    '<g fill="#0e7c6b"><rect x="14" y="14" width="6" height="6"/><rect x="80" y="14" width="6" height="6"/>'+
+    '<rect x="14" y="80" width="6" height="6"/></g><g fill="#12262b">'+
+    '<rect x="40" y="6" width="7" height="7"/><rect x="54" y="12" width="7" height="7"/><rect x="40" y="20" width="7" height="7"/>'+
+    '<rect x="6" y="40" width="7" height="7"/><rect x="20" y="48" width="7" height="7"/><rect x="38" y="38" width="10" height="10"/>'+
+    '<rect x="56" y="42" width="7" height="7"/><rect x="72" y="38" width="7" height="7"/><rect x="86" y="48" width="7" height="7"/>'+
+    '<rect x="42" y="58" width="7" height="7"/><rect x="60" y="62" width="7" height="7"/><rect x="78" y="66" width="10" height="10"/>'+
+    '<rect x="40" y="78" width="7" height="7"/><rect x="54" y="86" width="7" height="7"/><rect x="70" y="84" width="7" height="7"/>'+
+    '<rect x="86" y="78" width="7" height="7"/></g></svg>';
+  function phone(creditBig){
+    return '<div class="gm-phone"><div class="ph-head"><span class="ph-av" dir="ltr" data-no-i18n>M</span>'+
+      '<span><b>وكيلك الذكي</b><span><i class="dot"></i>نشط الآن</span></span></div>'+
+      '<div class="gm-bubble">اسألني عن خدماتنا…</div>'+
+      '<span class="gm-btn wa">'+IC.chat+'تواصل عبر واتساب</span>'+
+      '<p class="gm-credit'+(creditBig?" big gm-tap":"")+'">تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا</p></div>';
+  }
+  var VIDEOS={
+    register:{title:"التسجيل",scenes:[
+      {cap:"افتح «التسجيل كعضو» من اللوحة الأم",html:nav("التسجيل كعضو")},
+      {cap:"اختر نوع العضو واسمك ودولتك",html:'<h4>التسجيل كعضو</h4>'+
+        '<div class="gm-opts"><span class="gm-opt">'+IC.user+'شخص</span>'+
+        '<span class="gm-opt on gm-tap">'+IC.building+'مؤسسة</span></div>'+
+        field("الاسم",IC.user,"—",'data-no-i18n')+
+        '<div class="gm-field"><span>الدولة</span><div class="gm-input">'+IC.globe+
+        '<span class="grow">اختر دولتك</span>'+IC.chev+"</div></div>"},
+      {cap:"أدخل البريد الإلكتروني ورقم الجوال",html:'<h4>التسجيل كعضو</h4>'+
+        field("البريد الإلكتروني",IC.mail,"you@company.com",'dir="ltr" data-no-i18n')+
+        field("رقم الجوال مع رمز الدولة",IC.phone,"+973 •••• ••••",'dir="ltr" data-no-i18n')+
+        field("كلمة المرور",IC.lock,"••••••••",'dir="ltr" data-no-i18n')},
+      {cap:"سمِّ وكيلك وارفع أي صورة لوجو",html:'<h4>إعداد الوكيل</h4>'+
+        field("اسم الوكيل",IC.chat,"وكيلك الذكي")+
+        '<div class="gm-drop gm-tap">'+IC.image+'<b>لوجو الوكيل</b>'+
+        '<span class="gm-badge">أي صورة بأي أبعاد</span></div>'},
+      {cap:"حدّد اللغات المسموح بها ولغة التشغيل الافتراضية",html:'<h4>اللغات المسموح بها</h4>'+
+        '<div class="gm-chips" data-no-i18n>'+
+        '<span class="gm-chip on">English ✓</span><span class="gm-chip on">Français ✓</span>'+
+        '<span class="gm-chip">中文</span><span class="gm-chip">Русский</span>'+
+        '<span class="gm-chip">हिन्दी</span><span class="gm-chip">Español</span>'+
+        '<span class="gm-chip on gm-tap">العربية <span class="star">★</span></span></div>'+
+        '<p style="margin-top:16px;font-weight:700">★ لغة التشغيل الافتراضية</p>'},
+      {cap:"اربط رقم واتساب للتواصل المباشر",html:'<h4>إعدادات واتساب</h4>'+
+        field("رقم واتساب",IC.phone,"+973 •••• ••••",'dir="ltr" data-no-i18n')+
+        '<span class="gm-btn wa gm-tap">'+IC.chat+'تواصل عبر واتساب</span>'},
+      {cap:"وافق على الشروط والأحكام",html:'<h4>الشروط والأحكام</h4>'+
+        '<div class="gm-content" style="margin-bottom:18px"><div class="gm-line"></div>'+
+        '<div class="gm-line w75"></div><div class="gm-line"></div><div class="gm-line w60"></div></div>'+
+        '<span class="gm-btn teal gm-tap">'+IC.check+'أوافق على الشروط والأحكام</span>'},
+      {cap:"أطلق وكيلك — أسبوع مجاني دون بطاقة دفع",html:'<div class="gm-center">'+
+        '<span class="gm-big-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>'+
+        '<h4 style="margin:0">تم إطلاق وكيلك</h4>'+
+        '<span class="gm-badge">'+IC.gift+'أسبوع مجاني — دون بطاقة دفع</span></div>'}
+    ]},
+    sources:{title:"أنواع مصادر البيانات وكيفية رفعها",scenes:[
+      {cap:"افتح «قاعدة المعرفة» من مساحة العضو",html:nav("قاعدة المعرفة")},
+      {cap:"ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط",html:'<h4>قاعدة المعرفة</h4>'+
+        '<div class="gm-tiles">'+
+        '<span class="gm-tile">'+IC.file+'ملفات وبيانات</span>'+
+        '<span class="gm-tile">'+IC.table+'إكسل</span>'+
+        '<span class="gm-tile">'+IC.present+'بوربوينت</span>'+
+        '<span class="gm-tile">'+IC.image+'صور</span>'+
+        '<span class="gm-tile">'+IC.video+'فيديوهات</span>'+
+        '<span class="gm-tile">'+IC.link+'روابط فيديو وويب</span></div>'},
+      {cap:"اختر ملفاتك أو اسحبها وأفلتها هنا",html:'<h4>قاعدة المعرفة</h4>'+
+        '<div class="gm-drop">'+IC.upload+'<b>اسحب ملفاتك هنا</b>'+
+        '<span class="gm-btn gm-tap">'+IC.upload+'اختيار الملفات</span></div>'+
+        '<div class="gm-chips" style="margin-top:14px" data-no-i18n>'+
+        '<span class="gm-chip file">PDF</span><span class="gm-chip file">XLSX</span>'+
+        '<span class="gm-chip file">PPTX</span><span class="gm-chip file">MP4</span></div>'},
+      {cap:"أو الصق رابط فيديو أو رابط ويب",html:'<h4>قاعدة المعرفة</h4>'+
+        field("رابط فيديو أو ويب",IC.link,"https://…",'dir="ltr" data-no-i18n')+
+        '<span class="gm-btn teal gm-tap">'+IC.link+'إضافة الرابط</span>'},
+      {cap:"تُرفع المصادر وتُحفظ في حسابك",html:'<h4>قاعدة معرفة وكيلك</h4>'+
+        ["ملفات وبيانات","إكسل","صور"].map(function(t){
+          return '<div class="gm-up"><div class="row">'+t+
+            '<span class="ok">'+IC.check+'محفوظ في حسابك</span></div>'+
+            '<div class="gm-track"><i></i></div></div>';
+        }).join("")},
+      {cap:"يجيب وكيلك من مصادرك أنت",html:'<h4>قاعدة معرفة وكيلك</h4>'+
+        '<div class="gm-list"><span>'+IC.check+'ملفات وبيانات</span>'+
+        '<span>'+IC.check+'إكسل</span><span>'+IC.check+'روابط فيديو وويب</span></div>'+
+        '<div class="gm-bubble">اسألني عن خدماتنا…</div>'}
+    ]},
+    publish:{title:"تصدير الوكيل ونشره بالوسائل المختلفة",scenes:[
+      {cap:"افتح «نشر الوكيل» من مساحة العضو",html:nav("نشر الوكيل")},
+      {cap:"انسخ رابط وكيلك الجاهز للنشر",html:'<h4>نشر الوكيل</h4>'+
+        '<div class="gm-field"><span>رابط الوكيل</span><div class="gm-linkrow">'+
+        '<span class="gm-link">'+IC.link+'<span dir="ltr" data-no-i18n>#/a/agent</span></span>'+
+        '<span class="gm-btn gm-tap">'+IC.copy+'نسخ الرابط</span></div></div>'+
+        '<span class="gm-copied">'+IC.check+'تم النسخ</span>'},
+      {cap:"حمّل رمز QR وشاركه في أي مكان",html:'<div class="gm-center">'+QR_SVG+
+        '<span class="gm-btn teal gm-tap">'+IC.download+'تحميل QR</span></div>'},
+      {cap:"شارك وكيلك عبر واتساب بضغطة واحدة",html:'<h4>نشر الوكيل</h4>'+
+        '<div class="gm-bubble" style="margin-bottom:18px">وكيلك الذكي — اسألني عن خدماتنا…</div>'+
+        '<span class="gm-btn wa gm-tap">'+IC.chat+'مشاركة عبر واتساب</span>'},
+      {cap:"يفتح الرابط شاشة وكيلك وبياناته فقط",html:phone(false)},
+      {cap:"وفي الأسفل عبارة MICO بخط صغير",html:phone(true)}
+    ]}
+  };
+  var SCENE_MS=3800;
+  var modal=$("#guide-modal"),stage=$("#guide-stage"),sceneEl=$("#guide-scene"),
+      capEl=$("#guide-caption"),titleEl=$("#guide-p-title"),playBtn=$("#guide-play"),
+      fill=$("#guide-progress-fill"),dotsEl=$("#guide-dots"),cursor=$("#guide-cursor");
+  var cur=null,idx=0,playing=false,elapsed=0,lastT=0,raf=0,lastFocus=null;
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  var PAUSE='<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  function scenes(){return VIDEOS[cur].scenes}
+  function placeCursor(){
+    var tap=sceneEl.querySelector(".gm-tap");
+    if(!tap){cursor.classList.remove("show");return}
+    var sr=stage.getBoundingClientRect(),tr=tap.getBoundingClientRect();
+    cursor.style.left=(tr.left-sr.left+tr.width/2)+"px";
+    cursor.style.top=(tr.top-sr.top+tr.height/2)+"px";
+    cursor.classList.add("show");
+  }
+  function render(){
+    var sc=scenes()[idx];
+    sceneEl.innerHTML=sc.html;
+    capEl.textContent=sc.cap;
+    Array.prototype.forEach.call(dotsEl.children,function(d,i){
+      d.className="guide-dot"+(i===idx?" on":i<idx?" done":"");
+    });
+    requestAnimationFrame(placeCursor);
+    setTimeout(placeCursor,80);
+    drawProgress();
+  }
+  function drawProgress(){
+    var total=scenes().length;
+    fill.style.width=((idx+Math.min(elapsed/SCENE_MS,1))/total*100)+"%";
+  }
+  function setPlayUI(){
+    playBtn.innerHTML=playing?PAUSE:PLAY;
+    playBtn.setAttribute("aria-label",playing?"إيقاف مؤقت":"تشغيل");
+  }
+  function tick(t){
+    if(!playing)return;
+    if(lastT)elapsed+=t-lastT;
+    lastT=t;
+    if(elapsed>=SCENE_MS){
+      if(idx<scenes().length-1){idx++;elapsed=0;render()}
+      else{elapsed=SCENE_MS;playing=false;setPlayUI();drawProgress();return}
+    }
+    drawProgress();
+    raf=requestAnimationFrame(tick);
+  }
+  function play(){
+    if(idx===scenes().length-1&&elapsed>=SCENE_MS){idx=0;elapsed=0;render()}
+    playing=true;lastT=0;setPlayUI();
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+  }
+  function pause(){playing=false;setPlayUI();cancelAnimationFrame(raf)}
+  function open(key,btn){
+    cur=key;idx=0;elapsed=0;lastFocus=btn||null;
+    titleEl.textContent=VIDEOS[key].title;
+    dotsEl.innerHTML=scenes().map(function(_,i){
+      return '<button type="button" class="guide-dot" data-i="'+i+'" aria-label="الخطوة">'+(i+1)+"</button>";
+    }).join("");
+    Array.prototype.forEach.call(dotsEl.children,function(d){
+      d.addEventListener("click",function(){idx=+d.getAttribute("data-i");elapsed=0;render();
+        if(playing){lastT=0}});
+    });
+    modal.classList.add("open");
+    document.body.style.overflow="hidden";
+    render();
+    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduced){pause()}else{play()}
+    $("#guide-close").focus();
+  }
+  function close(){
+    pause();modal.classList.remove("open");
+    document.body.style.overflow="";
+    if(lastFocus)lastFocus.focus();
+  }
+  $$("[data-guide]").forEach(function(b){
+    b.addEventListener("click",function(){open(b.getAttribute("data-guide"),b)});
+  });
+  playBtn.addEventListener("click",function(){playing?pause():play()});
+  $("#guide-replay").addEventListener("click",function(){idx=0;elapsed=0;render();play()});
+  $("#guide-close").addEventListener("click",close);
+  modal.addEventListener("click",function(e){if(e.target===modal)close()});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&modal.classList.contains("open"))close();
+  });
+  $("#guide-progress").addEventListener("click",function(e){
+    var r=this.getBoundingClientRect();
+    var ratio=(e.clientX-r.left)/r.width;
+    if(document.documentElement.dir==="rtl")ratio=1-ratio;
+    ratio=Math.max(0,Math.min(.999,ratio));
+    var pos=ratio*scenes().length;
+    idx=Math.floor(pos);elapsed=(pos-idx)*SCENE_MS;
+    render();if(playing)lastT=0;
+  });
+  window.addEventListener("resize",function(){if(modal.classList.contains("open"))placeCursor()});
+})();
+
 /* ===== global localization: 7 languages, exact order ===== */
 var UI_CODES=["en","fr","zh","ru","hi","es","ar"];
 var UI_LOCALES={en:"en-US",fr:"fr-FR",zh:"zh-CN",ru:"ru-RU",hi:"hi-IN",es:"es-ES",ar:"ar"};
@@ -8844,6 +9326,19 @@ Object.assign(I18N.zh,{"يظهر اسم الوكيل وصورته تلقائيً
 Object.assign(I18N.ru,{"يظهر اسم الوكيل وصورته تلقائيًا في قسم عملاء المنصة حسب دولة العضو عند إتمام التسجيل ونشر الوكيل. يقر العضو بحقه في استخدام الاسم والصورة المعروضين.": "Имя и фото агента автоматически появляются в клиентах платформы по стране участника после завершения регистрации и публикации агента. Участник подтверждает право использовать отображаемые имя и фото.", "يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "Ссылка автоматически создаётся на официальном адресе MICO mindcodecom.github.io/Mico и напрямую открывает страницу и чат вашего агента; QR-код создаётся локально в браузере.", "من قسم «نشر الوكيل» في مساحة العضو: رابط نشر جاهز يفتح صفحة وكيلك ومحادثته مباشرة على عنوان MICO الرسمي mindcodecom.github.io/Mico مع زر نسخ، ورمز QR يُولَّد محليًا في متصفحك مع زر تحميل صورة PNG عالية الدقة جاهزة للطباعة، ومشاركة عبر واتساب. ويمكنك إيقاف النشر العام أو إنشاء رابط جديد من القسم نفسه.": "В разделе «Публикация агента» в области участника: готовая ссылка публикации, открывающая страницу и чат вашего агента напрямую на официальном адресе MICO mindcodecom.github.io/Mico, с кнопкой копирования; QR-код, создаваемый локально в браузере, с загрузкой PNG высокого разрешения для печати; и обмен через WhatsApp. В том же разделе можно остановить публичную публикацию или создать новую ссылку."});
 Object.assign(I18N.hi,{"يظهر اسم الوكيل وصورته تلقائيًا في قسم عملاء المنصة حسب دولة العضو عند إتمام التسجيل ونشر الوكيل. يقر العضو بحقه في استخدام الاسم والصورة المعروضين.": "पंजीकरण पूरा होने और एजेंट प्रकाशित होने पर एजेंट का नाम और फ़ोटो सदस्य के देश के अनुसार प्लेटफ़ॉर्म ग्राहकों में स्वतः दिखाई देते हैं। सदस्य प्रदर्शित नाम और फ़ोटो उपयोग करने के अपने अधिकार की पुष्टि करता है।", "يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "लिंक स्वतः आधिकारिक MICO पते mindcodecom.github.io/Mico पर बनता है और आपके एजेंट का पेज व चैट सीधे खोलता है; QR कोड आपके ब्राउज़र में स्थानीय रूप से बनता है।", "من قسم «نشر الوكيل» في مساحة العضو: رابط نشر جاهز يفتح صفحة وكيلك ومحادثته مباشرة على عنوان MICO الرسمي mindcodecom.github.io/Mico مع زر نسخ، ورمز QR يُولَّد محليًا في متصفحك مع زر تحميل صورة PNG عالية الدقة جاهزة للطباعة، ومشاركة عبر واتساب. ويمكنك إيقاف النشر العام أو إنشاء رابط جديد من القسم نفسه.": "सदस्य क्षेत्र के «एजेंट प्रकाशित करें» में: तैयार प्रकाशन लिंक जो आधिकारिक MICO पते mindcodecom.github.io/Mico पर आपके एजेंट का पेज और चैट सीधे खोलता है, कॉपी बटन के साथ; ब्राउज़र में स्थानीय रूप से बना QR कोड प्रिंट-तैयार उच्च-रिज़ॉल्यूशन PNG डाउनलोड के साथ; और WhatsApp साझाकरण। आप उसी अनुभाग से सार्वजनिक प्रकाशन रोक सकते हैं या नया लिंक बना सकते हैं।"});
 Object.assign(I18N.es,{"يظهر اسم الوكيل وصورته تلقائيًا في قسم عملاء المنصة حسب دولة العضو عند إتمام التسجيل ونشر الوكيل. يقر العضو بحقه في استخدام الاسم والصورة المعروضين.": "El nombre y la foto del agente aparecen automáticamente en los clientes de la plataforma según el país del miembro al completar el registro y publicar el agente. El miembro confirma su derecho a usar el nombre y la foto mostrados.", "يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "El enlace se crea automáticamente en la dirección oficial de MICO mindcodecom.github.io/Mico y abre directamente la página y el chat de tu agente; el código QR se genera localmente en tu navegador.", "من قسم «نشر الوكيل» في مساحة العضو: رابط نشر جاهز يفتح صفحة وكيلك ومحادثته مباشرة على عنوان MICO الرسمي mindcodecom.github.io/Mico مع زر نسخ، ورمز QR يُولَّد محليًا في متصفحك مع زر تحميل صورة PNG عالية الدقة جاهزة للطباعة، ومشاركة عبر واتساب. ويمكنك إيقاف النشر العام أو إنشاء رابط جديد من القسم نفسه.": "En «Publicar agente» del área del miembro: un enlace de publicación listo que abre directamente la página y el chat de tu agente en la dirección oficial de MICO mindcodecom.github.io/Mico con botón de copia, un código QR generado localmente en tu navegador con descarga PNG de alta resolución lista para imprimir, y uso compartido por WhatsApp. Puedes detener la publicación pública o crear un nuevo enlace desde la misma sección."});
+/* شرح الاستخدام: silent tutorial videos — all platform languages */
+Object.assign(I18N.en,{"شرح الاستخدام": "How to use", "فيديوهات صامتة": "Silent videos", "التسجيل": "Registration", "أنواع مصادر البيانات وكيفية رفعها": "Data source types and how to upload them", "تصدير الوكيل ونشره بالوسائل المختلفة": "Exporting and publishing your agent in different ways", "خطوات": "steps", "تشغيل الفيديو": "Play video", "تشغيل": "Play", "إيقاف مؤقت": "Pause", "إعادة التشغيل": "Replay", "الخطوة": "Step", "افتح «التسجيل كعضو» من اللوحة الأم": "Open “Register as a member” from the main board", "اختر نوع العضو واسمك ودولتك": "Choose the member type, your name and your country", "أدخل البريد الإلكتروني ورقم الجوال": "Enter your email and mobile number", "سمِّ وكيلك وارفع أي صورة لوجو": "Name your agent and upload any logo image", "حدّد اللغات المسموح بها ولغة التشغيل الافتراضية": "Set the allowed languages and the default operating language", "اربط رقم واتساب للتواصل المباشر": "Link your WhatsApp number for direct contact", "وافق على الشروط والأحكام": "Agree to the terms and conditions", "أطلق وكيلك — أسبوع مجاني دون بطاقة دفع": "Launch your agent — a free week with no payment card", "افتح «قاعدة المعرفة» من مساحة العضو": "Open “Knowledge base” from the member space", "ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط": "Six types: files, Excel, PowerPoint, images, videos and links", "اختر ملفاتك أو اسحبها وأفلتها هنا": "Choose your files or drag and drop them here", "أو الصق رابط فيديو أو رابط ويب": "Or paste a video link or a web link", "تُرفع المصادر وتُحفظ في حسابك": "Sources are uploaded and saved in your account", "يجيب وكيلك من مصادرك أنت": "Your agent answers from your own sources", "افتح «نشر الوكيل» من مساحة العضو": "Open “Publish agent” from the member space", "انسخ رابط وكيلك الجاهز للنشر": "Copy your agent link, ready to publish", "حمّل رمز QR وشاركه في أي مكان": "Download the QR code and share it anywhere", "شارك وكيلك عبر واتساب بضغطة واحدة": "Share your agent on WhatsApp with one tap", "يفتح الرابط شاشة وكيلك وبياناته فقط": "The link opens only your agent screen and its data", "وفي الأسفل عبارة MICO بخط صغير": "And at the bottom, the MICO line in small print", "اللوحة الأم": "Main board", "خصائص المنصة": "Platform features", "التسجيل كعضو": "Register as a member", "قاعدة المعرفة": "Knowledge base", "نشر الوكيل": "Publish agent", "شخص": "Person", "مؤسسة": "Institution", "الاسم": "Name", "الدولة": "Country", "اختر دولتك": "Choose your country", "البريد الإلكتروني": "Email", "رقم الجوال مع رمز الدولة": "Mobile number with country code", "كلمة المرور": "Password", "إعداد الوكيل": "Agent setup", "اسم الوكيل": "Agent name", "وكيلك الذكي": "Your smart agent", "لوجو الوكيل": "Agent logo", "أي صورة بأي أبعاد": "Any image, any dimensions", "اللغات المسموح بها": "Allowed languages", "لغة التشغيل الافتراضية": "Default operating language", "إعدادات واتساب": "WhatsApp settings", "رقم واتساب": "WhatsApp number", "تواصل عبر واتساب": "Chat on WhatsApp", "الشروط والأحكام": "Terms and conditions", "أوافق على الشروط والأحكام": "I agree to the terms and conditions", "تم إطلاق وكيلك": "Your agent is launched", "أسبوع مجاني — دون بطاقة دفع": "Free week — no payment card", "ملفات وبيانات": "Files and data", "إكسل": "Excel", "بوربوينت": "PowerPoint", "صور": "Images", "فيديوهات": "Videos", "روابط فيديو وويب": "Video and web links", "اسحب ملفاتك هنا": "Drag your files here", "اختيار الملفات": "Choose files", "رابط فيديو أو ويب": "Video or web link", "إضافة الرابط": "Add link", "قاعدة معرفة وكيلك": "Your agent knowledge base", "محفوظ في حسابك": "Saved in your account", "اسألني عن خدماتنا…": "Ask me about our services…", "رابط الوكيل": "Agent link", "نسخ الرابط": "Copy link", "تم النسخ": "Copied", "تحميل QR": "Download QR", "مشاركة عبر واتساب": "Share on WhatsApp", "نشط الآن": "Online now"});
+Object.assign(I18N.fr,{"شرح الاستخدام": "Mode d'emploi", "فيديوهات صامتة": "Vidéos sans son", "التسجيل": "Inscription", "أنواع مصادر البيانات وكيفية رفعها": "Types de sources de données et leur téléversement", "تصدير الوكيل ونشره بالوسائل المختلفة": "Exporter et publier votre agent de différentes manières", "خطوات": "étapes", "تشغيل الفيديو": "Lire la vidéo", "تشغيل": "Lire", "إيقاف مؤقت": "Pause", "إعادة التشغيل": "Recommencer", "الخطوة": "Étape", "افتح «التسجيل كعضو» من اللوحة الأم": "Ouvrez « S'inscrire comme membre » depuis le tableau principal", "اختر نوع العضو واسمك ودولتك": "Choisissez le type de membre, votre nom et votre pays", "أدخل البريد الإلكتروني ورقم الجوال": "Saisissez votre e-mail et votre numéro de mobile", "سمِّ وكيلك وارفع أي صورة لوجو": "Nommez votre agent et téléversez n'importe quelle image de logo", "حدّد اللغات المسموح بها ولغة التشغيل الافتراضية": "Définissez les langues autorisées et la langue de fonctionnement par défaut", "اربط رقم واتساب للتواصل المباشر": "Liez votre numéro WhatsApp pour un contact direct", "وافق على الشروط والأحكام": "Acceptez les conditions générales", "أطلق وكيلك — أسبوع مجاني دون بطاقة دفع": "Lancez votre agent — une semaine gratuite sans carte de paiement", "افتح «قاعدة المعرفة» من مساحة العضو": "Ouvrez « Base de connaissances » depuis l'espace membre", "ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط": "Six types : fichiers, Excel, PowerPoint, images, vidéos et liens", "اختر ملفاتك أو اسحبها وأفلتها هنا": "Choisissez vos fichiers ou glissez-déposez-les ici", "أو الصق رابط فيديو أو رابط ويب": "Ou collez un lien vidéo ou un lien web", "تُرفع المصادر وتُحفظ في حسابك": "Les sources sont téléversées et enregistrées dans votre compte", "يجيب وكيلك من مصادرك أنت": "Votre agent répond à partir de vos propres sources", "افتح «نشر الوكيل» من مساحة العضو": "Ouvrez « Publier l'agent » depuis l'espace membre", "انسخ رابط وكيلك الجاهز للنشر": "Copiez le lien de votre agent, prêt à publier", "حمّل رمز QR وشاركه في أي مكان": "Téléchargez le code QR et partagez-le partout", "شارك وكيلك عبر واتساب بضغطة واحدة": "Partagez votre agent sur WhatsApp en un toucher", "يفتح الرابط شاشة وكيلك وبياناته فقط": "Le lien ouvre uniquement l'écran de votre agent et ses données", "وفي الأسفل عبارة MICO بخط صغير": "Et en bas, la mention MICO en petits caractères", "اللوحة الأم": "Tableau principal", "خصائص المنصة": "Fonctionnalités de la plateforme", "التسجيل كعضو": "S'inscrire comme membre", "قاعدة المعرفة": "Base de connaissances", "نشر الوكيل": "Publier l'agent", "شخص": "Personne", "مؤسسة": "Organisation", "الاسم": "Nom", "الدولة": "Pays", "اختر دولتك": "Choisissez votre pays", "البريد الإلكتروني": "E-mail", "رقم الجوال مع رمز الدولة": "Numéro de mobile avec indicatif du pays", "كلمة المرور": "Mot de passe", "إعداد الوكيل": "Configuration de l'agent", "اسم الوكيل": "Nom de l'agent", "وكيلك الذكي": "Votre agent intelligent", "لوجو الوكيل": "Logo de l'agent", "أي صورة بأي أبعاد": "Toute image, toutes dimensions", "اللغات المسموح بها": "Langues autorisées", "لغة التشغيل الافتراضية": "Langue de fonctionnement par défaut", "إعدادات واتساب": "Paramètres WhatsApp", "رقم واتساب": "Numéro WhatsApp", "تواصل عبر واتساب": "Discuter sur WhatsApp", "الشروط والأحكام": "Conditions générales", "أوافق على الشروط والأحكام": "J'accepte les conditions générales", "تم إطلاق وكيلك": "Votre agent est lancé", "أسبوع مجاني — دون بطاقة دفع": "Semaine gratuite — sans carte de paiement", "ملفات وبيانات": "Fichiers et données", "إكسل": "Excel", "بوربوينت": "PowerPoint", "صور": "Images", "فيديوهات": "Vidéos", "روابط فيديو وويب": "Liens vidéo et web", "اسحب ملفاتك هنا": "Glissez vos fichiers ici", "اختيار الملفات": "Choisir les fichiers", "رابط فيديو أو ويب": "Lien vidéo ou web", "إضافة الرابط": "Ajouter le lien", "قاعدة معرفة وكيلك": "Base de connaissances de votre agent", "محفوظ في حسابك": "Enregistré dans votre compte", "اسألني عن خدماتنا…": "Posez-moi vos questions sur nos services…", "رابط الوكيل": "Lien de l'agent", "نسخ الرابط": "Copier le lien", "تم النسخ": "Copié", "تحميل QR": "Télécharger le QR", "مشاركة عبر واتساب": "Partager sur WhatsApp", "نشط الآن": "En ligne"});
+Object.assign(I18N.zh,{"شرح الاستخدام": "使用说明", "فيديوهات صامتة": "静音视频", "التسجيل": "注册", "أنواع مصادر البيانات وكيفية رفعها": "数据来源类型及上传方法", "تصدير الوكيل ونشره بالوسائل المختلفة": "以不同方式导出和发布智能体", "خطوات": "步", "تشغيل الفيديو": "播放视频", "تشغيل": "播放", "إيقاف مؤقت": "暂停", "إعادة التشغيل": "重新播放", "الخطوة": "步骤", "افتح «التسجيل كعضو» من اللوحة الأم": "从主面板打开“注册为会员”", "اختر نوع العضو واسمك ودولتك": "选择会员类型、您的姓名和国家", "أدخل البريد الإلكتروني ورقم الجوال": "输入您的电子邮箱和手机号码", "سمِّ وكيلك وارفع أي صورة لوجو": "为智能体命名并上传任意标志图片", "حدّد اللغات المسموح بها ولغة التشغيل الافتراضية": "设置允许的语言和默认运行语言", "اربط رقم واتساب للتواصل المباشر": "关联您的 WhatsApp 号码以便直接联系", "وافق على الشروط والأحكام": "同意条款与条件", "أطلق وكيلك — أسبوع مجاني دون بطاقة دفع": "启动您的智能体 — 免费一周，无需付款卡", "افتح «قاعدة المعرفة» من مساحة العضو": "从会员空间打开“知识库”", "ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط": "六种类型：文件、Excel、PowerPoint、图片、视频和链接", "اختر ملفاتك أو اسحبها وأفلتها هنا": "选择您的文件，或将其拖放到此处", "أو الصق رابط فيديو أو رابط ويب": "或粘贴视频链接或网页链接", "تُرفع المصادر وتُحفظ في حسابك": "来源将被上传并保存在您的账户中", "يجيب وكيلك من مصادرك أنت": "您的智能体根据您自己的来源作答", "افتح «نشر الوكيل» من مساحة العضو": "从会员空间打开“发布智能体”", "انسخ رابط وكيلك الجاهز للنشر": "复制您的智能体链接，即可发布", "حمّل رمز QR وشاركه في أي مكان": "下载二维码并在任何地方分享", "شارك وكيلك عبر واتساب بضغطة واحدة": "一键通过 WhatsApp 分享您的智能体", "يفتح الرابط شاشة وكيلك وبياناته فقط": "链接仅打开您的智能体界面及其数据", "وفي الأسفل عبارة MICO بخط صغير": "底部有小字体的 MICO 字样", "اللوحة الأم": "主面板", "خصائص المنصة": "平台功能", "التسجيل كعضو": "注册为会员", "قاعدة المعرفة": "知识库", "نشر الوكيل": "发布智能体", "شخص": "个人", "مؤسسة": "机构", "الاسم": "姓名", "الدولة": "国家", "اختر دولتك": "选择您的国家", "البريد الإلكتروني": "电子邮箱", "رقم الجوال مع رمز الدولة": "带国家代码的手机号码", "كلمة المرور": "密码", "إعداد الوكيل": "智能体设置", "اسم الوكيل": "智能体名称", "وكيلك الذكي": "您的智能体", "لوجو الوكيل": "智能体标志", "أي صورة بأي أبعاد": "任意图片，任意尺寸", "اللغات المسموح بها": "允许的语言", "لغة التشغيل الافتراضية": "默认运行语言", "إعدادات واتساب": "WhatsApp 设置", "رقم واتساب": "WhatsApp 号码", "تواصل عبر واتساب": "通过 WhatsApp 联系", "الشروط والأحكام": "条款与条件", "أوافق على الشروط والأحكام": "我同意条款与条件", "تم إطلاق وكيلك": "您的智能体已启动", "أسبوع مجاني — دون بطاقة دفع": "免费一周 — 无需付款卡", "ملفات وبيانات": "文件和数据", "إكسل": "Excel", "بوربوينت": "PowerPoint", "صور": "图片", "فيديوهات": "视频", "روابط فيديو وويب": "视频和网页链接", "اسحب ملفاتك هنا": "将文件拖到此处", "اختيار الملفات": "选择文件", "رابط فيديو أو ويب": "视频或网页链接", "إضافة الرابط": "添加链接", "قاعدة معرفة وكيلك": "您的智能体知识库", "محفوظ في حسابك": "已保存在您的账户中", "اسألني عن خدماتنا…": "欢迎咨询我们的服务…", "رابط الوكيل": "智能体链接", "نسخ الرابط": "复制链接", "تم النسخ": "已复制", "تحميل QR": "下载二维码", "مشاركة عبر واتساب": "通过 WhatsApp 分享", "نشط الآن": "现在在线"});
+Object.assign(I18N.ru,{"شرح الاستخدام": "Как пользоваться", "فيديوهات صامتة": "Видео без звука", "التسجيل": "Регистрация", "أنواع مصادر البيانات وكيفية رفعها": "Типы источников данных и их загрузка", "تصدير الوكيل ونشره بالوسائل المختلفة": "Экспорт и публикация агента разными способами", "خطوات": "шагов", "تشغيل الفيديو": "Смотреть видео", "تشغيل": "Смотреть", "إيقاف مؤقت": "Пауза", "إعادة التشغيل": "Смотреть сначала", "الخطوة": "Шаг", "افتح «التسجيل كعضو» من اللوحة الأم": "Откройте «Регистрация участника» с главной панели", "اختر نوع العضو واسمك ودولتك": "Выберите тип участника, ваше имя и страну", "أدخل البريد الإلكتروني ورقم الجوال": "Введите эл. почту и номер мобильного", "سمِّ وكيلك وارفع أي صورة لوجو": "Назовите агента и загрузите любое изображение логотипа", "حدّد اللغات المسموح بها ولغة التشغيل الافتراضية": "Укажите разрешённые языки и язык работы по умолчанию", "اربط رقم واتساب للتواصل المباشر": "Привяжите номер WhatsApp для прямой связи", "وافق على الشروط والأحكام": "Примите условия использования", "أطلق وكيلك — أسبوع مجاني دون بطاقة دفع": "Запустите агента — бесплатная неделя без платёжной карты", "افتح «قاعدة المعرفة» من مساحة العضو": "Откройте «Базу знаний» из пространства участника", "ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط": "Шесть типов: файлы, Excel, PowerPoint, изображения, видео и ссылки", "اختر ملفاتك أو اسحبها وأفلتها هنا": "Выберите файлы или перетащите их сюда", "أو الصق رابط فيديو أو رابط ويب": "Или вставьте ссылку на видео или веб-ссылку", "تُرفع المصادر وتُحفظ في حسابك": "Источники загружаются и сохраняются в вашем аккаунте", "يجيب وكيلك من مصادرك أنت": "Ваш агент отвечает из ваших собственных источников", "افتح «نشر الوكيل» من مساحة العضو": "Откройте «Публикацию агента» из пространства участника", "انسخ رابط وكيلك الجاهز للنشر": "Скопируйте ссылку агента, готовую к публикации", "حمّل رمز QR وشاركه في أي مكان": "Скачайте QR-код и делитесь им где угодно", "شارك وكيلك عبر واتساب بضغطة واحدة": "Поделитесь агентом в WhatsApp одним нажатием", "يفتح الرابط شاشة وكيلك وبياناته فقط": "Ссылка открывает только экран агента и его данные", "وفي الأسفل عبارة MICO بخط صغير": "А внизу — строка MICO мелким шрифтом", "اللوحة الأم": "Главная панель", "خصائص المنصة": "Возможности платформы", "التسجيل كعضو": "Регистрация участника", "قاعدة المعرفة": "База знаний", "نشر الوكيل": "Публикация агента", "شخص": "Физическое лицо", "مؤسسة": "Организация", "الاسم": "Имя", "الدولة": "Страна", "اختر دولتك": "Выберите вашу страну", "البريد الإلكتروني": "Эл. почта", "رقم الجوال مع رمز الدولة": "Номер мобильного с кодом страны", "كلمة المرور": "Пароль", "إعداد الوكيل": "Настройка агента", "اسم الوكيل": "Имя агента", "وكيلك الذكي": "Ваш умный агент", "لوجو الوكيل": "Логотип агента", "أي صورة بأي أبعاد": "Любое изображение, любые размеры", "اللغات المسموح بها": "Разрешённые языки", "لغة التشغيل الافتراضية": "Язык работы по умолчанию", "إعدادات واتساب": "Настройки WhatsApp", "رقم واتساب": "Номер WhatsApp", "تواصل عبر واتساب": "Написать в WhatsApp", "الشروط والأحكام": "Условия использования", "أوافق على الشروط والأحكام": "Я принимаю условия использования", "تم إطلاق وكيلك": "Ваш агент запущен", "أسبوع مجاني — دون بطاقة دفع": "Бесплатная неделя — без платёжной карты", "ملفات وبيانات": "Файлы и данные", "إكسل": "Excel", "بوربوينت": "PowerPoint", "صور": "Изображения", "فيديوهات": "Видео", "روابط فيديو وويب": "Видео- и веб-ссылки", "اسحب ملفاتك هنا": "Перетащите файлы сюда", "اختيار الملفات": "Выбрать файлы", "رابط فيديو أو ويب": "Видео- или веб-ссылка", "إضافة الرابط": "Добавить ссылку", "قاعدة معرفة وكيلك": "База знаний вашего агента", "محفوظ في حسابك": "Сохранено в вашем аккаунте", "اسألني عن خدماتنا…": "Спросите меня о наших услугах…", "رابط الوكيل": "Ссылка агента", "نسخ الرابط": "Копировать ссылку", "تم النسخ": "Скопировано", "تحميل QR": "Скачать QR", "مشاركة عبر واتساب": "Поделиться в WhatsApp", "نشط الآن": "Сейчас на связи"});
+Object.assign(I18N.hi,{"شرح الاستخدام": "उपयोग कैसे करें", "فيديوهات صامتة": "बिना आवाज़ के वीडियो", "التسجيل": "पंजीकरण", "أنواع مصادر البيانات وكيفية رفعها": "डेटा स्रोतों के प्रकार और उन्हें अपलोड करना", "تصدير الوكيل ونشره بالوسائل المختلفة": "एजेंट को विभिन्न तरीकों से निर्यात और प्रकाशित करना", "خطوات": "चरण", "تشغيل الفيديو": "वीडियो चलाएँ", "تشغيل": "चलाएँ", "إيقاف مؤقت": "रोकें", "إعادة التشغيل": "फिर से चलाएँ", "الخطوة": "चरण", "افتح «التسجيل كعضو» من اللوحة الأم": "मुख्य बोर्ड से «सदस्य के रूप में पंजीकरण» खोलें", "اختر نوع العضو واسمك ودولتك": "सदस्य का प्रकार, अपना नाम और देश चुनें", "أدخل البريد الإلكتروني ورقم الجوال": "अपना ईमेल और मोबाइल नंबर डालें", "سمِّ وكيلك وارفع أي صورة لوجو": "अपने एजेंट का नाम रखें और कोई भी लोगो छवि अपलोड करें", "حدّد اللغات المسموح بها ولغة التشغيل الافتراضية": "अनुमत भाषाएँ और डिफ़ॉल्ट संचालन भाषा तय करें", "اربط رقم واتساب للتواصل المباشر": "सीधे संपर्क के लिए अपना WhatsApp नंबर जोड़ें", "وافق على الشروط والأحكام": "नियमों और शर्तों से सहमत हों", "أطلق وكيلك — أسبوع مجاني دون بطاقة دفع": "अपना एजेंट लॉन्च करें — बिना पेमेंट कार्ड के एक सप्ताह मुफ़्त", "افتح «قاعدة المعرفة» من مساحة العضو": "सदस्य स्थान से «ज्ञान आधार» खोलें", "ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط": "छह प्रकार: फ़ाइलें, Excel, PowerPoint, छवियाँ, वीडियो और लिंक", "اختر ملفاتك أو اسحبها وأفلتها هنا": "अपनी फ़ाइलें चुनें या उन्हें यहाँ खींचकर छोड़ें", "أو الصق رابط فيديو أو رابط ويب": "या वीडियो लिंक या वेब लिंक चिपकाएँ", "تُرفع المصادر وتُحفظ في حسابك": "स्रोत अपलोड होकर आपके खाते में सहेजे जाते हैं", "يجيب وكيلك من مصادرك أنت": "आपका एजेंट आपके अपने स्रोतों से उत्तर देता है", "افتح «نشر الوكيل» من مساحة العضو": "सदस्य स्थान से «एजेंट प्रकाशित करें» खोलें", "انسخ رابط وكيلك الجاهز للنشر": "अपने एजेंट का लिंक कॉपी करें, प्रकाशन के लिए तैयार", "حمّل رمز QR وشاركه في أي مكان": "QR कोड डाउनलोड करें और कहीं भी साझा करें", "شارك وكيلك عبر واتساب بضغطة واحدة": "एक टैप में WhatsApp पर अपना एजेंट साझा करें", "يفتح الرابط شاشة وكيلك وبياناته فقط": "लिंक केवल आपके एजेंट की स्क्रीन और उसका डेटा खोलता है", "وفي الأسفل عبارة MICO بخط صغير": "और नीचे छोटे अक्षरों में MICO की पंक्ति", "اللوحة الأم": "मुख्य बोर्ड", "خصائص المنصة": "प्लेटफ़ॉर्म की विशेषताएँ", "التسجيل كعضو": "सदस्य के रूप में पंजीकरण", "قاعدة المعرفة": "ज्ञान आधार", "نشر الوكيل": "एजेंट प्रकाशित करें", "شخص": "व्यक्ति", "مؤسسة": "संस्था", "الاسم": "नाम", "الدولة": "देश", "اختر دولتك": "अपना देश चुनें", "البريد الإلكتروني": "ईमेल", "رقم الجوال مع رمز الدولة": "देश कोड सहित मोबाइल नंबर", "كلمة المرور": "पासवर्ड", "إعداد الوكيل": "एजेंट सेटअप", "اسم الوكيل": "एजेंट का नाम", "وكيلك الذكي": "आपका स्मार्ट एजेंट", "لوجو الوكيل": "एजेंट लोगो", "أي صورة بأي أبعاد": "कोई भी छवि, कोई भी आकार", "اللغات المسموح بها": "अनुमत भाषाएँ", "لغة التشغيل الافتراضية": "डिफ़ॉल्ट संचालन भाषा", "إعدادات واتساب": "WhatsApp सेटिंग्स", "رقم واتساب": "WhatsApp नंबर", "تواصل عبر واتساب": "WhatsApp पर बात करें", "الشروط والأحكام": "नियम और शर्तें", "أوافق على الشروط والأحكام": "मैं नियमों और शर्तों से सहमत हूँ", "تم إطلاق وكيلك": "आपका एजेंट लॉन्च हो गया", "أسبوع مجاني — دون بطاقة دفع": "मुफ़्त सप्ताह — बिना पेमेंट कार्ड", "ملفات وبيانات": "फ़ाइलें और डेटा", "إكسل": "Excel", "بوربوينت": "PowerPoint", "صور": "छवियाँ", "فيديوهات": "वीडियो", "روابط فيديو وويب": "वीडियो और वेब लिंक", "اسحب ملفاتك هنا": "अपनी फ़ाइलें यहाँ खींचें", "اختيار الملفات": "फ़ाइलें चुनें", "رابط فيديو أو ويب": "वीडियो या वेब लिंक", "إضافة الرابط": "लिंक जोड़ें", "قاعدة معرفة وكيلك": "आपके एजेंट का ज्ञान आधार", "محفوظ في حسابك": "आपके खाते में सहेजा गया", "اسألني عن خدماتنا…": "हमारी सेवाओं के बारे में पूछें…", "رابط الوكيل": "एजेंट लिंक", "نسخ الرابط": "लिंक कॉपी करें", "تم النسخ": "कॉपी हो गया", "تحميل QR": "QR डाउनलोड करें", "مشاركة عبر واتساب": "WhatsApp पर साझा करें", "نشط الآن": "अभी ऑनलाइन"});
+Object.assign(I18N.es,{"شرح الاستخدام": "Cómo usarlo", "فيديوهات صامتة": "Vídeos sin sonido", "التسجيل": "Registro", "أنواع مصادر البيانات وكيفية رفعها": "Tipos de fuentes de datos y cómo subirlas", "تصدير الوكيل ونشره بالوسائل المختلفة": "Exportar y publicar tu agente de distintas formas", "خطوات": "pasos", "تشغيل الفيديو": "Reproducir vídeo", "تشغيل": "Reproducir", "إيقاف مؤقت": "Pausar", "إعادة التشغيل": "Ver de nuevo", "الخطوة": "Paso", "افتح «التسجيل كعضو» من اللوحة الأم": "Abre «Registrarse como miembro» desde el panel principal", "اختر نوع العضو واسمك ودولتك": "Elige el tipo de miembro, tu nombre y tu país", "أدخل البريد الإلكتروني ورقم الجوال": "Introduce tu correo y tu número de móvil", "سمِّ وكيلك وارفع أي صورة لوجو": "Pon nombre a tu agente y sube cualquier imagen de logotipo", "حدّد اللغات المسموح بها ولغة التشغيل الافتراضية": "Define los idiomas permitidos y el idioma de funcionamiento predeterminado", "اربط رقم واتساب للتواصل المباشر": "Vincula tu número de WhatsApp para contacto directo", "وافق على الشروط والأحكام": "Acepta los términos y condiciones", "أطلق وكيلك — أسبوع مجاني دون بطاقة دفع": "Lanza tu agente: una semana gratis sin tarjeta de pago", "افتح «قاعدة المعرفة» من مساحة العضو": "Abre «Base de conocimiento» desde el espacio del miembro", "ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط": "Seis tipos: archivos, Excel, PowerPoint, imágenes, vídeos y enlaces", "اختر ملفاتك أو اسحبها وأفلتها هنا": "Elige tus archivos o arrástralos y suéltalos aquí", "أو الصق رابط فيديو أو رابط ويب": "O pega un enlace de vídeo o un enlace web", "تُرفع المصادر وتُحفظ في حسابك": "Las fuentes se suben y se guardan en tu cuenta", "يجيب وكيلك من مصادرك أنت": "Tu agente responde desde tus propias fuentes", "افتح «نشر الوكيل» من مساحة العضو": "Abre «Publicar agente» desde el espacio del miembro", "انسخ رابط وكيلك الجاهز للنشر": "Copia el enlace de tu agente, listo para publicar", "حمّل رمز QR وشاركه في أي مكان": "Descarga el código QR y compártelo en cualquier lugar", "شارك وكيلك عبر واتساب بضغطة واحدة": "Comparte tu agente por WhatsApp con un toque", "يفتح الرابط شاشة وكيلك وبياناته فقط": "El enlace abre solo la pantalla de tu agente y sus datos", "وفي الأسفل عبارة MICO بخط صغير": "Y abajo, la frase de MICO en letra pequeña", "اللوحة الأم": "Panel principal", "خصائص المنصة": "Funciones de la plataforma", "التسجيل كعضو": "Registrarse como miembro", "قاعدة المعرفة": "Base de conocimiento", "نشر الوكيل": "Publicar agente", "شخص": "Persona", "مؤسسة": "Institución", "الاسم": "Nombre", "الدولة": "País", "اختر دولتك": "Elige tu país", "البريد الإلكتروني": "Correo electrónico", "رقم الجوال مع رمز الدولة": "Número de móvil con código de país", "كلمة المرور": "Contraseña", "إعداد الوكيل": "Configuración del agente", "اسم الوكيل": "Nombre del agente", "وكيلك الذكي": "Tu agente inteligente", "لوجو الوكيل": "Logotipo del agente", "أي صورة بأي أبعاد": "Cualquier imagen, cualquier tamaño", "اللغات المسموح بها": "Idiomas permitidos", "لغة التشغيل الافتراضية": "Idioma de funcionamiento predeterminado", "إعدادات واتساب": "Ajustes de WhatsApp", "رقم واتساب": "Número de WhatsApp", "تواصل عبر واتساب": "Hablar por WhatsApp", "الشروط والأحكام": "Términos y condiciones", "أوافق على الشروط والأحكام": "Acepto los términos y condiciones", "تم إطلاق وكيلك": "Tu agente está lanzado", "أسبوع مجاني — دون بطاقة دفع": "Semana gratis, sin tarjeta de pago", "ملفات وبيانات": "Archivos y datos", "إكسل": "Excel", "بوربوينت": "PowerPoint", "صور": "Imágenes", "فيديوهات": "Vídeos", "روابط فيديو وويب": "Enlaces de vídeo y web", "اسحب ملفاتك هنا": "Arrastra tus archivos aquí", "اختيار الملفات": "Elegir archivos", "رابط فيديو أو ويب": "Enlace de vídeo o web", "إضافة الرابط": "Añadir enlace", "قاعدة معرفة وكيلك": "Base de conocimiento de tu agente", "محفوظ في حسابك": "Guardado en tu cuenta", "اسألني عن خدماتنا…": "Pregúntame por nuestros servicios…", "رابط الوكيل": "Enlace del agente", "نسخ الرابط": "Copiar enlace", "تم النسخ": "Copiado", "تحميل QR": "Descargar QR", "مشاركة عبر واتساب": "Compartir por WhatsApp", "نشط الآن": "En línea ahora"});
+Object.assign(I18N.en,{"8 خطوات": "8 steps", "6 خطوات": "6 steps"});
+Object.assign(I18N.fr,{"8 خطوات": "8 étapes", "6 خطوات": "6 étapes"});
+Object.assign(I18N.zh,{"8 خطوات": "8 步", "6 خطوات": "6 步"});
+Object.assign(I18N.ru,{"8 خطوات": "8 шагов", "6 خطوات": "6 шагов"});
+Object.assign(I18N.hi,{"8 خطوات": "8 चरण", "6 خطوات": "6 चरण"});
+Object.assign(I18N.es,{"8 خطوات": "8 pasos", "6 خطوات": "6 pasos"});
 window.__i18nText=i18nText;
 function setUILang(code,persist){
   if(UI_CODES.indexOf(code)===-1)code="en";
