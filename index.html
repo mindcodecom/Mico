@@ -2406,6 +2406,30 @@ nav button.nav-login:hover{background:#1B4441}
   body.guest main{padding-bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 </style>
+<style>
+/* ===== publish cards: full-width bands, natural text (RTL + LTR) =====
+   The features publish card is the 13th grid child, so the old
+   nth-child(12) full-span rule missed it and left it squeezed into
+   one of six columns; the home publish card had its row direction
+   overridden to column by the later .svc rule. Target both by class. */
+.feat-grid .feat.publish-feat{grid-column:1/-1;background:var(--primary-soft);
+  display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
+  gap:14px 20px;min-height:0}
+.feat.publish-feat .ic-wrap{margin-bottom:0;flex:none}
+.feat.publish-feat h3{max-width:none;flex:0 1 auto}
+.feat.publish-feat .lang-chips{margin-top:0;padding-top:0;flex:1 1 300px;min-width:min(300px,100%)}
+.feat.publish-feat .publish-link-pill{margin-top:0;flex:none}
+.svc.publish-svc{flex-direction:row;align-items:center}
+.svc.publish-svc .ic-wrap{margin-bottom:0;flex:none}
+.svc.publish-svc .svc-main{flex:1 1 320px;min-width:min(320px,100%)}
+.svc.publish-svc h3{max-width:none}
+.svc.publish-svc .lang-chips{margin-top:10px;padding-top:0}
+.feat.publish-feat .lang-chips span,.svc.publish-svc .lang-chips span{
+  white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center}
+@media (max-width:820px){
+  .feat-grid .feat.publish-feat{grid-column:1/-1!important}
+}
+</style>
 </head>
 <body>
 <script>/* English default start on every fresh opening/reload: drop any saved
