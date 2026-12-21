@@ -2304,8 +2304,9 @@ html.lang-boot{background:var(--bg)}
 html.lang-boot body{visibility:hidden}
 /* short published-agent link, shown prominently */
 .link-row input{font-size:16.5px;font-weight:700}
-/* quiet administration entry at the very bottom of the platform:
-   just the word «الإدارة», small and unobtrusive */
+/* quiet administration entry at the very bottom of the homepage only
+   (hidden on every other platform page): just the word «الإدارة»,
+   small and unobtrusive */
 .footer-admin{text-align:center;margin-top:12px}
 .admin-foot-btn{background:none;border:0;color:var(--muted);font:inherit;
   font-size:13px;font-weight:600;cursor:pointer;padding:6px 12px;
@@ -2481,6 +2482,124 @@ nav button.nav-login:hover{background:#1B4441}
 .kb-way .type-chips{justify-content:flex-start;margin-top:10px}
 .kb-way .type-chips span{background:var(--surface)}
 @media (max-width:820px){.kb-ways{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===== MICO 24/7 platform support assistant: compact, tidy redesign =====
+   A small, elegant chat window that never covers the screen: compact
+   launcher, one clear header row, a two-row triage bar (step + restart /
+   language + voice), compact option cards that fit without clipping, and
+   input + microphone + send in a single neat row. Same functions,
+   knowledge base and WhatsApp «للمزيد» — presentation only, RTL + LTR. */
+.sup-fab{inset-inline-end:18px;gap:9px;padding:8px 13px 8px 9px;min-height:0;
+  border-radius:17px 17px 17px 6px;box-shadow:4px 4px 0 var(--sand),0 14px 28px -14px rgba(11,36,34,.6)}
+.sup-fab:hover{transform:translateY(-2px);box-shadow:5px 5px 0 var(--sand),0 18px 32px -14px rgba(11,36,34,.65)}
+.sup-fab .sup-tile{width:38px;height:38px;font-size:21px;border-radius:12px 12px 12px 4px}
+.sup-fab .sup-name{font-size:15px;line-height:1.3}
+.sup-fab .sup-sub{font-size:11.5px;line-height:1.35;white-space:nowrap}
+.sup-badge{top:-10px;inset-inline-end:-6px;padding:1px 9px;font-size:12.5px;transform:none}
+
+.sup-panel{inset-inline-end:18px;width:min(360px,calc(100vw - 24px));
+  height:min(560px,calc(100dvh - 108px));max-height:min(560px,calc(100dvh - 108px));
+  bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-radius:20px 20px 20px 7px;box-shadow:5px 5px 0 var(--sand),0 24px 48px -22px rgba(11,36,34,.55)}
+.sup-head{gap:10px;padding:11px 13px;flex:none}
+.sup-head .sup-tile{width:36px;height:36px;font-size:20px;border-radius:11px 11px 11px 4px}
+.sup-head-text{flex:1;min-width:0}
+.sup-head b{font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
+/* the title's inline parts (MICO · 24/7) stay on the title line — only
+   the subtitle under it is a flex row with the presence dot */
+.sup-head b span{display:inline}
+.sup-head-text>span{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.sup-head .dot{flex:none}
+.sup-close{width:34px;height:34px;min-height:34px;border-radius:10px;margin-inline-start:0}
+.sup-close .ic{width:17px;height:17px}
+
+/* triage bar: step + restart on one row, language + voice on the next —
+   always two tidy rows in every language, never a ragged wrap */
+.sup-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:7px 9px;padding:9px 12px;flex:none}
+#sup-step{grid-row:1;grid-column:1;min-width:0;font-size:12.5px;line-height:1.4}
+#sup-step>span:last-child{overflow-wrap:anywhere}
+.sup-step .dots{flex:none}
+.sup-step .dots i{width:8px;height:8px}
+#sup-restart{grid-row:1;grid-column:2;margin-inline-start:0;min-height:38px;
+  padding:5px 12px;font-size:12.5px;white-space:nowrap;box-shadow:2px 2px 0 var(--sand)}
+#sup-lang{grid-row:2;grid-column:1;width:auto;min-width:0;min-height:38px;
+  padding:5px 10px;font-size:13px;box-shadow:2px 2px 0 var(--sand)}
+#sup-voice-toggle{grid-row:2;grid-column:2;width:38px;height:38px;min-height:38px;
+  box-shadow:2px 2px 0 var(--sand)}
+#sup-voice-toggle .ic{width:18px;height:18px}
+
+.sup-body{padding:11px 12px;gap:9px;min-height:0;scrollbar-width:thin}
+.sup-card{padding:12px;border-radius:16px;box-shadow:3px 3px 0 var(--sand)}
+.sup-kicker{font-size:11.5px;padding:1px 10px;margin-bottom:7px}
+.sup-q{font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+.sup-q-sub{font-size:13px;line-height:1.5;margin-bottom:10px;overflow-wrap:anywhere}
+.sup-opts{gap:8px}
+.sup-opt{gap:10px;padding:9px 12px;border-radius:14px;min-height:0}
+.sup-opt:hover:not(:disabled){transform:translateY(-1px);box-shadow:4px 4px 0 var(--sand)}
+.sup-opt .tile{width:38px;height:38px;border-radius:11px 11px 11px 4px}
+.sup-opt .tile svg{width:20px;height:20px}
+.sup-opt>span:nth-child(2){flex:1;min-width:0}
+.sup-opt b{font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.sup-opt small{font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.sup-opt .go{margin-inline-start:0}
+.sup-msg{max-width:90%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.65;
+  overflow-wrap:anywhere}
+.sup-msg.bot.sup-kb{max-width:100%}
+.sup-kb h4{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
+.sup-kb li{line-height:1.65}
+.sup-kb .sup-kb-actions{gap:7px;margin-top:10px}
+.sup-kb .sup-kb-actions .btn{flex:1 1 118px;min-width:0;padding:8px 12px;font-size:13.5px;min-height:40px}
+.sup-kb .sup-more{gap:8px;margin-top:10px;padding-top:10px}
+.sup-kb .sup-wa-btn{flex:1 1 170px;min-width:0;padding:9px 14px;font-size:14px;min-height:42px}
+.sup-actions{gap:7px;margin-top:11px}
+.sup-actions .btn{flex:1 1 118px;min-width:0;padding:9px 13px;font-size:14px;min-height:42px}
+.sup-field{font-size:13.5px;margin-bottom:10px}
+.sup-field textarea{min-height:64px}
+.sup-ticket{padding:13px;border-radius:16px}
+.sup-ticket h4{font-size:17px;margin-bottom:8px}
+.sup-rows{font-size:13.5px;gap:6px}
+.sup-plans{gap:7px}
+.sup-plan{padding:8px 10px;border-radius:12px}
+.sup-plan b{font-size:15px}
+.sup-status{gap:9px;padding:10px 12px;border-radius:12px;font-size:14px;margin-bottom:10px}
+.voice-hear{margin-top:9px;padding:4px 12px;font-size:12.5px;min-height:34px}
+
+/* one elegant row: input + microphone + send */
+.sup-form{display:flex;align-items:center;gap:7px;padding:10px 12px 7px;flex:none;
+  border-top:1.5px solid var(--line)}
+.sup-form input{flex:1;min-width:0;min-height:42px;padding:9px 12px;font-size:14.5px;border-radius:13px}
+.sup-form input::placeholder{font-size:13px}
+.sup-form .voice-mic{width:42px;height:42px;min-height:42px;box-shadow:2px 2px 0 var(--sand)}
+.sup-form .voice-mic .ic{width:20px;height:20px}
+.sup-send{flex:none;min-height:42px;padding:9px 13px;font-size:14.5px;border-radius:13px;
+  box-shadow:2.5px 2.5px 0 var(--sand);white-space:nowrap}
+.sup-send .ic{width:16px;height:16px}
+.sup-panel .voice-status{padding:0 12px 10px;font-size:12px;line-height:1.45;align-items:flex-start}
+.sup-panel .voice-status .v-dot{margin-top:5px}
+
+@media (max-width:820px){
+  .sup-fab{inset-inline-end:14px;padding:7px;min-height:0;border-radius:16px 16px 16px 6px;
+    bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sup-fab .sup-tile{width:36px;height:36px;font-size:20px}
+  .sup-panel{inset-inline:12px;width:auto;
+    bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    height:min(560px,calc(100dvh - 104px));max-height:min(560px,calc(100dvh - 104px))}
+}
+@media (max-width:380px){
+  .sup-head{padding:10px 11px}
+  .sup-bar,.sup-body{padding-inline:10px}
+  .sup-form{padding-inline:10px}
+  .sup-send{padding-inline:12px}
+}
+@media (max-height:560px){
+  .sup-panel{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+  .sup-head{padding-block:8px}
+  .sup-bar{padding-block:7px}
+  .sup-form{padding-top:8px}
+}
 </style>
 </head>
 <body>
@@ -3961,7 +4080,8 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         </a>
       </div>
     </div>
-    <!-- quiet administration entry at the very bottom (gate stays admin-only) -->
+    <!-- quiet administration entry at the very bottom of the homepage only;
+         hidden on every other page (gate stays admin-only) -->
     <div class="footer-admin">
       <button type="button" class="admin-foot-btn" id="admin-side-btn"><span id="admin-side-label">الإدارة</span></button>
     </div>
@@ -3983,7 +4103,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
 <section class="sup-panel" id="sup-panel" role="dialog" aria-modal="false" aria-labelledby="sup-title">
   <div class="sup-head">
     <span class="sup-tile" aria-hidden="true">M</span>
-    <div>
+    <div class="sup-head-text">
       <b id="sup-title"><span class="mico-inline" dir="ltr">MICO</span> — دعم المنصة <span dir="ltr">24/7</span></b>
       <span><i class="dot"></i> مساعد دعم المنصة الذكي — غير مساعدك الذكي</span>
     </div>
@@ -4006,7 +4126,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
     <button type="button" class="voice-mic" id="sup-mic" data-no-i18n aria-pressed="false" aria-label="اسأل بالصوت" title="اسأل بالصوت">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
     </button>
-    <button type="submit" class="btn btn-clay">
+    <button type="submit" class="btn btn-clay sup-send">
       <svg class="ic sm" viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
       إرسال
     </button>
@@ -4189,8 +4309,11 @@ function goto(view,fromBack){
   }
   $$(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+view)});
   $$("nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
-  /* social links live at the very bottom of the homepage only */
+  /* social links and the administration entry live at the very bottom
+     of the homepage only — the admin button never shows on other pages */
   var fs=$("#footer-social");if(fs)fs.hidden=view!=="home";
+  var fa=$(".footer-admin");if(fa)fa.hidden=view!=="home";
+  if(typeof sbSyncAdminNav==="function")sbSyncAdminNav();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("nav button[data-view]").forEach(function(b){b.addEventListener("click",function(){goto(b.getAttribute("data-view"))})});
@@ -8926,9 +9049,12 @@ function sbIsAuthorizedAdmin(profile){
 }
 function sbSyncAdminNav(){
   var allowed=sbIsAuthorizedAdmin();
+  /* the administration entry shows on the homepage only, never on the
+     platform's other pages — authorization itself is unaffected */
+  var visible=allowed&&currentView==="home";
   var group=$("#nav-admin-group"),btn=$('nav button[data-view="admin"]');
-  if(group)group.hidden=!allowed;
-  if(btn)btn.hidden=!allowed;
+  if(group)group.hidden=!visible;
+  if(btn)btn.hidden=!visible;
   var sideLabel=$("#admin-side-label");
   if(sideLabel)sideLabel.textContent="الإدارة";
   if(!allowed&&typeof adminState!=="undefined"&&adminState.unlocked&&
