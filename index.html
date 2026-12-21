@@ -2155,15 +2155,6 @@ body.agent-visitor .guide-modal{display:none!important}
 .gm-scene .stage-tag{margin-bottom:12px}
 .gm-btn.sm{padding:8px 18px;font-size:14.5px;box-shadow:2px 2px 0 var(--sand)}
 .gm-btn.ghost{background:var(--surface);color:var(--ink)}
-.gm-compass{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1.5px solid var(--line);
-  border-radius:14px;padding:10px 12px;background:var(--surface-2);margin-bottom:16px}
-.gm-compass .spacer{flex:1}
-.gm-here{display:inline-flex;align-items:center;gap:8px;font-weight:800;min-width:0}
-.gm-here small{color:var(--muted);font-weight:700}
-.gm-here .cp-dot{width:10px;height:10px;border-radius:50%;background:var(--clay);flex:none}
-.gm-back{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);
-  background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:800}
-.gm-back .ic{width:16px;height:16px}
 .gm-path{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .gm-path-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);
   display:grid;gap:8px;align-content:start;justify-items:start}
@@ -2272,7 +2263,6 @@ body.agent-visitor .guide-modal{display:none!important}
   .gm-group{padding:9px 10px;font-size:13.5px}
   .gm-group .n{width:24px;height:24px;font-size:12px}
   .gm-offer{flex-wrap:wrap}
-  .gm-compass .gm-btn.sm{padding:7px 13px}
 }
 @media (prefers-reduced-motion:reduce){
   .gm-scene,.gm-tile,.gm-big-check,.gm-copied{animation:none}
@@ -2289,20 +2279,15 @@ html.lang-boot{background:var(--bg)}
 html.lang-boot body{visibility:hidden}
 /* short published-agent link, shown prominently */
 .link-row input{font-size:16.5px;font-weight:700}
-/* small clear side/corner tab: platform administration login */
-.admin-side-btn{position:fixed;z-index:64;inset-inline-end:14px;
-  top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:7px;
-  background:var(--clay);color:#FFF6E8;border:1.5px solid #0B2422;border-radius:999px;
-  padding:8px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
-  box-shadow:3px 3px 0 rgba(18,51,50,.35);transition:transform .18s,box-shadow .18s}
-.admin-side-btn svg{width:16px;height:16px;flex:none}
-.admin-side-btn:hover{transform:translateY(-1px);box-shadow:4px 4px 0 rgba(18,51,50,.35)}
-.admin-side-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-body.agent-visitor .admin-side-btn{display:none!important}
-@media(max-width:820px){.admin-side-btn{inset-inline-end:12px;
-  top:calc(12px + env(safe-area-inset-top,0px));font-size:13px;padding:7px 12px}
-  /* reserve a clear band above the mobile header for the admin tab */
-  aside{margin-top:calc(58px + env(safe-area-inset-top,0px))}}
+/* quiet administration entry at the very bottom of the platform:
+   just the word «الإدارة», small and unobtrusive */
+.footer-admin{text-align:center;margin-top:12px}
+.admin-foot-btn{background:none;border:0;color:var(--muted);font:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;padding:6px 12px;
+  border-radius:999px;opacity:.7;transition:opacity .18s,color .18s}
+.admin-foot-btn:hover{opacity:1;color:var(--ink);text-decoration:underline}
+.admin-foot-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+body.agent-visitor .admin-foot-btn{display:none!important}
 .load-more-row{display:flex;justify-content:center;margin-top:18px}
 /* per-client knowledge-base storage quota */
 .storage-card{margin-top:18px}
@@ -2377,27 +2362,7 @@ body.agent-visitor .admin-side-btn{display:none!important}
 </style>
 
 <style>
-/* ===== visitor path first + compass navigation (easy sailing) ===== */
-.compass{position:sticky;top:12px;z-index:55;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  background:var(--surface);border:1.5px solid var(--ink);border-radius:999px;
-  box-shadow:4px 4px 0 var(--sand);padding:7px 10px;margin-bottom:20px}
-.compass .cp-back{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);
-  background:var(--surface-2);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;min-height:2.5rem}
-.compass .cp-back:hover{border-color:var(--clay);color:var(--clay-dark)}
-.compass .cp-back[hidden]{display:none}
-.compass .cp-back .ic{width:17px;height:17px}
-[dir="ltr"] .compass .cp-back .ic{transform:scaleX(-1)}
-.compass .cp-here{display:inline-flex;align-items:center;gap:8px;font-weight:800;min-width:0}
-.compass .cp-here .cp-dot{width:10px;height:10px;border-radius:50%;background:var(--clay);
-  border:1.5px solid var(--ink);flex:none}
-.compass .cp-here small{color:var(--muted);font-weight:600}
-.compass .cp-here b{font-family:"Changa","IBM Plex Sans Arabic",sans-serif;font-size:17px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.compass .cp-spacer{flex:1}
-.compass .cp-actions{display:flex;gap:8px;flex-wrap:wrap}
-.compass .cp-actions .btn{padding:8px 18px;min-height:2.5rem;font-size:15px}
-body.agent-visitor .compass{display:none!important}
-
+/* ===== visitor path first; navigation lives in the side menu only ===== */
 .path-gate{margin-bottom:22px}
 .path-gate .path-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .path-gate .path-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
@@ -2433,16 +2398,9 @@ body.agent-visitor .compass{display:none!important}
 nav button.nav-login{border:1.5px solid var(--primary);color:var(--side-ink);font-weight:800}
 nav button.nav-login .ic{color:var(--primary)}
 nav button.nav-login:hover{background:#1B4441}
-@media (min-width:821px){
-  /* keep the fixed admin tab clear of the compass actions */
-  .compass{margin-inline-end:196px}
-}
 @media (max-width:820px){
   .path-grid{grid-template-columns:1fr}
   .steps-row{grid-template-columns:1fr}
-  .compass{top:8px;border-radius:22px;padding:8px}
-  .compass .cp-here b{font-size:15.5px}
-  .compass .cp-actions .btn{padding:7px 13px;font-size:14px}
   body.guest nav{grid-template-columns:repeat(4,minmax(0,1fr))}
   body.member nav{grid-template-columns:repeat(4,minmax(0,1fr))}
   body.guest main{padding-bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -2509,16 +2467,6 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
   </aside>
 
   <main>
-  <div class="compass" id="compass" aria-label="مسارك في المنصة">
-    <button type="button" class="cp-back" id="cp-back" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></button>
-    <span class="cp-here"><span class="cp-dot" aria-hidden="true"></span><small>أنت هنا</small><b id="cp-current">اللوحة الأم</b></span>
-    <span class="cp-spacer"></span>
-    <span class="cp-actions">
-      <button type="button" class="btn btn-ghost" id="cp-login">دخول</button>
-      <button type="button" class="btn btn-clay" id="cp-register" data-goto="register">تسجيل</button>
-      <button type="button" class="btn btn-clay" id="cp-dashboard" data-goto="dashboard" hidden>لوحتك</button>
-    </span>
-  </div>
 <!-- ===== home: اللوحة الأم ===== -->
   <section class="view active" id="view-home">
         <section class="path-gate" id="path-gate" aria-labelledby="path-title">
@@ -3890,15 +3838,13 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         </a>
       </div>
     </div>
+    <!-- quiet administration entry at the very bottom (gate stays admin-only) -->
+    <div class="footer-admin">
+      <button type="button" class="admin-foot-btn" id="admin-side-btn"><span id="admin-side-label">الإدارة</span></button>
+    </div>
   </footer>
   </main>
 </div>
-
-<!-- small side tab: platform administration login (gate stays admin-only) -->
-<button type="button" class="admin-side-btn" id="admin-side-btn">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-  <span id="admin-side-label">دخول الإدارة</span>
-</button>
 
 <!-- ===== MICO platform support agent 24/7 ===== -->
 <button type="button" class="sup-fab" id="sup-fab" aria-haspopup="dialog" aria-expanded="false" aria-controls="sup-panel"
@@ -4098,16 +4044,7 @@ function toast(msg){
 
 /* ---------- navigation ---------- */
 var MEMBER_VIEWS=["dashboard","setup","publish","knowledge","chat","whatsapp"];
-var VIEW_NAMES={home:"اللوحة الأم",features:"خصائص المنصة",register:"تسجيل",
-  dashboard:"لوحتك",setup:"إعداد الوكيل",publish:"نشر الوكيل",
-  knowledge:"قاعدة المعرفة",chat:"تجربة المحادثة",whatsapp:"إعدادات واتساب",
-  admin:"إدارة العملاء"};
-var viewStack=[],currentView="home";
-function syncCompass(){
-  var cur=$("#cp-current"),back=$("#cp-back");
-  if(cur)cur.textContent=VIEW_NAMES[currentView]||"اللوحة الأم";
-  if(back)back.hidden=!viewStack.length;
-}
+var currentView="home";
 function goto(view,fromBack){
   if(!view||!document.getElementById("view-"+view))return;
   /* your area is for signed-in clients only: a guest is routed to the
@@ -4119,12 +4056,7 @@ function goto(view,fromBack){
     if(typeof sbOpenLogin==="function")sbOpenLogin();
     return;
   }
-  if(view!==currentView){
-    if(!fromBack&&currentView)viewStack.push(currentView);
-    if(viewStack.length>24)viewStack.shift();
-    currentView=view;
-  }
-  syncCompass();
+  if(view!==currentView)currentView=view;
   if(view==="admin"&&typeof sbIsAuthorizedAdmin==="function"){
     if(sbIsAuthorizedAdmin()){
       if(typeof adminState!=="undefined"&&!adminState.unlocked&&
@@ -8869,7 +8801,7 @@ function sbSyncAdminNav(){
   if(group)group.hidden=!allowed;
   if(btn)btn.hidden=!allowed;
   var sideLabel=$("#admin-side-label");
-  if(sideLabel)sideLabel.textContent=allowed?"الإدارة فقط":"دخول الإدارة";
+  if(sideLabel)sideLabel.textContent="الإدارة";
   if(!allowed&&typeof adminState!=="undefined"&&adminState.unlocked&&
      typeof sbLockAdmin==="function")sbLockAdmin();
   return allowed;
@@ -11035,15 +10967,6 @@ syncPublish();
     return h+'</div><div class="gm-content"><div class="gm-hero-line"></div>'+
       '<div class="gm-line w75"></div><div class="gm-line w60"></div><div class="gm-line w45"></div></div></div>';
   }
-  function compass(current,back,member){
-    return '<div class="gm-compass">'+
-      (back?'<span class="gm-back'+(back==="tap"?" gm-tap":"")+'">'+IC.chevR+'رجوع</span>':"")+
-      '<span class="gm-here"><i class="cp-dot"></i><small>أنت هنا</small><b>'+current+'</b></span>'+
-      '<span class="spacer"></span>'+
-      (member?'<span class="gm-btn sm">لوحتك</span>'
-             :'<span class="gm-btn ghost sm">دخول</span><span class="gm-btn sm">تسجيل</span>')+
-      '</div>';
-  }
   function pathCards(on){
     return '<div class="gm-path">'+
       '<div class="gm-path-card'+(on==="login"?" on":"")+'"><span class="pic">'+IC.login+'</span>'+
@@ -11122,12 +11045,10 @@ syncPublish();
   }
   var VIDEOS={
     path:{title:"اختر مسارك أولًا",scenes:[
-      {cap:"أول ما تراه: اختر مسارك أولًا",html:compass("اللوحة الأم")+
-        '<h4>اختر مسارك أولًا</h4>'+pathCards("new")},
+      {cap:"أول ما تراه: اختر مسارك أولًا",html:'<h4>اختر مسارك أولًا</h4>'+pathCards("new")},
       {cap:"لديك حساب؟ اضغط «دخول» فقط",html:'<h4>اختر مسارك أولًا</h4>'+pathCards("login")},
       {cap:"عميل جديد؟ اضغط «تسجيل» فقط",html:'<h4>اختر مسارك أولًا</h4>'+pathCards("new")},
-      {cap:"شريط البوصلة يريك أين أنت دائمًا",html:compass("اللوحة الأم",true)+
-        nav("اللوحة الأم")},
+      {cap:"القائمة الجانبية توصلك لكل قسم",html:nav("اللوحة الأم")},
       {cap:"أو تابع اكتشاف المنصة دون تسجيل",html:'<h4>اللوحة الأم</h4>'+
         '<div class="gm-content"><div class="gm-hero-line"></div>'+
         '<div class="gm-line w75"></div><div class="gm-line w60"></div></div>'+
@@ -11135,12 +11056,12 @@ syncPublish();
         '<span class="gm-chip on gm-tap">خدمات المنصة وقدراتها</span>'+
         '<span class="gm-chip">عملاء المنصة</span>'+
         '<span class="gm-chip">خطط الاشتراك</span></div>'},
-      {cap:"زر رجوع يعيدك دائمًا دون أن تضيع",html:compass("تسجيل","tap")+
+      {cap:"القائمة الجانبية ثابتة أينما كنت",html:nav("تسجيل")+
         '<h4>تسجيل</h4>'+stages(1)+
         '<div class="gm-content"><div class="gm-line w75"></div><div class="gm-line w60"></div></div>'}
     ]},
     register:{title:"التسجيل وبناء معرفة وكيلك",scenes:[
-      {cap:"التسجيل ست مراحل قصيرة واضحة",html:compass("تسجيل",true)+
+      {cap:"التسجيل ست مراحل قصيرة واضحة",html:nav("تسجيل")+
         '<h4>تسجيل</h4>'+stages(1)+
         '<span class="gm-badge">'+IC.gift+'يوم مجاني — دون بطاقة دفع</span>'},
       {cap:"اختر نوع الحساب واسمك ودولتك",html:stageTag(1)+'<h4>إنشاء الحساب</h4>'+
@@ -11208,8 +11129,7 @@ syncPublish();
         '<span class="gm-badge">'+IC.gift+'يوم مجاني — دون بطاقة دفع</span></div>'}
     ]},
     sources:{title:"أنواع مصادر البيانات وكيفية رفعها",scenes:[
-      {cap:"افتح «قاعدة المعرفة» من مساحتك",html:compass("قاعدة المعرفة",true,true)+
-        nav("قاعدة المعرفة",true)},
+      {cap:"افتح «قاعدة المعرفة» من مساحتك",html:nav("قاعدة المعرفة",true)},
       {cap:"ستة أنواع: ملفات وإكسل وبوربوينت وصور وفيديوهات وروابط",html:'<h4>قاعدة المعرفة</h4>'+
         '<div class="gm-tiles">'+
         '<span class="gm-tile">'+IC.file+'ملفات وبيانات</span>'+
@@ -11248,8 +11168,7 @@ syncPublish();
         '<div class="gm-bubble">اسألني عن خدماتنا…</div>'}
     ]},
     publish:{title:"نشر الوكيل بالرابط وبطاقة QR",scenes:[
-      {cap:"افتح «نشر الوكيل» من مساحتك",html:compass("نشر الوكيل",true,true)+
-        nav("نشر الوكيل",true)},
+      {cap:"افتح «نشر الوكيل» من مساحتك",html:nav("نشر الوكيل",true)},
       {cap:"انسخ رابط وكيلك المختصر الجاهز للنشر",html:'<h4>نشر الوكيل وتصديره</h4>'+
         '<div class="gm-field"><span>رابط وكيلك الجاهز للنشر</span><div class="gm-linkrow">'+
         '<span class="gm-link">'+IC.link+'<span dir="ltr" data-no-i18n>#/a/x7k2p9</span></span>'+
@@ -11400,10 +11319,9 @@ syncPublish();
 })();
 
 
-/* ===== visitor path first + compass navigation wiring =====
+/* ===== visitor path first; side-menu navigation wiring =====
    Guest: platform + login/register paths only. Client: your area.
-   The compass always shows where you are, a way back, and the
-   login / register (or dashboard) path. */
+   Navigation lives in the side menu only. */
 function syncPathGate(){
   var member=!!(typeof sbSession!=="undefined"&&sbSession);
   document.body.classList.toggle("member",member);
@@ -11413,10 +11331,6 @@ function syncPathGate(){
   var side=$("#side-agent");if(side)side.hidden=!member;
   var navLogin=$("#nav-login");if(navLogin)navLogin.hidden=member;
   var navReg=$("nav button.nav-register");if(navReg)navReg.hidden=member;
-  var cpLogin=$("#cp-login"),cpReg=$("#cp-register"),cpDash=$("#cp-dashboard");
-  if(cpLogin)cpLogin.hidden=member;
-  if(cpReg)cpReg.hidden=member;
-  if(cpDash)cpDash.hidden=!member;
   var pLogin=$("#path-login"),pDash=$("#path-dashboard"),
       pNew=$("#path-new-card"),pTitle=$("#path-member-title"),
       pSub=$("#path-member-sub"),pWho=$("#path-who");
@@ -11434,16 +11348,11 @@ function syncPathGate(){
   var grid=$(".path-grid");
   if(grid)grid.style.gridTemplateColumns=member?"1fr":"";
 }
-["#nav-login","#cp-login","#path-login"].forEach(function(sel){
+["#nav-login","#path-login"].forEach(function(sel){
   var el=$(sel);
   if(el)el.addEventListener("click",function(){
     if(typeof sbOpenLogin==="function")sbOpenLogin();
   });
-});
-var cpBack=$("#cp-back");
-if(cpBack)cpBack.addEventListener("click",function(){
-  var prev=viewStack.pop();
-  if(prev)goto(prev,true);
 });
 $$("[data-scrollto]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -11452,7 +11361,6 @@ $$("[data-scrollto]").forEach(function(b){
   });
 });
 syncPathGate();
-syncCompass();
 
 /* ===== global localization: 7 languages, exact order ===== */
 var UI_CODES=["en","fr","zh","ru","hi","es","ar"];
@@ -12112,7 +12020,7 @@ Object.assign(I18N.zh,{"يُبنى الرابط تلقائيًا على عنوا
 Object.assign(I18N.ru,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "Ссылка строится автоматически по официальному адресу MICO mindcodecom.github.io/Mico и открывает страницу и чат вашего агента напрямую; QR-код создаётся локально в вашем браузере."});
 Object.assign(I18N.hi,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "लिंक MICO के आधिकारिक पते mindcodecom.github.io/Mico पर अपने आप बनता है और आपके एजेंट का पेज व चैट सीधे खोलता है; QR कोड आपके ब्राउज़र में स्थानीय रूप से बनता है।"});
 Object.assign(I18N.es,{"يُبنى الرابط تلقائيًا على عنوان MICO الرسمي mindcodecom.github.io/Mico ويفتح صفحة وكيلك ومحادثته مباشرة، ويُولَّد رمز QR محليًا في متصفحك.": "El enlace se crea automáticamente en la dirección oficial de MICO, mindcodecom.github.io/Mico, y abre directamente la página y el chat de tu agente; el QR se genera localmente en tu navegador."});
-/* visitor path + compass navigation — all platform languages */
+/* visitor path + side-menu navigation — all platform languages */
 Object.assign(I18N.en,{"اختر مسارك أولًا": "Choose your path first", "دخول": "Sign in", "عميل جديد": "New client", "وكيلك ولوحتك واشتراكك": "Your agent, dashboard and subscription", "وكيلك الذكي في يوم مجاني": "Your smart agent with a free day", "تسجيل": "Register", "الذهاب إلى لوحتك": "Go to my dashboard", "مرحبًا بعودتك": "Welcome back", "أو تابع اكتشاف المنصة": "Or keep exploring the platform", "كيف يعمل؟": "How does it work?", "تسجيل": "Register", "ارفع معرفتك": "Upload your knowledge", "انشر وكيلك": "Publish your agent", "رجوع": "Back", "أنت هنا": "You are here", "مسارك في المنصة": "Your path in the platform", "اخترت خطتك — تسجيل أولًا لإتمام الاشتراك": "You chose your plan — register first to complete your subscription"});
 Object.assign(I18N.fr,{"اختر مسارك أولًا": "Choisissez d'abord votre parcours", "دخول": "Connexion", "عميل جديد": "Nouveau client", "وكيلك ولوحتك واشتراكك": "Votre agent, votre tableau de bord et votre abonnement", "وكيلك الذكي في يوم مجاني": "Votre agent intelligent avec un jour gratuit", "تسجيل": "S'inscrire", "الذهاب إلى لوحتك": "Aller à mon tableau de bord", "مرحبًا بعودتك": "Bon retour", "أو تابع اكتشاف المنصة": "Ou continuez à découvrir la plateforme", "كيف يعمل؟": "Comment ça marche ?", "تسجيل": "S'inscrire", "ارفع معرفتك": "Téléversez vos connaissances", "انشر وكيلك": "Publiez votre agent", "رجوع": "Retour", "أنت هنا": "Vous êtes ici", "مسارك في المنصة": "Votre parcours dans la plateforme", "اخترت خطتك — تسجيل أولًا لإتمام الاشتراك": "Vous avez choisi votre formule — inscrivez-vous d'abord pour finaliser l'abonnement"});
 Object.assign(I18N.zh,{"اختر مسارك أولًا": "先选择您的路径", "دخول": "登录", "عميل جديد": "新客户", "وكيلك ولوحتك واشتراكك": "您的智能体、控制台与订阅", "وكيلك الذكي في يوم مجاني": "您的智能体，享免费一天", "تسجيل": "注册", "الذهاب إلى لوحتك": "前往客户控制台", "مرحبًا بعودتك": "欢迎回来", "أو تابع اكتشاف المنصة": "或继续探索平台", "كيف يعمل؟": "如何运作？", "تسجيل": "注册", "ارفع معرفتك": "上传您的知识", "انشر وكيلك": "发布您的智能体", "رجوع": "返回", "أنت هنا": "您在此处", "مسارك في المنصة": "您在平台中的路径", "اخترت خطتك — تسجيل أولًا لإتمام الاشتراك": "您已选择套餐 — 请先注册以完成订阅"});
@@ -12311,12 +12219,19 @@ Object.assign(I18N.ru,{"8 خطوات": "8 шагов", "6 خطوات": "6 шаг
 Object.assign(I18N.hi,{"8 خطوات": "8 चरण", "6 خطوات": "6 चरण"});
 Object.assign(I18N.es,{"8 خطوات": "8 pasos", "6 خطوات": "6 pasos"});
 /* شرح الاستخدام videos updated (path, knowledge builder, sources, QR publish) — all platform languages */
-Object.assign(I18N.en,{"التسجيل وبناء معرفة وكيلك": "Registration and building your agent's knowledge", "نشر الوكيل بالرابط وبطاقة QR": "Publish your agent with a link and QR card", "7 خطوات": "7 steps", "12 خطوة": "12 steps", "بدون صوت": "No sound", "الخطوة السابقة": "Previous step", "الخطوة التالية": "Next step", "أول ما تراه: اختر مسارك أولًا": "The first thing you see: choose your path first", "لديك حساب؟ اضغط «دخول» فقط": "Already have an account? Tap “Sign in” only", "عميل جديد؟ اضغط «تسجيل» فقط": "New client? Tap “Register” only", "شريط البوصلة يريك أين أنت دائمًا": "The compass bar always shows where you are", "أو تابع اكتشاف المنصة دون تسجيل": "Or keep exploring the platform without registering", "زر رجوع يعيدك دائمًا دون أن تضيع": "The Back button always brings you back, so you never get lost", "التسجيل ست مراحل قصيرة واضحة": "Registration is six short, clear stages", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "In the knowledge stage: answer simple questions", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Seven short groups — one after another", "عروض بأسعارها وأوقات عمل وحجز": "Offers with prices, working hours and booking times", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Your clients' usual questions — with an attachment beside any question", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Review what your agent learned and try it before publishing", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Agree to the terms and launch your agent with a free day", "أنجزت 40% من معرفة وكيلك": "You completed 40% of your agent's knowledge", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "Or paste a YouTube, Facebook or Instagram link", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "And attach a file, image or link beside any question", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Copy your agent's short link, ready to publish", "بطاقة QR: الاسم واللوجو والرمز فقط": "QR card: the name, the logo and the code only", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "The link opens only your agent's page — with no ready-made questions", "المعلومات تظهر عند السؤال عنها": "Information appears when it is asked for", "ما ساعات العمل؟": "What are the working hours?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "Saturday to Thursday, 9 a.m. to 9 p.m.", "للمزيد": "For more", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Designed and set up by MICO for virtual agents — contact us by tapping here"});
-Object.assign(I18N.fr,{"التسجيل وبناء معرفة وكيلك": "Inscription et création des connaissances de votre agent", "نشر الوكيل بالرابط وبطاقة QR": "Publier votre agent avec un lien et une carte QR", "7 خطوات": "7 étapes", "12 خطوة": "12 étapes", "بدون صوت": "Sans son", "الخطوة السابقة": "Étape précédente", "الخطوة التالية": "Étape suivante", "أول ما تراه: اختر مسارك أولًا": "La première chose que vous voyez : choisissez d'abord votre parcours", "لديك حساب؟ اضغط «دخول» فقط": "Vous avez déjà un compte ? Touchez simplement « Connexion »", "عميل جديد؟ اضغط «تسجيل» فقط": "Nouveau client ? Touchez simplement « S'inscrire »", "شريط البوصلة يريك أين أنت دائمًا": "La barre boussole vous montre toujours où vous êtes", "أو تابع اكتشاف المنصة دون تسجيل": "Ou continuez à découvrir la plateforme sans vous inscrire", "زر رجوع يعيدك دائمًا دون أن تضيع": "Le bouton Retour vous ramène toujours, sans vous perdre", "التسجيل ست مراحل قصيرة واضحة": "L'inscription se fait en six étapes courtes et claires", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "À l'étape des connaissances : répondez à des questions simples", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Sept groupes courts — l'un après l'autre", "عروض بأسعارها وأوقات عمل وحجز": "Des offres avec prix, horaires de travail et de réservation", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Les questions habituelles de vos clients — avec une pièce jointe à côté de chaque question", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Relisez ce que votre agent a appris et essayez-le avant de publier", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Acceptez les conditions et lancez votre agent avec un jour gratuit", "أنجزت 40% من معرفة وكيلك": "Vous avez complété 40 % des connaissances de votre agent", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "Ou collez un lien YouTube, Facebook ou Instagram", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "Et joignez un fichier, une image ou un lien à côté de chaque question", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Copiez le lien court de votre agent, prêt à publier", "بطاقة QR: الاسم واللوجو والرمز فقط": "Carte QR : le nom, le logo et le code uniquement", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "Le lien ouvre uniquement la page de votre agent — sans questions toutes prêtes", "المعلومات تظهر عند السؤال عنها": "Les informations apparaissent quand on les demande", "ما ساعات العمل؟": "Quels sont les horaires de travail ?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "Du samedi au jeudi, de 9 h à 21 h", "للمزيد": "Pour en savoir plus", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Conçu et préparé par MICO pour les agents virtuels — contactez-nous en touchant ici"});
-Object.assign(I18N.zh,{"التسجيل وبناء معرفة وكيلك": "注册并构建智能体知识", "نشر الوكيل بالرابط وبطاقة QR": "通过链接和二维码卡发布智能体", "7 خطوات": "7 步", "12 خطوة": "12 步", "بدون صوت": "无声音", "الخطوة السابقة": "上一步", "الخطوة التالية": "下一步", "أول ما تراه: اختر مسارك أولًا": "您首先看到的是：先选择您的路径", "لديك حساب؟ اضغط «دخول» فقط": "已有账户？只需点击“登录”", "عميل جديد؟ اضغط «تسجيل» فقط": "新客户？只需点击“注册”", "شريط البوصلة يريك أين أنت دائمًا": "罗盘栏始终显示您所在的位置", "أو تابع اكتشاف المنصة دون تسجيل": "或无需注册，继续了解平台", "زر رجوع يعيدك دائمًا دون أن تضيع": "返回按钮随时带您回去，不会迷路", "التسجيل ست مراحل قصيرة واضحة": "注册分为六个简短清晰的阶段", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "在知识阶段：回答简单的问题", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "七个简短的组——逐个完成", "عروض بأسعارها وأوقات عمل وحجز": "带价格的优惠、工作时间和预约时间", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "客户的常见问题——每个问题旁都可添加附件", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "查看智能体学到的内容，发布前先试一试", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "同意条款，启动智能体并享免费一天", "أنجزت 40% من معرفة وكيلك": "您已完成智能体知识的 40%", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "或粘贴 YouTube、Facebook 或 Instagram 链接", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "并在每个问题旁附加文件、图片或链接", "انسخ رابط وكيلك المختصر الجاهز للنشر": "复制智能体的短链接，即可发布", "بطاقة QR: الاسم واللوجو والرمز فقط": "二维码卡：只有名称、标志和二维码", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "链接只打开智能体页面——没有预设问题", "المعلومات تظهر عند السؤال عنها": "信息在被问到时才会显示", "ما ساعات العمل؟": "工作时间是几点？", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "周六至周四，上午 9 点至晚上 9 点", "للمزيد": "了解更多", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "由 MICO 为虚拟智能体设计与制作——点击此处联系我们"});
-Object.assign(I18N.ru,{"التسجيل وبناء معرفة وكيلك": "Регистрация и создание базы знаний агента", "نشر الوكيل بالرابط وبطاقة QR": "Публикация агента по ссылке и QR-карточке", "7 خطوات": "7 шагов", "12 خطوة": "12 шагов", "بدون صوت": "Без звука", "الخطوة السابقة": "Предыдущий шаг", "الخطوة التالية": "Следующий шаг", "أول ما تراه: اختر مسارك أولًا": "Первое, что вы видите: сначала выберите свой путь", "لديك حساب؟ اضغط «دخول» فقط": "Уже есть аккаунт? Просто нажмите «Вход»", "عميل جديد؟ اضغط «تسجيل» فقط": "Вы новый клиент? Просто нажмите «Регистрация»", "شريط البوصلة يريك أين أنت دائمًا": "Панель-компас всегда показывает, где вы находитесь", "أو تابع اكتشاف المنصة دون تسجيل": "Или продолжайте изучать платформу без регистрации", "زر رجوع يعيدك دائمًا دون أن تضيع": "Кнопка «Назад» всегда вернёт вас, вы не потеряетесь", "التسجيل ست مراحل قصيرة واضحة": "Регистрация — шесть коротких и понятных этапов", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "На этапе знаний: отвечайте на простые вопросы", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Семь коротких групп — одна за другой", "عروض بأسعارها وأوقات عمل وحجز": "Предложения с ценами, часы работы и бронирования", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Обычные вопросы ваших клиентов — с вложением рядом с любым вопросом", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Проверьте, что узнал ваш агент, и попробуйте его перед публикацией", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Примите условия и запустите агента с бесплатным днём", "أنجزت 40% من معرفة وكيلك": "Вы заполнили 40% знаний вашего агента", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "Или вставьте ссылку YouTube, Facebook или Instagram", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "И прикрепляйте файл, изображение или ссылку рядом с любым вопросом", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Скопируйте короткую ссылку агента — она готова к публикации", "بطاقة QR: الاسم واللوجو والرمز فقط": "QR-карточка: только имя, логотип и код", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "Ссылка открывает только страницу вашего агента — без готовых вопросов", "المعلومات تظهر عند السؤال عنها": "Информация появляется, когда о ней спрашивают", "ما ساعات العمل؟": "Каковы часы работы?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "С субботы по четверг, с 9:00 до 21:00", "للمزيد": "Подробнее", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Разработано и подготовлено MICO для виртуальных агентов — свяжитесь с нами, нажав здесь"});
-Object.assign(I18N.hi,{"التسجيل وبناء معرفة وكيلك": "पंजीकरण और अपने एजेंट का ज्ञान बनाना", "نشر الوكيل بالرابط وبطاقة QR": "लिंक और QR कार्ड से अपना एजेंट प्रकाशित करें", "7 خطوات": "7 चरण", "12 خطوة": "12 चरण", "بدون صوت": "बिना आवाज़", "الخطوة السابقة": "पिछला चरण", "الخطوة التالية": "अगला चरण", "أول ما تراه: اختر مسارك أولًا": "सबसे पहले आप देखते हैं: पहले अपना मार्ग चुनें", "لديك حساب؟ اضغط «دخول» فقط": "पहले से खाता है? बस «साइन इन» दबाएँ", "عميل جديد؟ اضغط «تسجيل» فقط": "नए ग्राहक हैं? बस «पंजीकरण» दबाएँ", "شريط البوصلة يريك أين أنت دائمًا": "कंपास पट्टी हमेशा दिखाती है कि आप कहाँ हैं", "أو تابع اكتشاف المنصة دون تسجيل": "या बिना पंजीकरण के प्लेटफ़ॉर्म देखते रहें", "زر رجوع يعيدك دائمًا دون أن تضيع": "वापस बटन हमेशा आपको लौटाता है, आप कभी नहीं भटकेंगे", "التسجيل ست مراحل قصيرة واضحة": "पंजीकरण छह छोटे, स्पष्ट चरणों में है", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "ज्ञान चरण में: सरल सवालों के जवाब दें", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "सात छोटे समूह — एक के बाद एक", "عروض بأسعارها وأوقات عمل وحجز": "कीमतों के साथ ऑफ़र, काम और बुकिंग के समय", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "आपके ग्राहकों के आम सवाल — किसी भी सवाल के साथ संलग्नक", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "देखें आपके एजेंट ने क्या सीखा और प्रकाशन से पहले आज़माएँ", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "शर्तों से सहमत हों और मुफ़्त दिन के साथ अपना एजेंट शुरू करें", "أنجزت 40% من معرفة وكيلك": "आपने अपने एजेंट के ज्ञान का 40% पूरा किया", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "या YouTube, Facebook या Instagram लिंक चिपकाएँ", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "और किसी भी सवाल के साथ फ़ाइल, छवि या लिंक संलग्न करें", "انسخ رابط وكيلك المختصر الجاهز للنشر": "अपने एजेंट का छोटा लिंक कॉपी करें, प्रकाशन के लिए तैयार", "بطاقة QR: الاسم واللوجو والرمز فقط": "QR कार्ड: केवल नाम, लोगो और कोड", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "लिंक केवल आपके एजेंट का पेज खोलता है — बिना तैयार सवालों के", "المعلومات تظهر عند السؤال عنها": "जानकारी तभी दिखती है जब उसके बारे में पूछा जाए", "ما ساعات العمل؟": "काम के घंटे क्या हैं?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "शनिवार से गुरुवार, सुबह 9 से रात 9 बजे तक", "للمزيد": "और जानकारी के लिए", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "वर्चुअल एजेंटों के लिए MICO द्वारा डिज़ाइन और तैयार — यहाँ दबाकर हमसे संपर्क करें"});
-Object.assign(I18N.es,{"التسجيل وبناء معرفة وكيلك": "Registro y creación del conocimiento de tu agente", "نشر الوكيل بالرابط وبطاقة QR": "Publica tu agente con enlace y tarjeta QR", "7 خطوات": "7 pasos", "12 خطوة": "12 pasos", "بدون صوت": "Sin sonido", "الخطوة السابقة": "Paso anterior", "الخطوة التالية": "Paso siguiente", "أول ما تراه: اختر مسارك أولًا": "Lo primero que ves: elige primero tu camino", "لديك حساب؟ اضغط «دخول» فقط": "¿Ya tienes cuenta? Toca solo «Acceso»", "عميل جديد؟ اضغط «تسجيل» فقط": "¿Eres un cliente nuevo? Toca solo «Registro»", "شريط البوصلة يريك أين أنت دائمًا": "La barra brújula siempre te muestra dónde estás", "أو تابع اكتشاف المنصة دون تسجيل": "O sigue descubriendo la plataforma sin registrarte", "زر رجوع يعيدك دائمًا دون أن تضيع": "El botón Atrás siempre te devuelve, sin perderte", "التسجيل ست مراحل قصيرة واضحة": "El registro son seis etapas cortas y claras", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "En la etapa de conocimiento: responde preguntas simples", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Siete grupos cortos, uno tras otro", "عروض بأسعارها وأوقات عمل وحجز": "Ofertas con precios, horarios de trabajo y de reserva", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Las preguntas habituales de tus clientes, con un adjunto junto a cada pregunta", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Revisa lo que aprendió tu agente y pruébalo antes de publicar", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Acepta las condiciones y lanza tu agente con un día gratis", "أنجزت 40% من معرفة وكيلك": "Completaste el 40% del conocimiento de tu agente", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "O pega un enlace de YouTube, Facebook o Instagram", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "Y adjunta un archivo, imagen o enlace junto a cada pregunta", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Copia el enlace corto de tu agente, listo para publicar", "بطاقة QR: الاسم واللوجو والرمز فقط": "Tarjeta QR: solo el nombre, el logotipo y el código", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "El enlace abre solo la página de tu agente, sin preguntas ya hechas", "المعلومات تظهر عند السؤال عنها": "La información aparece cuando se pregunta por ella", "ما ساعات العمل؟": "¿Cuál es el horario de trabajo?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "De sábado a jueves, de 9:00 a 21:00", "للمزيد": "Para más", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Diseñado y preparado por MICO para agentes virtuales: contáctanos tocando aquí"});
+Object.assign(I18N.en,{"التسجيل وبناء معرفة وكيلك": "Registration and building your agent's knowledge", "نشر الوكيل بالرابط وبطاقة QR": "Publish your agent with a link and QR card", "7 خطوات": "7 steps", "12 خطوة": "12 steps", "بدون صوت": "No sound", "الخطوة السابقة": "Previous step", "الخطوة التالية": "Next step", "أول ما تراه: اختر مسارك أولًا": "The first thing you see: choose your path first", "لديك حساب؟ اضغط «دخول» فقط": "Already have an account? Tap “Sign in” only", "عميل جديد؟ اضغط «تسجيل» فقط": "New client? Tap “Register” only", "أو تابع اكتشاف المنصة دون تسجيل": "Or keep exploring the platform without registering", "التسجيل ست مراحل قصيرة واضحة": "Registration is six short, clear stages", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "In the knowledge stage: answer simple questions", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Seven short groups — one after another", "عروض بأسعارها وأوقات عمل وحجز": "Offers with prices, working hours and booking times", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Your clients' usual questions — with an attachment beside any question", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Review what your agent learned and try it before publishing", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Agree to the terms and launch your agent with a free day", "أنجزت 40% من معرفة وكيلك": "You completed 40% of your agent's knowledge", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "Or paste a YouTube, Facebook or Instagram link", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "And attach a file, image or link beside any question", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Copy your agent's short link, ready to publish", "بطاقة QR: الاسم واللوجو والرمز فقط": "QR card: the name, the logo and the code only", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "The link opens only your agent's page — with no ready-made questions", "المعلومات تظهر عند السؤال عنها": "Information appears when it is asked for", "ما ساعات العمل؟": "What are the working hours?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "Saturday to Thursday, 9 a.m. to 9 p.m.", "للمزيد": "For more", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Designed and set up by MICO for virtual agents — contact us by tapping here"});
+Object.assign(I18N.fr,{"التسجيل وبناء معرفة وكيلك": "Inscription et création des connaissances de votre agent", "نشر الوكيل بالرابط وبطاقة QR": "Publier votre agent avec un lien et une carte QR", "7 خطوات": "7 étapes", "12 خطوة": "12 étapes", "بدون صوت": "Sans son", "الخطوة السابقة": "Étape précédente", "الخطوة التالية": "Étape suivante", "أول ما تراه: اختر مسارك أولًا": "La première chose que vous voyez : choisissez d'abord votre parcours", "لديك حساب؟ اضغط «دخول» فقط": "Vous avez déjà un compte ? Touchez simplement « Connexion »", "عميل جديد؟ اضغط «تسجيل» فقط": "Nouveau client ? Touchez simplement « S'inscrire »", "أو تابع اكتشاف المنصة دون تسجيل": "Ou continuez à découvrir la plateforme sans vous inscrire", "التسجيل ست مراحل قصيرة واضحة": "L'inscription se fait en six étapes courtes et claires", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "À l'étape des connaissances : répondez à des questions simples", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Sept groupes courts — l'un après l'autre", "عروض بأسعارها وأوقات عمل وحجز": "Des offres avec prix, horaires de travail et de réservation", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Les questions habituelles de vos clients — avec une pièce jointe à côté de chaque question", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Relisez ce que votre agent a appris et essayez-le avant de publier", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Acceptez les conditions et lancez votre agent avec un jour gratuit", "أنجزت 40% من معرفة وكيلك": "Vous avez complété 40 % des connaissances de votre agent", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "Ou collez un lien YouTube, Facebook ou Instagram", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "Et joignez un fichier, une image ou un lien à côté de chaque question", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Copiez le lien court de votre agent, prêt à publier", "بطاقة QR: الاسم واللوجو والرمز فقط": "Carte QR : le nom, le logo et le code uniquement", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "Le lien ouvre uniquement la page de votre agent — sans questions toutes prêtes", "المعلومات تظهر عند السؤال عنها": "Les informations apparaissent quand on les demande", "ما ساعات العمل؟": "Quels sont les horaires de travail ?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "Du samedi au jeudi, de 9 h à 21 h", "للمزيد": "Pour en savoir plus", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Conçu et préparé par MICO pour les agents virtuels — contactez-nous en touchant ici"});
+Object.assign(I18N.zh,{"التسجيل وبناء معرفة وكيلك": "注册并构建智能体知识", "نشر الوكيل بالرابط وبطاقة QR": "通过链接和二维码卡发布智能体", "7 خطوات": "7 步", "12 خطوة": "12 步", "بدون صوت": "无声音", "الخطوة السابقة": "上一步", "الخطوة التالية": "下一步", "أول ما تراه: اختر مسارك أولًا": "您首先看到的是：先选择您的路径", "لديك حساب؟ اضغط «دخول» فقط": "已有账户？只需点击“登录”", "عميل جديد؟ اضغط «تسجيل» فقط": "新客户？只需点击“注册”", "أو تابع اكتشاف المنصة دون تسجيل": "或无需注册，继续了解平台", "التسجيل ست مراحل قصيرة واضحة": "注册分为六个简短清晰的阶段", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "在知识阶段：回答简单的问题", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "七个简短的组——逐个完成", "عروض بأسعارها وأوقات عمل وحجز": "带价格的优惠、工作时间和预约时间", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "客户的常见问题——每个问题旁都可添加附件", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "查看智能体学到的内容，发布前先试一试", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "同意条款，启动智能体并享免费一天", "أنجزت 40% من معرفة وكيلك": "您已完成智能体知识的 40%", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "或粘贴 YouTube、Facebook 或 Instagram 链接", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "并在每个问题旁附加文件、图片或链接", "انسخ رابط وكيلك المختصر الجاهز للنشر": "复制智能体的短链接，即可发布", "بطاقة QR: الاسم واللوجو والرمز فقط": "二维码卡：只有名称、标志和二维码", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "链接只打开智能体页面——没有预设问题", "المعلومات تظهر عند السؤال عنها": "信息在被问到时才会显示", "ما ساعات العمل؟": "工作时间是几点？", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "周六至周四，上午 9 点至晚上 9 点", "للمزيد": "了解更多", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "由 MICO 为虚拟智能体设计与制作——点击此处联系我们"});
+Object.assign(I18N.ru,{"التسجيل وبناء معرفة وكيلك": "Регистрация и создание базы знаний агента", "نشر الوكيل بالرابط وبطاقة QR": "Публикация агента по ссылке и QR-карточке", "7 خطوات": "7 шагов", "12 خطوة": "12 шагов", "بدون صوت": "Без звука", "الخطوة السابقة": "Предыдущий шаг", "الخطوة التالية": "Следующий шаг", "أول ما تراه: اختر مسارك أولًا": "Первое, что вы видите: сначала выберите свой путь", "لديك حساب؟ اضغط «دخول» فقط": "Уже есть аккаунт? Просто нажмите «Вход»", "عميل جديد؟ اضغط «تسجيل» فقط": "Вы новый клиент? Просто нажмите «Регистрация»", "أو تابع اكتشاف المنصة دون تسجيل": "Или продолжайте изучать платформу без регистрации", "التسجيل ست مراحل قصيرة واضحة": "Регистрация — шесть коротких и понятных этапов", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "На этапе знаний: отвечайте на простые вопросы", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Семь коротких групп — одна за другой", "عروض بأسعارها وأوقات عمل وحجز": "Предложения с ценами, часы работы и бронирования", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Обычные вопросы ваших клиентов — с вложением рядом с любым вопросом", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Проверьте, что узнал ваш агент, и попробуйте его перед публикацией", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Примите условия и запустите агента с бесплатным днём", "أنجزت 40% من معرفة وكيلك": "Вы заполнили 40% знаний вашего агента", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "Или вставьте ссылку YouTube, Facebook или Instagram", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "И прикрепляйте файл, изображение или ссылку рядом с любым вопросом", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Скопируйте короткую ссылку агента — она готова к публикации", "بطاقة QR: الاسم واللوجو والرمز فقط": "QR-карточка: только имя, логотип и код", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "Ссылка открывает только страницу вашего агента — без готовых вопросов", "المعلومات تظهر عند السؤال عنها": "Информация появляется, когда о ней спрашивают", "ما ساعات العمل؟": "Каковы часы работы?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "С субботы по четверг, с 9:00 до 21:00", "للمزيد": "Подробнее", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Разработано и подготовлено MICO для виртуальных агентов — свяжитесь с нами, нажав здесь"});
+Object.assign(I18N.hi,{"التسجيل وبناء معرفة وكيلك": "पंजीकरण और अपने एजेंट का ज्ञान बनाना", "نشر الوكيل بالرابط وبطاقة QR": "लिंक और QR कार्ड से अपना एजेंट प्रकाशित करें", "7 خطوات": "7 चरण", "12 خطوة": "12 चरण", "بدون صوت": "बिना आवाज़", "الخطوة السابقة": "पिछला चरण", "الخطوة التالية": "अगला चरण", "أول ما تراه: اختر مسارك أولًا": "सबसे पहले आप देखते हैं: पहले अपना मार्ग चुनें", "لديك حساب؟ اضغط «دخول» فقط": "पहले से खाता है? बस «साइन इन» दबाएँ", "عميل جديد؟ اضغط «تسجيل» فقط": "नए ग्राहक हैं? बस «पंजीकरण» दबाएँ", "أو تابع اكتشاف المنصة دون تسجيل": "या बिना पंजीकरण के प्लेटफ़ॉर्म देखते रहें", "التسجيل ست مراحل قصيرة واضحة": "पंजीकरण छह छोटे, स्पष्ट चरणों में है", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "ज्ञान चरण में: सरल सवालों के जवाब दें", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "सात छोटे समूह — एक के बाद एक", "عروض بأسعارها وأوقات عمل وحجز": "कीमतों के साथ ऑफ़र, काम और बुकिंग के समय", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "आपके ग्राहकों के आम सवाल — किसी भी सवाल के साथ संलग्नक", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "देखें आपके एजेंट ने क्या सीखा और प्रकाशन से पहले आज़माएँ", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "शर्तों से सहमत हों और मुफ़्त दिन के साथ अपना एजेंट शुरू करें", "أنجزت 40% من معرفة وكيلك": "आपने अपने एजेंट के ज्ञान का 40% पूरा किया", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "या YouTube, Facebook या Instagram लिंक चिपकाएँ", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "और किसी भी सवाल के साथ फ़ाइल, छवि या लिंक संलग्न करें", "انسخ رابط وكيلك المختصر الجاهز للنشر": "अपने एजेंट का छोटा लिंक कॉपी करें, प्रकाशन के लिए तैयार", "بطاقة QR: الاسم واللوجو والرمز فقط": "QR कार्ड: केवल नाम, लोगो और कोड", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "लिंक केवल आपके एजेंट का पेज खोलता है — बिना तैयार सवालों के", "المعلومات تظهر عند السؤال عنها": "जानकारी तभी दिखती है जब उसके बारे में पूछा जाए", "ما ساعات العمل؟": "काम के घंटे क्या हैं?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "शनिवार से गुरुवार, सुबह 9 से रात 9 बजे तक", "للمزيد": "और जानकारी के लिए", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "वर्चुअल एजेंटों के लिए MICO द्वारा डिज़ाइन और तैयार — यहाँ दबाकर हमसे संपर्क करें"});
+Object.assign(I18N.es,{"التسجيل وبناء معرفة وكيلك": "Registro y creación del conocimiento de tu agente", "نشر الوكيل بالرابط وبطاقة QR": "Publica tu agente con enlace y tarjeta QR", "7 خطوات": "7 pasos", "12 خطوة": "12 pasos", "بدون صوت": "Sin sonido", "الخطوة السابقة": "Paso anterior", "الخطوة التالية": "Paso siguiente", "أول ما تراه: اختر مسارك أولًا": "Lo primero que ves: elige primero tu camino", "لديك حساب؟ اضغط «دخول» فقط": "¿Ya tienes cuenta? Toca solo «Acceso»", "عميل جديد؟ اضغط «تسجيل» فقط": "¿Eres un cliente nuevo? Toca solo «Registro»", "أو تابع اكتشاف المنصة دون تسجيل": "O sigue descubriendo la plataforma sin registrarte", "التسجيل ست مراحل قصيرة واضحة": "El registro son seis etapas cortas y claras", "في مرحلة المعرفة: أجب عن أسئلة بسيطة": "En la etapa de conocimiento: responde preguntas simples", "سبع مجموعات قصيرة — واحدة تلو الأخرى": "Siete grupos cortos, uno tras otro", "عروض بأسعارها وأوقات عمل وحجز": "Ofertas con precios, horarios de trabajo y de reserva", "أسئلة عملائك المعتادة — وإرفاق بجانب أي سؤال": "Las preguntas habituales de tus clientes, con un adjunto junto a cada pregunta", "راجع ما تعلّمه وكيلك وجرّبه قبل النشر": "Revisa lo que aprendió tu agente y pruébalo antes de publicar", "وافق على الشروط وأطلق وكيلك بيوم مجاني": "Acepta las condiciones y lanza tu agente con un día gratis", "أنجزت 40% من معرفة وكيلك": "Completaste el 40% del conocimiento de tu agente", "أو الصق رابط يوتيوب أو فيسبوك أو إنستجرام": "O pega un enlace de YouTube, Facebook o Instagram", "وأرفق ملفًا أو صورة أو رابطًا بجانب أي سؤال": "Y adjunta un archivo, imagen o enlace junto a cada pregunta", "انسخ رابط وكيلك المختصر الجاهز للنشر": "Copia el enlace corto de tu agente, listo para publicar", "بطاقة QR: الاسم واللوجو والرمز فقط": "Tarjeta QR: solo el nombre, el logotipo y el código", "يفتح الرابط صفحة وكيلك فقط — دون أسئلة جاهزة": "El enlace abre solo la página de tu agente, sin preguntas ya hechas", "المعلومات تظهر عند السؤال عنها": "La información aparece cuando se pregunta por ella", "ما ساعات العمل؟": "¿Cuál es el horario de trabajo?", "السبت إلى الخميس، 9 صباحًا إلى 9 مساءً": "De sábado a jueves, de 9:00 a 21:00", "للمزيد": "Para más", "تصميم وإعداد MICO للوكلاء الافتراضيين — تواصل معنا بالضغط هنا": "Diseñado y preparado por MICO para agentes virtuales: contáctanos tocando aquí"});
+/* side-menu navigation + quiet «الإدارة» footer entry — all platform languages */
+Object.assign(I18N.en,{"الإدارة":"Administration","القائمة الجانبية توصلك لكل قسم":"The side menu takes you to every section","القائمة الجانبية ثابتة أينما كنت":"The side menu stays with you wherever you are"});
+Object.assign(I18N.fr,{"الإدارة":"Administration","القائمة الجانبية توصلك لكل قسم":"Le menu latéral vous mène à chaque section","القائمة الجانبية ثابتة أينما كنت":"Le menu latéral reste présent où que vous soyez"});
+Object.assign(I18N.zh,{"الإدارة":"管理","القائمة الجانبية توصلك لكل قسم":"侧边菜单带您前往每个版块","القائمة الجانبية ثابتة أينما كنت":"无论您在哪里，侧边菜单始终陪伴"});
+Object.assign(I18N.ru,{"الإدارة":"Администрация","القائمة الجانبية توصلك لكل قسم":"Боковое меню ведёт в каждый раздел","القائمة الجانبية ثابتة أينما كنت":"Боковое меню всегда рядом, где бы вы ни были"});
+Object.assign(I18N.hi,{"الإدارة":"प्रशासन","القائمة الجانبية توصلك لكل قسم":"साइड मेनू आपको हर अनुभाग तक ले जाता है","القائمة الجانبية ثابتة أينما كنت":"आप जहाँ भी हों, साइड मेनू हमेशा साथ रहता है"});
+Object.assign(I18N.es,{"الإدارة":"Administración","القائمة الجانبية توصلك لكل قسم":"El menú lateral te lleva a cada sección","القائمة الجانبية ثابتة أينما كنت":"El menú lateral te acompaña estés donde estés"});
 Object.assign(I18N.en,{"رابط مختصر":"Short link"});
 Object.assign(I18N.fr,{"رابط مختصر":"Lien court"});
 Object.assign(I18N.zh,{"رابط مختصر":"短链接"});
