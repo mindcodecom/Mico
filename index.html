@@ -2408,26 +2408,36 @@ nav button.nav-login:hover{background:#1B4441}
 </style>
 <style>
 /* ===== publish cards: full-width bands, natural text (RTL + LTR) =====
-   The features publish card is the 13th grid child, so the old
-   nth-child(12) full-span rule missed it and left it squeezed into
-   one of six columns; the home publish card had its row direction
-   overridden to column by the later .svc rule. Target both by class. */
-.feat-grid .feat.publish-feat{grid-column:1/-1;background:var(--primary-soft);
+   Both publish cards (home board + platform features) always span the
+   full content width at every viewport above mobile — and on mobile
+   too, where the grids are single-column anyway. The !important is
+   required: the max-width:1020px rule ".feat-grid .feat{grid-column:
+   auto!important}" otherwise wins in the 821–1020px range and leaves
+   the features card at half width beside the free-day card, stacking
+   its chips one per line. The four chips get their own full-width row
+   under the title so they flow horizontally and wrap naturally in all
+   seven languages instead of being squeezed beside icon/title/pill. */
+.feat-grid .feat.publish-feat{grid-column:1/-1!important;background:var(--primary-soft);
   display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
   gap:14px 20px;min-height:0}
-.feat.publish-feat .ic-wrap{margin-bottom:0;flex:none}
-.feat.publish-feat h3{max-width:none;flex:0 1 auto}
-.feat.publish-feat .lang-chips{margin-top:0;padding-top:0;flex:1 1 300px;min-width:min(300px,100%)}
-.feat.publish-feat .publish-link-pill{margin-top:0;flex:none}
-.svc.publish-svc{flex-direction:row;align-items:center}
+.feat.publish-feat .ic-wrap{margin-bottom:0;flex:none;order:1}
+.feat.publish-feat h3{max-width:none;flex:1 1 200px;min-width:min(200px,100%);order:2}
+.feat.publish-feat .publish-link-pill{margin-top:0;flex:none;order:3}
+.feat.publish-feat .lang-chips{margin-top:0;padding-top:0;order:4;
+  flex:1 1 100%;min-width:0}
+.svc-grid .svc.publish-svc{grid-column:1/-1!important;
+  flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .svc.publish-svc .ic-wrap{margin-bottom:0;flex:none}
-.svc.publish-svc .svc-main{flex:1 1 320px;min-width:min(320px,100%)}
+.svc.publish-svc .svc-main{flex:1 1 380px;min-width:min(380px,100%)}
 .svc.publish-svc h3{max-width:none}
 .svc.publish-svc .lang-chips{margin-top:10px;padding-top:0}
-.feat.publish-feat .lang-chips span,.svc.publish-svc .lang-chips span{
-  white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center}
-@media (max-width:820px){
-  .feat-grid .feat.publish-feat{grid-column:1/-1!important}
+.feat.publish-feat .lang-chips,.svc.publish-svc .lang-chips{
+  display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+.feat.publish-feat .lang-chips>span,.svc.publish-svc .lang-chips>span{
+  white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;
+  max-width:100%}
+@media (max-width:1020px){
+  .feat-grid .feat.publish-feat,.svc-grid .svc.publish-svc{grid-column:1/-1!important}
 }
 </style>
 </head>
@@ -2651,7 +2661,7 @@ if(/^#(\/a\/|agent=)/.test(window.location.hash)||/[?&]agent=/.test(window.locat
         <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
         <div class="svc-main">
           <h3>نشر الوكيل وتصديره</h3>
-          <div class="lang-chips"><span>رابط جاهز للنشر</span><span><span dir="ltr">QR</span> جاهز للتحميل</span><span>مشاركة واتساب</span></div>
+          <div class="lang-chips"><span>رابط جاهز للنشر</span><span><span dir="ltr">QR</span> جاهز للتحميل والطباعة</span><span>مشاركة واتساب</span><span>إيقاف النشر في أي وقت</span></div>
         </div>
         <span class="publish-link-pill" dir="ltr"><svg class="ic sm" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="publish-example" data-no-i18n>#/a/x7k2p9</span></span>
         <button type="button" class="btn btn-clay" data-goto="register">ابدأ يومك المجاني</button>
