@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mindcodecom.github.io/Mico/sitemap.xml
